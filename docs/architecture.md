@@ -9,6 +9,7 @@ Start with one of two execution paths. The first controls which samples the lear
 | Can I safely reissue a request? | [C++ scheduler](../native/group.hpp), [process pool](../hedge/runtime.py) | [Event checker](../hedge/trace.py), [model replay](../hedge/retrace.py) |
 | Which gradients can a scheduler change? | [Coefficient kernel](../hedge/estimator.py), [prefix tree](../hedge/tree.py) | [Scalar subset sums](../tests/test_estimator.py), [independent path enumeration](../examples/reversal.py) |
 | How do you train Qwen3 on a CPU? | [Prefix cache](../hedge/number_cache.py), [scale trainer](../hedge/number_train.py) | [Full-model checks](../tests/test_numbers.py), [test analysis](../hedge/numbers.py) |
+| When does finishing earlier save tokens? | [Exact replay of all 70 plans](#when-does-finishing-earlier-save-tokens) | [Training logs](../evidence/qa/train), [work charges](qa-protocol.md#treatment-assignment) |
 | How can I measure this on my model? | [Numeric rollout logs](trl.md), [score products](distortion.md) | [All ordered pools](field.md), [all paths on small models](population.md) |
 
 ## Follow one learner update
@@ -113,6 +114,63 @@ The step number starts at one and the prompt index at zero. The reader validates
 * **Scheduling.** Keep the plan hidden until the first four arrivals. Keep the active-worker limit and replica credit separate. A new event type needs a matching transition in both the [scheduler](../native/group.hpp) and the [Python checker](../hedge/trace.py).
 * **Losses.** First work out the target on a tiny population. Check the marginal distribution, the conditional expectation given a full pool and the resulting optimizer step separately. See [the AdamW example](adam.md) for a failure that survives averaging over complete minibatches.
 * **Measurements.** Keep generated runs under `runs/`. The normal reproduction targets write newly computed evidence under `runs/rebuilt/`. The shipped `evidence/` is a reference. Use [the analysis commands](reproduce.md) to check it, and [the experiment log](run-log.md) to distinguish prespecified questions from later diagnostics.
+
+## When does finishing earlier save tokens?
+
+In **90.48% of the cases where Race finished earlier**, it spent more tokens than Preselect. In this replay, Race could afford to charge only **12.94%** of the discarded work before its mean token cost reached Preselect’s. The study charges 100%.
+
+This is an exploratory calculation on the [published training draws](../evidence/qa/train) from FLAN-T5-small. We added it after the training snapshot, without using held-out QA scores. Each of the 20 Preselect fits sampled eight potential answers on 1,536 question positions. On each pool of eight, compare Race with every one of the 70 ways to preselect four. The resulting 2,150,400 comparisons give an exact average over plans on these draws. The same question can appear across seeds. The comparisons share draws. The 20 training seeds remain the units of replication.
+
+| When Race finishes | Fewer tokens | Same tokens | More tokens | Total |
+|---|---:|---:|---:|---:|
+| Earlier | 49,412 | 10,570 | 569,976 | 629,958 |
+| Same tick | 0 | 0 | 1,520,442 | 1,520,442 |
+| Total | 49,412 | 10,570 | 2,090,418 | 2,150,400 |
+
+### Why are two cells always zero?
+
+Start eight tickets together and write one token per active ticket per tick. Let the fourth shortest length be $t$. The first four answers finish by tick $t$. Every other ticket costs exactly $t$ tokens before cancellation, including tickets tied at the cutoff. Race pays for the four winners **plus** $4t$. If Preselect also finishes at tick $t$, its four answers together cost at most $4t$. Race therefore pays strictly more on every tied finish. Breaking ties can change which rewards reach the learner, but it cannot change this cost.
+
+The mean per-question charge was 18.39 tokens for the winners and 20.06 for the other tickets. If one discarded token costs a fraction $c$ of one retained token, the break-even value is
+
+$
+c = \frac{45{,}133{,}515 - 39{,}552{,}240}{43{,}145{,}200} = 0.12936.
+$
+
+This sensitivity calculation holds the winners and finishing times fixed. It does not assume that an implementation can achieve this discount. The [accounting model](qa-protocol.md#treatment-assignment) excludes the encoder, shared computation, queues and batching. The full-pool learner generated all eight answers and then masked rewards. Use the [worker experiments](latency.md) for measured wall time.
+
+### Reproduce every cell
+
+This example uses only NumPy, the standard library and the length arrays. It runs offline without a model. Run `python -m doctest docs/architecture.md` from the repository root in the [test environment](qa-reproduce.md#run-the-model) to execute it alongside the other examples.
+
+~~~pycon
+>>> from itertools import combinations
+>>> import numpy as np
+>>> def lengths(seed):
+...     with np.load(f"evidence/qa/train/{seed}-uniform.npz", allow_pickle=False) as data:
+...         return data["lengths"].reshape(-1, 8)
+>>> x = np.concatenate([lengths(s) for s in range(701, 721)])
+>>> x.shape
+(30720, 8)
+>>> plans = np.array(list(combinations(range(8), 4)))
+>>> selected = x[:, plans]
+>>> charge = selected.sum(axis=2, dtype=np.int64)
+>>> ordered = np.sort(x, axis=1).astype(np.int64)
+>>> cutoff = ordered[:, 3:4]
+>>> winners = ordered[:, :4].sum(axis=1, keepdims=True)
+>>> race = winners + 4 * cutoff
+>>> np.testing.assert_array_equal(race[:, 0], np.minimum(x, cutoff).sum(axis=1))
+>>> assert np.all(cutoff <= selected.max(axis=2))
+>>> earlier = cutoff < selected.max(axis=2)
+>>> def cells(rows):
+...     return tuple(int(np.count_nonzero(rows & c)) for c in
+...                  (race < charge, race == charge, race > charge))
+>>> cells(earlier), cells(~earlier)
+((49412, 10570, 569976), (0, 0, 1520442))
+>>> int(charge.sum()), int(winners.sum()) * len(plans), int(4 * cutoff.sum()) * len(plans)
+(45133515, 39552240, 43145200)
+
+~~~
 
 ## A regression that selected the slowest four
 
