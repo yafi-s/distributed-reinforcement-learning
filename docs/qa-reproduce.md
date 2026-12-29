@@ -50,6 +50,41 @@ python -m examples.qa --folder evidence/qa/check --config configs/qa-check.json 
 
 The command checks the tokens and labels for the entire 64-answer batch. To use a trained endpoint on your own passage, follow [the adapter instructions](qa-adapters.md). No dataset is needed for custom questions.
 
+## Evaluate all checkpoints without retraining
+
+To test the released weights on the original questions, use the [model environment](#run-the-model) through `make qa-fetch` and the enrollment check. The short training rehearsals are optional. Download the [180-adapter kit](qa-adapters.md#use-the-optional-complete-kit) and place the inner `qa-adapters/` directory in the repository root.
+
+Start in a fresh directory under `runs/`. Copy the training traces, pilot decisions, cohort and model identities, and year-edit assignments. The following setup copies **no evaluation predictions**. This lets a second machine start from the public files alone. The commands describe a fresh evaluation. We have not run the entire sequence from the downloadable kit.
+
+~~~sh
+(
+  set -eu
+  out=runs/qa-rescore
+  python -m scripts.qa_kit --kit qa-adapters
+  mkdir "$out"
+  cp -R evidence/qa/train evidence/qa/pilot evidence/qa/enrollment.json "$out/"
+  mkdir "$out/eval" "$out/years" "$out/adapters"
+  cp evidence/qa/eval/index.json evidence/qa/eval/panel.npz "$out/eval/"
+  cp evidence/qa/years/enrollment.npz "$out/years/"
+  cp qa-adapters/*.npz "$out/adapters/"
+  python -m hedge.qa.report "$out" --training-only --with-weights
+)
+~~~
+
+After the training audit succeeds, score a single batch as an initial check. This runs every checkpoint and the four frozen controls, so a single batch can still take several minutes. The full command checks completed batch receipts and continues with the missing batches. Use one process if memory is limited.
+
+~~~sh
+python -m hedge.qa.evaluate runs/qa-source runs/qa-rescore --shards 0
+make qa-score QA_OUT=runs/qa-rescore JOBS=4
+make qa-years QA_OUT=runs/qa-rescore
+make qa-order QA_OUT=runs/qa-rescore
+python -m hedge.qa.report runs/qa-rescore --write --with-weights
+python -m hedge.qa.report runs/qa-rescore --with-weights
+python -IS examples/qa_pairs.py runs/qa-rescore/scores.csv
+~~~
+
+If scoring stops, keep the output directory and restart at `make qa-score`. Each completed batch binds the question panel, ordered model list and numerical data to its receipt. Keep one writer per directory. A truncated run cannot produce the planned six comparisons. The [year edits](qa-years.md) enter the summary. The [order study](qa-order.md) writes a separate report. This reproduces evaluation conditional on the supplied weights. To test the training process too, use the refit procedure below.
+
 ## Check actual evaluation answers without retraining
 
 The validation batch replay commands below require the forthcoming evaluation files.
