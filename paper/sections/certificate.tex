@@ -1,0 +1,51 @@
+\topic{Solving the design problem}
+\section{A certificate for the fitted allocation}\label{sec:certificate}
+For each calibration pool, enumerate all sixteen subsets of the late tickets and
+form the vectors in~\eqref{eq:nested} by explicit averaging. Their inner products
+come from the eight-by-eight score Gram matrix. For each $d$, average uniformly
+over subsets of that size, then over pools, giving $Q_d$. Use
+\[
+ s=\frac{1}{15}\sum_{d=0}^4\operatorname{tr}Q_d,\qquad
+ K_d=Q_d/s+10^{-4} I_{d+1}.
+\]
+Use $s=1$ in an all-zero bank. The fixed ridge discourages large coefficients in
+directions that are nearly free on the calibration bank. Held-out error excludes it.
+
+\subsection{Eliminating the coefficients}
+For a fixed count law $q$ with $q_4>0$, introduce the multiplier $v\in\R^5$.
+The Lagrangian of~\eqref{eq:constraint} with the regularized second moment is
+\begin{equation}
+ \mathcal L(a,v)=\sum_d q_d a_d^\top K_da_d
+       +2v^\top\left(w-\sum_d q_dP_d^\top a_d\right).
+\end{equation}
+Stationarity gives $K_da_d=P_dv$ whenever $q_d>0$. Use the same choice for
+zero-probability rows, which never contribute. Substitution into the constraint
+gives $Bv=w$, with $B$ as in~\eqref{eq:optimal}. Since $P_4=I_5$ and $K_4$ is
+positive definite, so is $B$. The coefficients minimize the quadratic because the
+constraints are linear and every positive-weight block is strictly convex. In
+particular the optimized objective is
+\begin{equation}
+ f(q)=w^\top B^{-1}w=\max_v\left\{2w^\top v-v^\top B(q)v\right\}.
+\end{equation}
+The expression in braces is affine in $q$ at fixed $v$. Hence $f$ is convex.
+Differentiating at the maximizing $v$ gives $\partial_d f=-a_d^\top K_d a_d$.
+
+\subsection{Certifying the outer problem}
+Constrain $4q_4\ge0.01$ and $\sum d q_d=1$ in addition to the probability
+constraints. Let $x_j=j q_j$ for $j=1,\ldots,4$. These coordinates sum to one,
+$x_4\ge0.01$ and $q_0=1-\sum_{j>0}x_j/j\ge0$. The feasible region is the convex
+hull of the four images of $0.01 e_4+0.99 e_j$. Write $\mathcal V$ for these
+vertices in $q$ coordinates. The supporting hyperplane at a feasible $q$ gives
+\begin{equation}
+ 0\le f(q)-\min f\le\nabla f(q)^\top q
+        -\min_{u\in\mathcal V}\nabla f(q)^\top u.
+\end{equation}
+The right side needs four dot products. The verifier rebuilds the moments,
+checks the mean constraints to $10^{-9}$, solves the linear systems and requires
+a gap below $10^{-6}$ in scaled units. It never needs to trust the status code
+of the sequential quadratic programming solver.
+
+\boxnote{The certificate concerns only this regularized family on the calibration
+sample. An oracle that knows the outcome distribution can use different controls
+(Appendix~\ref{sec:support}). An error reduction within a frozen model makes no
+prediction about which new policies the learner will visit.}

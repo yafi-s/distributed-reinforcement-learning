@@ -1,0 +1,70 @@
+\topic{Predicting the census}
+\section{An eight-parameter forecast}\label{sec:forecast}
+Lottery in Section~\ref{sec:nesting} anchors its estimate at $F/2$. An all-failure
+head gives $F=0$ even when a later route can succeed. Can we predict a better
+starting vector without paying for more observations? This follow-up changes the
+control only. It was specified separately before fitting or held-out scoring.
+
+\subsection{Fit once, freeze during training}
+With $m$ early successes, take the following linear control and gradient estimate
+\[
+ C=c_{m0}\!\!\sum_{i\in H:r_i=0}\!\!s_i+c_{m1}\!\!\sum_{i\in H:r_i=1}\!\!s_i,
+ \qquad Z=C+4J(\T-C),\qquad J\sim\mathrm{Bernoulli}(1/4).
+\]
+The two absent classes have zero coefficient. The eight active weights minimize
+squared census prediction error on the calibration pools, plus a ridge of $10^{-4}$
+times the average diagonal of the design Gram matrix. A single estimate can have
+nonzero total weight. At fixed responses $\E Z=\T$ and
+$\E\norm{Z-\T}^2=3\norm{C-\T}^2$. The prediction problem is therefore precisely
+the variance problem for this reveal law (Appendix~\ref{sec:oracle}).
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& $c_{00}$ & $c_{10}$ & $c_{11}$ & $c_{20}$ & $c_{21}$ & $c_{30}$ & $c_{31}$ & $c_{41}$\\
+\midrule
+\tabledata{controls}\bottomrule
+\end{tabular*}
+\captionof{table}{Fixed coefficients on early score sums. Each pair of columns within
+a mixed head gives the failure and success coefficients respectively.}
+\end{center}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Forecast error relative to} & \multicolumn{2}{c}{Same heads}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Bank & Same & Lottery & Preselect & Lottery & Forecast\\
+\midrule
+\tabledata{prediction}\bottomrule
+\end{tabular*}
+\captionof{table}{The Same column counts pools with four identical early rewards.
+Brackets give paired bootstrap intervals. The last two columns restrict the error
+numerator to those pools, keeping the entire Preselect squared error as denominator.}
+\end{center}
+
+\subsection{Twenty more training runs}
+Use exactly the Lottery tapes on seeds 111--120. Each policy starts from its
+supervised weights and uses the frozen task table for all 400 updates. The scoring
+procedure matches Section~\ref{sec:trials}.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Sampled (\%)} & \multicolumn{3}{c}{Forecast minus comparator (pp)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Task & Lottery & Forecast & Lottery & Preselect & Audit\\
+\midrule
+\tabledata{forecast}\bottomrule
+\end{tabular*}
+\captionof{table}{Ten paired training seeds per task. Each contrast has a pointwise
+95\% Student interval.}
+\end{center}
+
+On grid, pools with four identical early rewards accounted for 86\% of the
+drop in frozen squared error relative to Lottery. After training the paired
+interval against Lottery excluded zero on arithmetic and spanned zero on grid.
+Both intervals against Audit spanned zero.

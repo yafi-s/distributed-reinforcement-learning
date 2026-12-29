@@ -1,0 +1,7 @@
+{
+  "seeds": [101,102,103],
+  "tasks": ["arithmetic","grid"],
+  "arms": ["uniform","replica","race","audit"],
+  "steps": 32, "batch": 8, "workers": 4, "delay_us": 18000,
+  "replica": {"pause_us": 160000, "kill_step": 7, "interrupt": 13}
+}

@@ -1,0 +1,55 @@
+# On-policy fine-tuning with a 100-answer grammar
+
+This **exploratory** study was specified after the two synthetic training results, the public answer replay and part of the frozen Qwen collection. We had inspected split counts, the tokenizer, the pretrained normalization scales and hardware speed. We had not evaluated the restricted grammar or attempted this fine-tune. The earlier studies retain their original questions and protocols. The [configuration](../configs/numbers.json) fixes the comparisons below.
+
+## A question we can answer on this host
+
+Can response-order bias change learning with a real pretrained language model and human-written questions? Constrain Qwen3-0.6B to return one integer from 0 to 99. This provides a controlled difference of exactly one decoding step. It also lets us integrate the whole action distribution during evaluation and, in two additional controls, during training. The grammar rules out free-form work, negative answers, fractions and larger numbers. This is a conditional direct-answer task. Its results are **not a standard GSM8K score**.
+
+* Use the same pinned GSM8K files and model as the [fresh language measurements](measurements.md). Select questions by whether the reference after `####` is an integer in [0,99]. There are 4,964 eligible training rows and 890 eligible test rows. Permute eligible training indices with NumPy's default generator and seed 69,143. Reserve the first 64 for software checks and use the next 2,048 in training. Score all 890 eligible test questions. Keep the test results out of parameter choices. Prior experiments used some of the same questions, so this analysis cannot be treated as an independent validation dataset.
+* Use the official chat template with thinking disabled, the question and the fixed instruction. The gold answer never enters the input. First emit a digit. After 0 the end token is compulsory. After any other first digit choose between a second digit and the end token. After a second digit the end token is compulsory. Restrict and renormalize logits **at each step** at temperature one. No leading zeros. Length includes the final token, hence two or three. Reward is exact numeric equality.
+* Train only the 1,024 final RMSNorm scales $\gamma$ in the actual model. All earlier computation and the tied embedding stay frozen. Run the trunk in float32. Record the normalized residual $z(x)$ before applying the trainable scales for the question and its nine expandable prefixes. Use the original output rows W for the ten digits and the end token. The trainable logits are $W(\gamma\odot z(x))$ before masking. Use float64 for these small projections, policy probabilities, gradients and AdamW. This is an exact cache of the frozen part for the specified precision. No generated answer distribution or policy score is reused across updates.
+* Verify cached probabilities against an unbranched full-model forward on selected prefixes, including after updating the scales. Compare the gradients on a small differentiable reference. Retain the IDs, target integers, constrained sampled actions, numerical evaluation summaries and scale differences from initialization. The original weights and prompts stay outside Git.
+
+## Six policies at two learning rates
+
+Use 20 independent training tapes (601–620), each shared across all six arms and both rates. One pretrained initialization is common to all. Draw 16 training prompts independently with replacement per update. Run 400 updates with AdamW, betas (0.9,0.95), zero weight decay, epsilon $10^{-8}$ and no clipping. Use both 0.005 and 0.02 as learning rates throughout. A typical pretrained scale is about 3.66. These rates are an exploratory sensitivity check, with no test-based selection.
+
+1. **Preselect, Race and Audit** use the primary four-of-eight rules, including Audit's continuation probability and control of 1/2. Generate fresh responses with common action uniforms per step. Break ties independently of the responses. As in the primary experiment, all potential answers are available for measurement and only the permitted observations determine gradient coefficients.
+2. **Reverse** keeps the first four after adding two waiting steps to one-digit answers only. It reverses priority between short and long completions. It probes which way the scheduler pushes. It uses the same plan and tie randomness.
+3. **Mean Preselect and Mean Race** use the same prompt tape with no response sampling noise. Integrate each prompt's expected raw gradient against all possible answer patterns. Combine the 100 probabilities into duration and reward cells. Contract their probability derivatives with the [order-statistic coefficients](population.md), holding the coefficients fixed during backpropagation. Mean Audit coincides with Mean Preselect. These are controls for sampling noise, with access to the full distribution. None of these experiments measure production latency.
+
+## Reporting and checks
+
+For each policy record the probability of a correct answer averaged over the 890 test prompts, the probability of a one-digit output, and the fraction of greedy responses correct. Compute these directly from the categorical probabilities. Report initial and final scores, plus the final probability of success within each gold answer length. The policy's greedy response is obtained by the two sequential decisions. For the three main differences (Race minus Preselect, Audit minus Race and Audit minus Preselect) at the two rates, use 95% simultaneous Bonferroni-adjusted Student intervals over the 20 matched training tapes. This is a separate six-comparison family and conditions on the fixed questions and initialization. Report reversed and mean-gradient controls descriptively. For sensitivity to the test set, also resample tapes and test questions independently with replacement, 4,000 times using the configured bootstrap seed. Preserve the pairing and report pointwise percentile intervals.
+
+Check the probability mass and grammar, compare exact coefficients against explicit small examples, validate the signal from unseen rewards is masked, verify the sampled tape summaries, and compare a full model to its cached readout. Report any departures from this plan. The question selection uses the range of the answer, fixed before model training. Results cannot establish transfer to general long-form language generation, other grammar choices or full-model tuning. Pretraining contamination is unknown.
+
+## Overlap check
+
+All 2,938 selected training and test questions have distinct normalized question text. We apply Unicode NFKC and case folding, extract runs of ASCII letters or digits, then join them with spaces. This cannot rule out paraphrases, shared problem templates or prior exposure in pretraining. The free-form 256-question measurement and restricted test share 165 row IDs.
+
+## Results under the original instruction
+
+The 240 trials took 96,000 optimizer steps. In 160 trials we drew 8,192,000 potential responses and applied the observation masks. The other 80 integrated over possible groups. The test metric is the expected score of **one unscreened draw**, computed exactly from the policy. This evaluation never selects the shortest completions.
+
+| Learning rate | Preselect | Race | Audit | Reverse | Mean Preselect | Mean Race |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.005 | 2.90% | 2.93% | 2.89% | 2.75% | 3.35% | 3.27% |
+| 0.020 | 3.81% | 3.61% | 3.71% | 3.05% | 4.25% | 3.88% |
+
+All six adjusted intervals include zero. Race minus Preselect was +0.032 percentage points [−0.022, +0.086] at 0.005 and −0.200 [−0.402, +0.001] at 0.020. The two paired comparisons between mean-gradient rules both favored Mean Preselect. Their pointwise intervals become wider when resampling both test questions and training tapes, crossing zero at the lower rate. Reversing priority pushed one-digit output probability down at both rates and reduced success. See the [full summary](../evidence/numbers/summary.json) for all arm means, training tapes, greedy results, splits by answer length and crossed intervals.
+
+### How far do guesses get?
+
+The constrained pretrained policy started at 2.45%. We added these references after inspecting the low success probabilities. An independent uniform guess scores 1%. A guess drawn from the training answer histogram scores 2.14%. The training mode, 4, scores 35/890 or **3.93%**. This last rule beats the mean of every sampled method, though the high-rate Mean Preselect policy scores 4.25%. A higher score than the initialization offers weak evidence of problem solving on this task.
+
+For each policy, let $p_i(y)$ be its probability of answer $y$ on test question $i$, and $f(y)$ the test label frequency. Randomly assigning the true labels to questions without replacement yields expected success $\sum_y f(y) \bar p(y)$, where $\bar p$ is one fitted policy’s average prediction over questions. This check holds fixed both the prediction and label histograms. We compute the expectation exactly, including assignments that leave some questions in place. Initial success was 2.45% with matched labels and 1.66% with random assignment. At rate 0.020, Preselect scored 3.81% versus 2.54%, Race 3.61% versus 2.36% and Audit 3.71% versus 2.41%. Matching the right question helps, but this check cannot separate arithmetic reasoning from memorization or cues in the wording. See [all comparisons](../evidence/numbers/controls.json).
+
+### Independent checks
+
+* A [separate NumPy implementation](../hedge/number_controls.py) scales the output matrix and walks the grammar by integer value. Across 241 initial and fitted readouts its greedy choices agreed on all 890 questions. The largest absolute discrepancy in probability of success or a single digit was $1.06\times10^{-14}$ or less. A second Python installation retrained all 240 trials from the [portable tensors](number-kit.md). All recorded arrays matched exactly on this CPU.
+* We evaluate each reserved prefix in the full model as a separate history for the probability and gradient checks. Before fitting, the maximum absolute probability discrepancy was below $7\times10^{-6}$ and the relative gradient discrepancy was below $3\times10^{-6}$. After applying the high-rate Audit fit for tape 601 these became less than $4\times10^{-6}$ and $3\times10^{-6}$ respectively. The gradient check tests one scalar projection of the log probabilities. See the [cached inputs](../evidence/numbers/inputs.json) and [post-fit check](../evidence/numbers/full-model-check.json).
+* To check the row order after bucketing prompts by length, we reloaded 16 original rows by ID, eight per split at evenly spaced positions including the endpoints. With the original weights and unpadded histories, the largest absolute discrepancy over 1,600 answer probabilities was $4.19\times10^{-6}$ or less. [All 16 records](../evidence/numbers/alignment.json) are available.
+
+A separate [instruction sensitivity test](wording.md) changes only how the range is written. Its predictions were recorded after this study.

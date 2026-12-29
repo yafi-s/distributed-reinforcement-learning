@@ -1,0 +1,46 @@
+\topic{Local direction test}
+\section{When a step in the mean direction hurts}\label{sec:flip}
+On the supervised seed-101 grid model, one of 61 prompts with gradients above
+threshold gave a negative cosine. We selected it for follow-up after observing
+the result. The goal is two moves east. Of 6,553 possible routes, 613 reach it.
+For a single sample the direct route alone accounts for 93.855\% probability.
+
+\resultfig{reversal}{Each marker is a new sum of path probabilities at a displaced copy
+of the original policy. Lines connect measurements. Positive distance follows
+the expected raw update, normalized to unit length. Dashed line at original success.}
+
+\term{An independent calculation.}
+We rebuilt the trajectory set by depth-first traversal and scored every complete
+route in float64 with ordinary causal attention and no prefix reuse. We computed
+the Race coefficients again by counting shorter, tied and later samples with
+multinomial probabilities. Conditional on the number selected from the tied
+block, the selected marks are i.i.d.\ from the block. Replacing one selected
+factor $p^d$ by $d p^{d-1}$ counts the possible positions for its score.
+Unselected draws contribute probability mass only.
+
+The cosine of the resulting Race direction with $\nabla q$ is $-0.591$, where
+$q$ is the chance that a single sample reaches the goal. The directional
+derivatives of $q$ along unit Preselect and Race updates are $+6.34$ and
+$-3.75$, respectively. Central differences at distance $10^{-4}$ agree to
+two decimal places. No optimizer enters this calculation.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{One sample} &\multicolumn{2}{c}{Fastest four of eight}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Weights & Fail by 2 & Fail later & Succeed & Success share & Mixed\\
+\midrule
+\tabledata{reversal}\bottomrule
+\end{tabular*}
+\captionof{table}{All entries in percent. Interventions take a positive step of
+length $10^{-3}$. The final two columns integrate over new races at those weights.}
+\end{center}
+\term{A misleading improvement.}
+Race has filled its four slots by move two with probability 99.998\%. Its step
+reduces the chance of a fast failure by 0.035 percentage points but increases
+later failures by 0.424 points. The fraction correct among the fastest four
+rises as the success of a single sample falls. Preselect moves both quantities
+in the other direction. This is a local effect on one prompt.
+We rechecked all 22 negative pairs using double precision and a second
+coefficient calculation. Every sign persisted.

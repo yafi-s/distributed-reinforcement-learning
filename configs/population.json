@@ -1,0 +1,11 @@
+{
+  "seeds": [101, 111],
+  "tasks": ["arithmetic", "grid"],
+  "arms": ["warm", "uniform", "race", "audit"],
+  "validation_start": 2048,
+  "prompts": 64,
+  "launch": 8,
+  "keep": 4,
+  "temperature": 1,
+  "path_chunk": 1024
+}

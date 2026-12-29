@@ -1,0 +1,37 @@
+\topic{Training seed sensitivity}
+\section{All primary training pairs}\label{app:seeds}
+Each cell is the percentage of correct samples out of 8,192 draws at step 400.
+A training seed is the unit of replication. Methods share an initialization and
+sampling streams within each row and task.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Arithmetic}&\multicolumn{3}{c}{Grid}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Seed & Preselect & Race & Audit & Preselect & Race & Audit\\
+\midrule
+\tabledata{paired}\bottomrule
+\end{tabular*}
+\captionof{table}{Terminal sampled success (\%). The corresponding greedy and budget
+scores and policy checksums are in \code{evidence/study/scores.csv}.}
+\end{center}
+
+\subsection{Sensitivity to removing one seed}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Task & Contrast & Median & Positive & Tied & Negative & Omit one\\
+\midrule
+\tabledata{stability}\bottomrule
+\end{tabular*}
+\captionof{table}{Median within-seed difference in percentage points, counts by sign
+and range of the 20 means obtained by deleting one seed. The sign counts compare
+unrounded success fractions. The range is a sensitivity measure without a coverage
+interpretation.}
+\end{center}
+
+For each of the six primary contrasts with paired differences $x_s$, compute
+$\bar{x}\pm t_{19,\,1-0.05/12}\,\mathrm{sd}(x_s)/\sqrt{20}$ with sample standard
+deviation. Bonferroni allows dependent contrasts.

@@ -1,0 +1,40 @@
+\topic{Training with fitted rules}
+\section{Changing how the extra answer is spent}\label{sec:fitted}
+Lottery sometimes finishes all four late answers. Nested uses Audit's reveal
+law but recombines groups. Allocation also fits the reveal count. All three
+resolve one extra answer in expectation (Section~\ref{sec:nesting}).
+
+\subsection{Which method estimates the gradient most precisely?}
+Fit the rule tables on supervised seeds 101--110. Measure error on seeds
+111--120 at the same validation prompts. For Qwen use the first 128 shuffled
+questions to fit and the rest to evaluate (Appendix~\ref{app:allocation}).
+
+\resultfig{nested}{Squared error relative to Audit on held-out pools. Below one favors
+the indicated alternative. Bars are pointwise 95\% paired bootstrap intervals from 4,000
+draws of the held-out units with the calibration held fixed.}
+
+\subsection{Which method learns a better policy?}
+Run 60 additional trajectories of 400 on-policy updates from the 20 held-out
+supervised models, freezing the rule tables. Use the original scoring procedure.
+We specified this exploratory comparison during primary training, before fitting
+the tables or scoring on test data.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Task & Method & Draw & Greedy & $-$ Preselect & $-$ Audit & Work & Barrier\\
+\midrule
+\tabledata{extra}\bottomrule
+\end{tabular*}
+\captionof{table}{Sampled and greedy success (\%). Comparisons are paired differences
+in sampled success in percentage points with pointwise 95\% Student intervals over the
+ten common seeds. Work and barrier are totals in thousands averaged over seeds.}
+\end{center}
+
+Allocation reduced frozen squared error by 7.8\% on each synthetic task after
+rounding. Neither fitted method gave a clear training gain over Audit. Lottery
+had the smallest mean barrier of the three and the lowest mean test success.
+
+Expected work agrees only at fixed answers. Lengths and costs can change as
+policies diverge. Appendix~\ref{sec:forecast} tests a predictive control in 20 more runs.

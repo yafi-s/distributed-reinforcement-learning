@@ -1,0 +1,56 @@
+\topic{The update being estimated}
+\section{Completion order as a sampling rule}\label{sec:target}
+A learner requests $k$ answers to one prompt. It could preselect $k$ random streams and wait
+for every one, race $n>k$ independent answers, or duplicate a stalled computation with the
+same intended answer. Only the second strategy makes finishing early a condition for inclusion.
+This distinction matters even with a frozen policy, perfect verification and no queueing.
+
+\subsection{Target and conditioning}
+Fix a prompt $x$ and policy $\pi_\theta$. A logical ticket $i$ specifies a response $y_i$, binary
+reward $r_i$, duration $L_i$ and score
+$s_i=\nabla_\theta\log\pi_\theta(y_i\mid x)$. The score sums over all generated actions,
+including a sampled stop. Let $H$ be the first $k$ tickets to complete, with random tie
+breaking. Let $U$ be a uniform $k$-subset of the $n$ tickets independent of these quantities.
+Throughout Sections~\ref{sec:target}--\ref{sec:bounds}, conditional statements hold the
+potential responses, rewards, scores and ordering fixed.
+
+For $2\le k\le n$ and $|S|=k$, define $\bar r_S=k^{-1}\sum_{i\in S}r_i$ and
+\begin{equation}\label{eq:target}
+  G(S)=\frac{1}{k}\sum_{i\in S}
+     \frac{r_i-\bar r_S}{\sqrt{\bar r_S(1-\bar r_S)}}\,s_i,
+  \qquad \T=\binom{n}{k}^{-1}\sum_{|S|=k}G(S).
+\end{equation}
+Set $G(S)=0$ when all rewards agree. $G(S)$ is a GRPO-style score update~\cite{shao},
+with population standard deviation, advantages held fixed, and no length normalization,
+clipping or KL term. The learner minimizes the negative surrogate. The all-subset average
+$\T$ is a finite-population target. It differs in general from standardizing one group
+of size $n$. Under i.i.d. sampling the marginal distribution of $G(U)$ is that of an ordinary
+$k$-sample update.
+
+\subsection{When is the target a reward gradient?}
+Let $q=\Prb_\theta(r=1\mid x)$ lie in $(0,1)$ and assume a fixed verifier and the usual
+score-function identity. The mean scores given success and failure are $\nabla q/q$
+and $-\nabla q/(1-q)$, respectively. Under i.i.d. tickets, conditioning on
+$M\sim\mathrm{Binomial}(k,q)$ successes and substituting these two means yields
+\begin{equation}
+ \E[G(U)\mid x]=\frac{\E\sqrt{M(k-M)}}{kq(1-q)}\,\nabla q.
+\end{equation}
+The multiplier is one for $k=2$. For larger groups it can reweight prompts according to
+their difficulty. Recovering $\T$ preserves this particular weighting.
+
+\subsection{A sign reversal with three actions}\label{sec:toy}
+Consider a one-step policy with logits $\theta(0,1,3)$ for actions A, B and C, rewards
+$(1,0,1)$ and durations $(1,2,3)$. At $\theta=0$ each action has probability $1/3$.
+Its score is its feature minus $4/3$. Draw four and keep two. Only AB and BC are mixed
+pairs. Their updates are $-1/2$ and $+1$. Preselection gives each pair probability $2/9$.
+
+The race returns AB when there is one A and at least one B, in $4(2^3-1)=28$ of the
+81 ordered pools. BC requires one B and three Cs, in just four pools. Consequently
+\begin{equation}\label{eq:flip}
+ \E[G(U)] = \tfrac19,\qquad
+ \E[G(H)] = -\tfrac12\tfrac{28}{81}+\tfrac4{81} = -\tfrac{10}{81}.
+\end{equation}
+The reversal survives averaging over the entire sampling distribution. Even a fair mixture
+of the two estimates has expectation $-1/162$. Appendix~\ref{app:field} shows that this can happen even when the retained
+reward distribution is unchanged. It also proves that the expected Race field
+can fail to follow the gradient of \emph{any} scalar objective, even up to rescaling.

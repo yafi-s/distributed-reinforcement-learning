@@ -1,0 +1,122 @@
+{
+  "arithmetic-101-audit.json.gz": {
+    "policy": "1d2ae8da9941f33997cbd4aab03c474353ff29dae199c20bf017bf14b95ee75f",
+    "responses": 1272,
+    "states": 32
+  },
+  "arithmetic-101-race.json.gz": {
+    "policy": "c3e4a35540ca25e534903a840c0892c19e2efcca9e39ae039ab860111984c575",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-101-replica.json.gz": {
+    "policy": "8e241930518d9f4df9532ba75f78ac09530e5c10253ececf2e90bf97917fad3b",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-101-uniform.json.gz": {
+    "policy": "8e241930518d9f4df9532ba75f78ac09530e5c10253ececf2e90bf97917fad3b",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-102-audit.json.gz": {
+    "policy": "3fbf4a8907997e2426fe7c681e5a231f5f91d9d82957855e1eea3bcebf394051",
+    "responses": 1264,
+    "states": 32
+  },
+  "arithmetic-102-race.json.gz": {
+    "policy": "935e310e96eb5fe80266c61f8f8beeab3cd0acca94e3c5015d2d0837f5144b49",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-102-replica.json.gz": {
+    "policy": "dd65477d770554b1cfd02d05ad28041a50757c58cb9aad994b7870225398e2ea",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-102-uniform.json.gz": {
+    "policy": "dd65477d770554b1cfd02d05ad28041a50757c58cb9aad994b7870225398e2ea",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-103-audit.json.gz": {
+    "policy": "6011fb07bfd8869a094bd8685e78a9ce68be3e101be2a387271bf5fef5f5cdb2",
+    "responses": 1313,
+    "states": 32
+  },
+  "arithmetic-103-race.json.gz": {
+    "policy": "d3b20e7f7e2e92d50ac648dae12a8859f64f1ce244b80041cfc66b98c13c28fa",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-103-replica.json.gz": {
+    "policy": "c5454dca19ee053b4477a1c7b91303b6a18f20efef1742a3e39603357004ef6b",
+    "responses": 1024,
+    "states": 32
+  },
+  "arithmetic-103-uniform.json.gz": {
+    "policy": "c5454dca19ee053b4477a1c7b91303b6a18f20efef1742a3e39603357004ef6b",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-101-audit.json.gz": {
+    "policy": "7285dd6a0c97c7cc030aea44ebe169d358c24ecd3123076b85b051b82658c457",
+    "responses": 1278,
+    "states": 32
+  },
+  "grid-101-race.json.gz": {
+    "policy": "759d9e5c47716030912c1a8ff50c6ccb9aab47acb6e5b1dce8a9c2e292630154",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-101-replica.json.gz": {
+    "policy": "15152e20caf07df386bb53e8f2b112bbfeb006c82261f4392bb0622b52d78728",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-101-uniform.json.gz": {
+    "policy": "15152e20caf07df386bb53e8f2b112bbfeb006c82261f4392bb0622b52d78728",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-102-audit.json.gz": {
+    "policy": "d15deb69e580fab44be5b99ee8edf9f081592de601e772f0da53468123298e17",
+    "responses": 1337,
+    "states": 32
+  },
+  "grid-102-race.json.gz": {
+    "policy": "bf35a26b596726aabd8232bd7369b794a91dd2ba43975cd17afd172ba81aebc5",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-102-replica.json.gz": {
+    "policy": "1ad4f1b8c50bb02a66e0384a286a06eda45d14e0b7cda72d9a3a4d1523289f13",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-102-uniform.json.gz": {
+    "policy": "1ad4f1b8c50bb02a66e0384a286a06eda45d14e0b7cda72d9a3a4d1523289f13",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-103-audit.json.gz": {
+    "policy": "d9c51b888a6255865f77ccf47325fa82011dd19600b5249d782ff9b8e49529ce",
+    "responses": 1275,
+    "states": 32
+  },
+  "grid-103-race.json.gz": {
+    "policy": "e6632a3cc0249a4da0f2787b8233f4d8e2afd9b6a1b6b27fe471d6bb5c652be6",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-103-replica.json.gz": {
+    "policy": "f368202b28b167efbe38769918cbd803f5dd3294d3aa60fc79f5d2c59fbf3e74",
+    "responses": 1024,
+    "states": 32
+  },
+  "grid-103-uniform.json.gz": {
+    "policy": "f368202b28b167efbe38769918cbd803f5dd3294d3aa60fc79f5d2c59fbf3e74",
+    "responses": 1024,
+    "states": 32
+  }
+}

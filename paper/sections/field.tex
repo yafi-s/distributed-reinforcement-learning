@@ -1,0 +1,54 @@
+\topic{What the logs cannot identify}
+\section{Does Race follow any scalar objective?}\label{app:field}
+Consider a four-action policy. Each action specifies a duration (fast or slow)
+and a reward (zero or one). Let $x$ be the probability of a fast action, $q+d$
+success given fast, and $q$ success given slow. All three probabilities lie in
+$(0,1)$. Draw $n$ actions independently and keep the fastest $k$, with ties
+independent of reward. Write $g=(g_x,g_q,g_d)$ for the expected raw update.
+
+\term{Proposition.} For every $n>k\ge2$, no neighborhood of a point with $d=0$
+admits a positive $C^1$ scalar $h$ and objective $V$ such that $hg=\nabla V$.
+
+\term{Proof.} Let $N\sim\mathrm{Bin}(n,x)$, $M=\min(N,k)$ and $a(x)=\E M/k$.
+Denote the ordinary group multiplier in Section~\ref{sec:target} by $c(q)>0$.
+On $d=0$ the retained marks remain i.i.d.\ given all durations. Each retained
+weight $W_i$ from~\eqref{eq:target} has conditional mean zero. The score for $x$
+depends only on duration, and that for $d$ equals the score for $q$ times the fast
+indicator. By symmetry,
+\[
+ g=(0,c(q),a(x)c(q))\quad\text{on }d=0.
+\]
+For $X\sim\mathrm{Bin}(n-1,x)$, differentiating the capped count one trial at a
+time gives $\partial_x g_d=c(q)(n/k)\Prb(X\le k-1)$. To compute $\partial_d g_x$,
+write $S$ for the retained fast indices. The sample update in $x$ equals
+$\sum_{i\in S} W_i/[x(1-x)]$. The conditional mark score for $d$ on this surface
+is $\sum_{j\in S}(r_j-q)/[q(1-q)]$. Conditional on durations, for retained indices
+\[
+  \frac{\E[W_i(r_j-q)]}{q(1-q)}=
+  \begin{cases}c(q)/k & i=j,\\
+  -c(q)/[k(k-1)] & i\ne j.
+  \end{cases}
+\]
+The diagonal follows from $g_q$, the other entries from $\sum_i W_i=0$. Multiply
+the sample update by the mark score and sum over $i,j\in S$. Then
+\begin{align*}
+ \partial_d g_x&=\frac{c(q)\E[M(k-M)]}{k(k-1)x(1-x)},\\
+ \partial_x g_d-\partial_d g_x
+ &= c(q)\frac{n(n-k)}{k(k-1)}\frac{x}{1-x}\Prb(X\le k-2)>0.
+\end{align*}
+For the subtraction use $\E[M(k-M)]=nx\E[(k-1-X)_+]$. Expanding the two
+binomial sums and matching degrees with $1=x+(1-x)$ leaves coefficients
+$j\binom{n-1}{j}-(k-j)\binom{n-1}{j-1}=(n-k)\binom{n-1}{j-1}$ for $1\le j<k$.
+Symmetry of the $x,q$ mixed partials of $V$ would force $\partial_x h=0$.
+The $x,d$ partials then require $h(\partial_x g_d-\partial_d g_x)=0$, a
+contradiction. This concerns the expected field. A frozen sample can have
+its own surrogate loss. For a different obstruction involving a missing discount,
+see Nota and Thomas~\cite{nota}.
+
+\term{Identical logs, opposite directions.}
+Set $x=q=1/2$, $d=0$, $n=8,k=4$. Here $a=221/256$. Hold $x$ fixed and vary
+the two conditional success probabilities with scalar slopes $(-1/2,1)$ or
+$(1,-1/2)$ in fast, slow order. Both policies produce identical logs at this
+point and have Preselect update $c/4$. Race gives $-151c/512$ and $+407c/512$.
+Length and reward alone cannot distinguish the signs. We check the means and
+mixed partials with all $4^8$ ordered groups in \code{python -m hedge.field}.

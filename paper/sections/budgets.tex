@@ -1,0 +1,42 @@
+\topic{Simultaneous launch}
+\section{Counting every canceled prefix}\label{sec:budget}
+At equal updates a method can use up to twice as many launched streams as
+Preselect. Here we hold one idealized resource fixed at a time and allow the
+number of complete optimizer steps to change. For a given training trajectory we
+store the last checkpoint with cost at or below the cap, up to 400 updates. This
+operation uses the costs logged along that trajectory. We never interpolate between
+models or select the best test score.
+
+\resultfig{caps}{Differences from Preselect at each stopping rule. The first row repeats
+the adjusted intervals. Budget rows show pointwise paired 95\% intervals. The token and
+barrier experiments charge for different resources and can select different checkpoints.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Arithmetic} & \multicolumn{2}{c}{Grid}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & 74k tokens & 18k barrier & 40k tokens & 10k barrier\\
+\midrule
+\tabledata{budgets}\bottomrule
+\end{tabular*}
+\captionof{table}{Mean sampled test success in percent and mean number of updates
+in parentheses. The permuted control has no associated physical schedule.}
+\end{center}
+
+Under the token caps, Audit could afford only 53\% as many updates as Preselect
+and trailed by 1.96 and 3.16 points. The barrier caps allowed it more updates
+than Preselect. The gaps narrowed to 0.53 and 1.13 points. Census had the
+highest mean in both barrier comparisons despite taking fewer steps.
+\term{Token cap.} Each lane incurs work for every generated token until completion
+or cancellation. In the example on page 1 the four early failures use four tokens.
+The other four tickets have each already consumed one token when the race ends.
+Stopping then costs eight. Resolving the two outstanding planned paths to their
+fifth move adds eight more.
+
+\term{Barrier cap.} Sum the time of the last required completion for each prompt
+under the ideal launch model of~\eqref{eq:cost}. In the example the race takes one
+round and continuation takes five rounds in total. This accounting assumes enough
+lanes for immediate launch. On a fixed pool of four workers an eight-way launch
+can queue behind other samples. Section~\ref{sec:latency} measures collection time
+in that regime.

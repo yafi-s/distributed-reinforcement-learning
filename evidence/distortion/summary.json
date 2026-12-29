@@ -1,0 +1,1832 @@
+{
+  "answers": 262144,
+  "errors": [
+    {
+      "groups": 2,
+      "mean_error": 0.6042863205550747,
+      "median_absolute_error": 0.47260358275812875,
+      "method": "plugin",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 2,
+      "mean_error": 0.5606706505269018,
+      "median_absolute_error": 0.463362569977266,
+      "method": "plugin",
+      "metric": "null",
+      "negative": 0
+    },
+    {
+      "groups": 2,
+      "mean_error": -0.09508200502674351,
+      "median_absolute_error": 0.16946859844590711,
+      "method": "plugin",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 2,
+      "mean_error": 0.4994953618734375,
+      "median_absolute_error": 0.4534366254395129,
+      "method": "plugin",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 2,
+      "mean_error": -0.02591172720302623,
+      "median_absolute_error": 0.1918205218136124,
+      "method": "cross",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 2,
+      "mean_error": 0.002702887178789814,
+      "median_absolute_error": 0.10157776930305028,
+      "method": "cross",
+      "metric": "null",
+      "negative": 7
+    },
+    {
+      "groups": 2,
+      "mean_error": 0.04124926241264522,
+      "median_absolute_error": 0.21585311520507633,
+      "method": "cross",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 2,
+      "mean_error": 0.13439046535939134,
+      "median_absolute_error": 0.17818099520885033,
+      "method": "cross",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 4,
+      "mean_error": 0.40611811092247835,
+      "median_absolute_error": 0.3702977219182151,
+      "method": "plugin",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 4,
+      "mean_error": 0.30311093069426964,
+      "median_absolute_error": 0.26783218577786544,
+      "method": "plugin",
+      "metric": "null",
+      "negative": 0
+    },
+    {
+      "groups": 4,
+      "mean_error": -0.1526214148516909,
+      "median_absolute_error": 0.16807522731526936,
+      "method": "plugin",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 4,
+      "mean_error": 0.28544330787834127,
+      "median_absolute_error": 0.27115351861574655,
+      "method": "plugin",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 4,
+      "mean_error": 0.08824554958320802,
+      "median_absolute_error": 0.13208196697200375,
+      "method": "cross",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 4,
+      "mean_error": 0.006192452034532912,
+      "median_absolute_error": 0.046771336321047866,
+      "method": "cross",
+      "metric": "null",
+      "negative": 7
+    },
+    {
+      "groups": 4,
+      "mean_error": -0.0691749206952337,
+      "median_absolute_error": 0.12461712369673222,
+      "method": "cross",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 4,
+      "mean_error": 0.07852813654258815,
+      "median_absolute_error": 0.0665070139669332,
+      "method": "cross",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 8,
+      "mean_error": 0.15953586719832555,
+      "median_absolute_error": 0.1716492230709753,
+      "method": "plugin",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 8,
+      "mean_error": 0.15307820045496529,
+      "median_absolute_error": 0.15562279447891722,
+      "method": "plugin",
+      "metric": "null",
+      "negative": 0
+    },
+    {
+      "groups": 8,
+      "mean_error": -0.052439371983842624,
+      "median_absolute_error": 0.10696084902057595,
+      "method": "plugin",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 8,
+      "mean_error": 0.10510740335910192,
+      "median_absolute_error": 0.1466747578101062,
+      "method": "plugin",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 8,
+      "mean_error": -0.0018785868775452255,
+      "median_absolute_error": 0.09697275004423193,
+      "method": "cross",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 8,
+      "mean_error": 0.009978537058625262,
+      "median_absolute_error": 0.01369865503587449,
+      "method": "cross",
+      "metric": "null",
+      "negative": 5
+    },
+    {
+      "groups": 8,
+      "mean_error": -0.014647602466405923,
+      "median_absolute_error": 0.06395532628380218,
+      "method": "cross",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 8,
+      "mean_error": 0.001336999466343608,
+      "median_absolute_error": 0.10611678791183143,
+      "method": "cross",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 16,
+      "mean_error": 0.07418593177496119,
+      "median_absolute_error": 0.09034244324236063,
+      "method": "plugin",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 16,
+      "mean_error": 0.07262278735052007,
+      "median_absolute_error": 0.06424999361552003,
+      "method": "plugin",
+      "metric": "null",
+      "negative": 0
+    },
+    {
+      "groups": 16,
+      "mean_error": -0.04181450673858715,
+      "median_absolute_error": 0.04587463790777663,
+      "method": "plugin",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 16,
+      "mean_error": 0.034109737323964454,
+      "median_absolute_error": 0.04309621125511842,
+      "method": "plugin",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 16,
+      "mean_error": -0.008233203354905978,
+      "median_absolute_error": 0.03481566718108322,
+      "method": "cross",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 16,
+      "mean_error": 0.003906271989912752,
+      "median_absolute_error": 0.009808242348643723,
+      "method": "cross",
+      "metric": "null",
+      "negative": 10
+    },
+    {
+      "groups": 16,
+      "mean_error": -0.023970791398925467,
+      "median_absolute_error": 0.04371246040666593,
+      "method": "cross",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 16,
+      "mean_error": -0.017723229539635163,
+      "median_absolute_error": 0.058968554512771276,
+      "method": "cross",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 32,
+      "mean_error": 0.04149803274970244,
+      "median_absolute_error": 0.030573156661837797,
+      "method": "plugin",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 32,
+      "mean_error": 0.040899959363763054,
+      "median_absolute_error": 0.03561959923643261,
+      "method": "plugin",
+      "metric": "null",
+      "negative": 0
+    },
+    {
+      "groups": 32,
+      "mean_error": -0.027292650009445037,
+      "median_absolute_error": 0.039775563402591474,
+      "method": "plugin",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 32,
+      "mean_error": 0.01180947593156468,
+      "median_absolute_error": 0.035250577317215315,
+      "method": "plugin",
+      "metric": "norm",
+      "negative": null
+    },
+    {
+      "groups": 32,
+      "mean_error": 0.0007163394537601665,
+      "median_absolute_error": 0.025717163180393493,
+      "method": "cross",
+      "metric": "distortion",
+      "negative": null
+    },
+    {
+      "groups": 32,
+      "mean_error": 0.005872847225290618,
+      "median_absolute_error": 0.008232975950417953,
+      "method": "cross",
+      "metric": "null",
+      "negative": 6
+    },
+    {
+      "groups": 32,
+      "mean_error": -0.018396438582527583,
+      "median_absolute_error": 0.04408429581913659,
+      "method": "cross",
+      "metric": "projection",
+      "negative": null
+    },
+    {
+      "groups": 32,
+      "mean_error": -0.013814601291426615,
+      "median_absolute_error": 0.03462072429118884,
+      "method": "cross",
+      "metric": "norm",
+      "negative": null
+    }
+  ],
+  "groups": 32768,
+  "policies": [
+    {
+      "arm": "warm",
+      "estimates": [
+        {
+          "distortion": 2.3003663971275974,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.5441785892266036,
+          "null": 1.3886059711093117,
+          "projection": 1.220267028842981
+        },
+        {
+          "distortion": 1.0656677024562535,
+          "groups": 2,
+          "method": "cross",
+          "norm": 0.9575190641690448,
+          "null": 0.2987536529260848,
+          "projection": 1.4495667031952015
+        },
+        {
+          "distortion": 1.424729690455971,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.3249871864623084,
+          "null": 0.662862703713722,
+          "projection": 1.233081433037194
+        },
+        {
+          "distortion": 0.8639448830515043,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.033846877799756,
+          "null": 0.11191430077292434,
+          "projection": 1.3351148495059033
+        },
+        {
+          "distortion": 0.926866737375762,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.1513457282347974,
+          "null": 0.28432086623999714,
+          "projection": 1.2988063681089332
+        },
+        {
+          "distortion": 0.6271272821435488,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.991718270984006,
+          "null": 0.005793312210432366,
+          "projection": 1.3336926476087438
+        },
+        {
+          "distortion": 0.6122310002935792,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0165968681221544,
+          "null": 0.11812516963951085,
+          "projection": 1.2127207369790867
+        },
+        {
+          "distortion": 0.46511809012145544,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.9341843606878618,
+          "null": -0.015001859957977579,
+          "projection": 1.2256686423382035
+        },
+        {
+          "distortion": 0.5459360902318479,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 0.944498936091286,
+          "null": 0.07027502682270834,
+          "projection": 1.2377470699944557
+        },
+        {
+          "distortion": 0.4750770822237719,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9044923725697877,
+          "null": 0.008064083197435252,
+          "projection": 1.24318372374955
+        }
+      ],
+      "scale": 5370.855636973041,
+      "seed": 101,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.4485304229463484,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 1.2006322223770103
+      }
+    },
+    {
+      "arm": "warm",
+      "estimates": [
+        {
+          "distortion": 1.1798859025255037,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.6735483396670494,
+          "null": 0.5637142234532753,
+          "projection": 0.1572069897604903
+        },
+        {
+          "distortion": 0.5656509928763769,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.2397604566384877,
+          "null": 0.10035188633376589,
+          "projection": 0.44799559653705645
+        },
+        {
+          "distortion": 0.5968290850420943,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.237329467619725,
+          "null": 0.2553947989819642,
+          "projection": 0.5409323418234354
+        },
+        {
+          "distortion": 0.32947284902541374,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.0077493817390777,
+          "null": 0.047118788014586896,
+          "projection": 0.6576818376793746
+        },
+        {
+          "distortion": 0.4671773836939604,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.1126004466284114,
+          "null": 0.14305874109408828,
+          "projection": 0.6526677429044843
+        },
+        {
+          "distortion": 0.3417550422496333,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.0087649876084377,
+          "null": 0.04100368570992859,
+          "projection": 0.7090805498207148
+        },
+        {
+          "distortion": 0.4540893072506499,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0783836258423858,
+          "null": 0.06558424705914749,
+          "projection": 0.6287005154306802
+        },
+        {
+          "distortion": 0.39309184367599814,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.0295915432363703,
+          "null": 0.011945660396921931,
+          "projection": 0.6544544139171903
+        },
+        {
+          "distortion": 0.38367376332717834,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 0.9975025486395069,
+          "null": 0.038021669678356865,
+          "projection": 0.6949608859661298
+        },
+        {
+          "distortion": 0.3542513106495674,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9744346651495305,
+          "null": 0.011185722645163135,
+          "projection": 0.7060681323554981
+        }
+      ],
+      "scale": 27458.057511546736,
+      "seed": 101,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.3491684676013076,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.6728963984435485
+      }
+    },
+    {
+      "arm": "uniform",
+      "estimates": [
+        {
+          "distortion": 0.8785759864899327,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.4715145141786965,
+          "null": 0.471958677905255,
+          "projection": 1.0229072425436643
+        },
+        {
+          "distortion": 0.3294748363948742,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.0875889003951038,
+          "null": -0.15237423839138062,
+          "projection": 1.1983594930300054
+        },
+        {
+          "distortion": 0.6694507078126029,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.2003044979105333,
+          "null": 0.2695812331092905,
+          "projection": 0.9712800244235693
+        },
+        {
+          "distortion": 0.35590297016385386,
+          "groups": 4,
+          "method": "cross",
+          "norm": 0.9530277422469885,
+          "null": -0.029318553010000227,
+          "projection": 1.0842225983893563
+        },
+        {
+          "distortion": 0.5428028488636513,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.2273326524050814,
+          "null": 0.1687270291035086,
+          "projection": 0.7943131765191561
+        },
+        {
+          "distortion": 0.3739655581347941,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.096711083258425,
+          "null": 0.010296720276361741,
+          "projection": 0.8518679441649604
+        },
+        {
+          "distortion": 0.38083363482718746,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.11681926196484,
+          "null": 0.0947704469970454,
+          "projection": 0.8083559435924268
+        },
+        {
+          "distortion": 0.295229806144427,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.0595452728122408,
+          "null": 0.02417179770884116,
+          "projection": 0.8293735728938317
+        },
+        {
+          "distortion": 0.36556008593896777,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0567096141155516,
+          "null": 0.0483100585638552,
+          "projection": 0.8734369122096481
+        },
+        {
+          "distortion": 0.32073241318659146,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.027794752058565,
+          "null": 0.01099829884016096,
+          "projection": 0.8841794795226217
+        }
+      ],
+      "scale": 18419.723584086398,
+      "seed": 101,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.25859114079829726,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.9158731913973857
+      }
+    },
+    {
+      "arm": "uniform",
+      "estimates": [
+        {
+          "distortion": 0.6664207715829509,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.7316005082155388,
+          "null": 0.20345306027028437,
+          "projection": 1.0832863372658736
+        },
+        {
+          "distortion": 0.3066521529445974,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.525275661577663,
+          "null": -0.016229745895261962,
+          "projection": 1.2041271414294235
+        },
+        {
+          "distortion": 0.5351964832962882,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.0972415217417446,
+          "null": 0.055407126281087835,
+          "projection": 0.9257857411988141
+        },
+        {
+          "distortion": 0.4057610791698207,
+          "groups": 4,
+          "method": "cross",
+          "norm": 0.97324436163985,
+          "null": -0.08957256708974426,
+          "projection": 0.9406571239147709
+        },
+        {
+          "distortion": 0.32852647608787156,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 0.8192773769484932,
+          "null": 0.05311652895174438,
+          "projection": 0.7400717436281333
+        },
+        {
+          "distortion": 0.2588537873134854,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.7614688736310121,
+          "null": 0.0028875512073580677,
+          "projection": 0.7421984191996576
+        },
+        {
+          "distortion": 0.4014431063563744,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0096191024065981,
+          "null": 0.02283270265089557,
+          "projection": 0.7372034109395669
+        },
+        {
+          "distortion": 0.36729579587797945,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.9826184592202867,
+          "null": -0.007779267627170148,
+          "projection": 0.7398506002242418
+        },
+        {
+          "distortion": 0.3418578503015228,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0484956972532788,
+          "null": 0.030668408397480355,
+          "projection": 0.669704102429019
+        },
+        {
+          "distortion": 0.3229565925229848,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.0346691467530436,
+          "null": 0.01589134527295349,
+          "projection": 0.6724823959245712
+        }
+      ],
+      "scale": 173902.01828387895,
+      "seed": 101,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.26052411655031227,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.689650018136882
+      }
+    },
+    {
+      "arm": "race",
+      "estimates": [
+        {
+          "distortion": 1.3664210772285774,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.792024726461229,
+          "null": 1.2766760569086075,
+          "projection": 1.0004236454315953
+        },
+        {
+          "distortion": 0.007653376163883536,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.0932480343890294,
+          "null": 0.1023678952296594,
+          "projection": 0.8378697236358378
+        },
+        {
+          "distortion": 0.8456205832657379,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.6147501621406177,
+          "null": 0.4876051476982132,
+          "projection": 0.9297863853847723
+        },
+        {
+          "distortion": 0.2595378558442033,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.3088830305024377,
+          "null": -0.07027239401358194,
+          "projection": 0.9539403160076045
+        },
+        {
+          "distortion": 0.6385039790632707,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.1523406365440176,
+          "null": 0.3475169961301841,
+          "projection": 0.8906925526757403
+        },
+        {
+          "distortion": 0.33668512161005065,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.9749095103083433,
+          "null": 0.08747320820132069,
+          "projection": 0.8953313127041462
+        },
+        {
+          "distortion": 0.4963487643619976,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0415222834560613,
+          "null": 0.20413815698922017,
+          "projection": 0.8929196306161071
+        },
+        {
+          "distortion": 0.3379642419625442,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.9517021105610485,
+          "null": 0.08450116372956354,
+          "projection": 0.9092724462402624
+        },
+        {
+          "distortion": 0.43658341176627063,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 0.9958692427705779,
+          "null": 0.06428630891758934,
+          "projection": 0.9665914878071283
+        },
+        {
+          "distortion": 0.3604334689034535,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9537065535451671,
+          "null": 0.003918601124395327,
+          "projection": 0.9742198688150606
+        }
+      ],
+      "scale": 27135.528001722734,
+      "seed": 101,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.36681345755314587,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 1.0446751521394984
+      }
+    },
+    {
+      "arm": "race",
+      "estimates": [
+        {
+          "distortion": 1.1734692018014294,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.3566287525834353,
+          "null": 0.319385103934192,
+          "projection": -0.05377100213484054
+        },
+        {
+          "distortion": 1.0493778369929803,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.236314672847768,
+          "null": 0.04090413995290103,
+          "projection": 0.04951069038207334
+        },
+        {
+          "distortion": 1.0643868215151973,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.290557146409443,
+          "null": 0.18642528784364004,
+          "projection": -0.022423495600303545
+        },
+        {
+          "distortion": 0.9813856784929027,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.2367256163823581,
+          "null": 0.09997982027420413,
+          "projection": 0.007773778339532078
+        },
+        {
+          "distortion": 0.7007502777270095,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.1528632765326312,
+          "null": 0.04990784539450467,
+          "projection": 0.26832176619322246
+        },
+        {
+          "distortion": 0.6389580784550222,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.1155224925652378,
+          "null": 0.0016545399906587562,
+          "projection": 0.2824983269404131
+        },
+        {
+          "distortion": 0.5479125710723353,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0446701390541755,
+          "null": 0.01933613383741474,
+          "projection": 0.39778583818181545
+        },
+        {
+          "distortion": 0.515570085453068,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.0238893913983371,
+          "null": -0.004770489683406308,
+          "projection": 0.4053102563597748
+        },
+        {
+          "distortion": 0.5117410749255887,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0246502718404433,
+          "null": 0.02783386689151949,
+          "projection": 0.4050209406360451
+        },
+        {
+          "distortion": 0.4959743982258263,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.0148812016255413,
+          "null": 0.0146542284287991,
+          "projection": 0.40849876565111776
+        }
+      ],
+      "scale": 116888.68681693843,
+      "seed": 101,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.5314828563788836,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.41646112933634605
+      }
+    },
+    {
+      "arm": "audit",
+      "estimates": [
+        {
+          "distortion": 0.5514098692478252,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.2932700510211679,
+          "null": 0.561175063884593,
+          "projection": 1.160869526923064
+        },
+        {
+          "distortion": 0.07973766078937337,
+          "groups": 2,
+          "method": "cross",
+          "norm": 0.9965425144780413,
+          "null": 0.09110507957566195,
+          "projection": 1.1271706172189462
+        },
+        {
+          "distortion": 0.43676018855034965,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.156507954985046,
+          "null": 0.36157658146980093,
+          "projection": 1.0280697311302747
+        },
+        {
+          "distortion": 0.16508105140372306,
+          "groups": 4,
+          "method": "cross",
+          "norm": 0.9846177766418528,
+          "null": 0.1003713825761882,
+          "projection": 1.0545351096761015
+        },
+        {
+          "distortion": 0.4257748037458501,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.0833754562156355,
+          "null": 0.16818684786374616,
+          "projection": 0.9736167141769231
+        },
+        {
+          "distortion": 0.28813875957683466,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.9876120493351249,
+          "null": 0.014222277250406212,
+          "projection": 0.9904464245619715
+        },
+        {
+          "distortion": 0.29791174268627685,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.065858770021393,
+          "null": 0.10118495643597102,
+          "projection": 0.9637366125900997
+        },
+        {
+          "distortion": 0.22249064268796634,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.0174901443403863,
+          "null": 0.026170650639807138,
+          "projection": 0.9786009492241788
+        },
+        {
+          "distortion": 0.2569871202581063,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0285410560261394,
+          "null": 0.042598548895739836,
+          "projection": 0.9644325172358248
+        },
+        {
+          "distortion": 0.2215041587302102,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.0040672521918912,
+          "null": 0.00633795919929971,
+          "projection": 0.9725529034531829
+        }
+      ],
+      "scale": 18916.491045341158,
+      "seed": 101,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.23735529723068716,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 1.030078422770637
+      }
+    },
+    {
+      "arm": "audit",
+      "estimates": [
+        {
+          "distortion": 0.20428971438570673,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.4353587367003293,
+          "null": 0.10122638742003466,
+          "projection": 0.9975528114849511
+        },
+        {
+          "distortion": 0.022132738122676413,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.4072745397038,
+          "null": -0.006632761358891422,
+          "projection": 1.0261646835767837
+        },
+        {
+          "distortion": 0.19691710435298274,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.2385643901925054,
+          "null": 0.07132759983984137,
+          "projection": 0.7766558372665207
+        },
+        {
+          "distortion": 0.07036428515033284,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.194393895672894,
+          "null": 0.01441912672915403,
+          "projection": 0.7767897072964953
+        },
+        {
+          "distortion": 0.16364978868884342,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.2528050619054751,
+          "null": 0.063869475855767,
+          "projection": 0.8772971952043608
+        },
+        {
+          "distortion": 0.10943177899476875,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.2281905171963599,
+          "null": 0.03315651376683025,
+          "projection": 0.8811720073714701
+        },
+        {
+          "distortion": 0.1779778573162911,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0740564806469666,
+          "null": 0.013285356026145757,
+          "projection": 0.8248714336185831
+        },
+        {
+          "distortion": 0.1535646192565947,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.0583918362133018,
+          "null": -0.010657278538196568,
+          "projection": 0.8261827205590025
+        },
+        {
+          "distortion": 0.17675108423725472,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0078985615337588,
+          "null": 0.005195991611497886,
+          "projection": 0.9066014389459118
+        },
+        {
+          "distortion": 0.16440358939146843,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9997187847320926,
+          "null": -0.006373860134777623,
+          "projection": 0.9074969382177949
+        }
+      ],
+      "scale": 317282.9271186409,
+      "seed": 101,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.18929125647483191,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.8478304854108474
+      }
+    },
+    {
+      "arm": "warm",
+      "estimates": [
+        {
+          "distortion": 1.4422071833942278,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 2.0435754816000005,
+          "null": 1.2438197658471701,
+          "projection": 0.9813526064230099
+        },
+        {
+          "distortion": 0.2936535208353471,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.448742219712331,
+          "null": 0.257311503303292,
+          "projection": 1.1880643128336545
+        },
+        {
+          "distortion": 0.7685725215996738,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.3925653850963984,
+          "null": 0.6200590948694267,
+          "projection": 1.0151008078638877
+        },
+        {
+          "distortion": 0.18283468799762123,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.0046106810757236,
+          "null": -0.05144479340574847,
+          "projection": 1.1113157162701124
+        },
+        {
+          "distortion": 0.5205230477083609,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.048391163202284,
+          "null": 0.28231296286377,
+          "projection": 1.0577912376158145
+        },
+        {
+          "distortion": 0.23086191918605806,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.8631278874161747,
+          "null": -0.017620784655031793,
+          "projection": 1.1165092572870883
+        },
+        {
+          "distortion": 0.4566542316104467,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 0.9734725604632465,
+          "null": 0.15347460645582248,
+          "projection": 1.17956034422824
+        },
+        {
+          "distortion": 0.2782490898029044,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.8657072777429006,
+          "null": -0.006478264846234121,
+          "projection": 1.200130523378207
+        },
+        {
+          "distortion": 0.4023960845443705,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0626885324685205,
+          "null": 0.09700845631599153,
+          "projection": 1.1708037162208085
+        },
+        {
+          "distortion": 0.3078709076481626,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.0055390753297497,
+          "null": 0.008401868703400655,
+          "projection": 1.185215500947749
+        }
+      ],
+      "scale": 4904.03764247306,
+      "seed": 111,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.3346891501924312,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 1.2383605315857658
+      }
+    },
+    {
+      "arm": "warm",
+      "estimates": [
+        {
+          "distortion": 0.8310544078591322,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.2143944879273367,
+          "null": 0.454766462049277,
+          "projection": 0.35700665503569473
+        },
+        {
+          "distortion": 0.4782485300589052,
+          "groups": 2,
+          "method": "cross",
+          "norm": 0.8799526824300674,
+          "null": 0.12084253944008805,
+          "projection": 0.5293799093949683
+        },
+        {
+          "distortion": 0.9565625240815483,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.4201334584235707,
+          "null": 0.4483087902761229,
+          "projection": 0.13198681461536055
+        },
+        {
+          "distortion": 0.5977421758491718,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.086041770180855,
+          "null": 0.019380002503337688,
+          "projection": 0.40327760459584905
+        },
+        {
+          "distortion": 0.5692422908428927,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.142003787385415,
+          "null": 0.16825503945136172,
+          "projection": 0.41443337870575203
+        },
+        {
+          "distortion": 0.41492782633572944,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.0014441335036512,
+          "null": -0.007908947081604566,
+          "projection": 0.5183658818102788
+        },
+        {
+          "distortion": 0.48548725310393137,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 0.9940933701067319,
+          "null": 0.06291574017189257,
+          "projection": 0.4702644478094169
+        },
+        {
+          "distortion": 0.4166907660713578,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.9325184654021842,
+          "null": -0.008959206159090878,
+          "projection": 0.5061021673127093
+        },
+        {
+          "distortion": 0.3938579779633869,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 0.9580399013917088,
+          "null": 0.026914972078870236,
+          "projection": 0.5489991154797664
+        },
+        {
+          "distortion": 0.3646413019572664,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9318571846510109,
+          "null": -0.003355544156672167,
+          "projection": 0.562394977290469
+        }
+      ],
+      "scale": 22766.013093602705,
+      "seed": 111,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.37187278678179464,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.5462215258534052
+      }
+    },
+    {
+      "arm": "uniform",
+      "estimates": [
+        {
+          "distortion": 1.4727884216286473,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.8156783496219573,
+          "null": 0.7681317862672774,
+          "projection": 0.43722214940186277
+        },
+        {
+          "distortion": 0.0804699597410813,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.0853441334931508,
+          "null": -0.43360542609928426,
+          "projection": 0.9546611201867322
+        },
+        {
+          "distortion": 1.2986927266425614,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.6808490858780132,
+          "null": 0.33192581712420877,
+          "projection": 0.6485492255285383
+        },
+        {
+          "distortion": 0.8299665584578704,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.3588037677882392,
+          "null": -0.11572830759889689,
+          "projection": 0.8104388647027746
+        },
+        {
+          "distortion": 0.8657068626851318,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.3255545759885992,
+          "null": 0.19728780079809563,
+          "projection": 0.772046294075051
+        },
+        {
+          "distortion": 0.6326763901231173,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.1725748041765613,
+          "null": -0.01516222834546668,
+          "projection": 0.8338133603955555
+        },
+        {
+          "distortion": 0.5502487552221975,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.1475153016885826,
+          "null": 0.09224296322857412,
+          "projection": 0.8177921753867665
+        },
+        {
+          "distortion": 0.4228914674378957,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.074983492117139,
+          "null": -0.003469916208308967,
+          "projection": 0.8451741490489314
+        },
+        {
+          "distortion": 0.4643984984237139,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0032304604304447,
+          "null": 0.07045825111657568,
+          "projection": 0.9296041428698614
+        },
+        {
+          "distortion": 0.39902907712293595,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9654276981706659,
+          "null": 0.018277197795976086,
+          "projection": 0.9433358559964681
+        }
+      ],
+      "scale": 16728.055525655283,
+      "seed": 111,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.45007235499743703,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.8977187657307346
+      }
+    },
+    {
+      "arm": "uniform",
+      "estimates": [
+        {
+          "distortion": 0.8856710868710945,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.326978104932794,
+          "null": 0.22781177514594783,
+          "projection": 0.5556050576699811
+        },
+        {
+          "distortion": 0.6243830874407772,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.0640245407806195,
+          "null": -0.11864789845634277,
+          "projection": 0.5788809815149583
+        },
+        {
+          "distortion": 0.8311753710578165,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.278570022798438,
+          "null": 0.2660831384464404,
+          "projection": 0.39489131103519515
+        },
+        {
+          "distortion": 0.5595267043976444,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.0080691771481547,
+          "null": -0.03172326596420216,
+          "projection": 0.5260216864081091
+        },
+        {
+          "distortion": 0.6754705190295166,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.1085370311260012,
+          "null": 0.13575007389984006,
+          "projection": 0.5610513368878023
+        },
+        {
+          "distortion": 0.5510449801097625,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.9954333205537454,
+          "null": 0.003841353148944428,
+          "projection": 0.6194423675338303
+        },
+        {
+          "distortion": 0.5819479804956527,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0915416456180724,
+          "null": 0.05965988388565017,
+          "projection": 0.6604086894304235
+        },
+        {
+          "distortion": 0.5293752876280368,
+          "groups": 16,
+          "method": "cross",
+          "norm": 1.0453718653391126,
+          "null": 0.002800485186184868,
+          "projection": 0.6816746620261933
+        },
+        {
+          "distortion": 0.6205448348302308,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 0.9851651528842492,
+          "null": 0.01795875208231798,
+          "projection": 0.5718108853343278
+        },
+        {
+          "distortion": 0.5960841608424329,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9619062321260375,
+          "null": -0.009372225811481014,
+          "projection": 0.580829313660478
+        }
+      ],
+      "scale": 60239.39277834972,
+      "seed": 111,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.5014394942356919,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.6482111184859202
+      }
+    },
+    {
+      "arm": "race",
+      "estimates": [
+        {
+          "distortion": 0.7298756431970019,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.2000281694092336,
+          "null": 0.620973036648176,
+          "projection": 0.8983318067720449
+        },
+        {
+          "distortion": 0.00855452053438398,
+          "groups": 2,
+          "method": "cross",
+          "norm": 0.5713866488925762,
+          "null": -0.10078764337644115,
+          "projection": 1.2223694216622594
+        },
+        {
+          "distortion": 0.4630094345692104,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 0.9093376019064903,
+          "null": 0.3539641950863473,
+          "projection": 1.0521048806794082
+        },
+        {
+          "distortion": 0.012060378918211852,
+          "groups": 4,
+          "method": "cross",
+          "norm": 0.6552108629689167,
+          "null": -0.005476550985678759,
+          "projection": 1.1718826056272964
+        },
+        {
+          "distortion": 0.24914958733831263,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 0.9019823748553971,
+          "null": 0.18992690882258992,
+          "projection": 1.0163452270294226
+        },
+        {
+          "distortion": 0.01970501629317359,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.7821473439651963,
+          "null": 0.023649351150074473,
+          "projection": 1.0504291609490213
+        },
+        {
+          "distortion": 0.22283723963979804,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 0.9700987578956918,
+          "null": 0.0674951949773224,
+          "projection": 0.8773223037813281
+        },
+        {
+          "distortion": 0.11374326654374034,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.9152911155133739,
+          "null": -0.00766222467752819,
+          "projection": 0.894375569604638
+        },
+        {
+          "distortion": 0.22697724136774464,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 0.9540645081148083,
+          "null": 0.03321752879450835,
+          "projection": 0.8069008471596533
+        },
+        {
+          "distortion": 0.17263472651959946,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9239914726027233,
+          "null": -0.005758290236481137,
+          "projection": 0.8184484825153402
+        }
+      ],
+      "scale": 49399.19028041277,
+      "seed": 111,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.24385009875808195,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.9005976747201937
+      }
+    },
+    {
+      "arm": "race",
+      "estimates": [
+        {
+          "distortion": 0.3722196018595267,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.3617983766373605,
+          "null": 0.13198986826985643,
+          "projection": 0.4148709464548951
+        },
+        {
+          "distortion": -0.3518189543615318,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.2429359112202245,
+          "null": 0.02871787117063563,
+          "projection": 0.5603949917845934
+        },
+        {
+          "distortion": 0.6373850984391469,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.263737014433055,
+          "null": 0.0748020164034415,
+          "projection": 0.12559966091973807
+        },
+        {
+          "distortion": 0.45177684545893637,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.2277093715683587,
+          "null": 0.04642388462750884,
+          "projection": 0.16356415178379302
+        },
+        {
+          "distortion": 0.1454171681759025,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.1862116524507897,
+          "null": 0.05248807857167153,
+          "projection": 0.6587976830019774
+        },
+        {
+          "distortion": 0.040952404492325054,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.1472043011118558,
+          "null": 0.00449959198026054,
+          "projection": 0.6965443727716794
+        },
+        {
+          "distortion": 0.16636687223891725,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 0.9696993632533317,
+          "null": 0.02658944061063335,
+          "projection": 0.6729094543829658
+        },
+        {
+          "distortion": 0.11484185958428324,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.9364395728887761,
+          "null": 0.000723180819891522,
+          "projection": 0.7002748580181708
+        },
+        {
+          "distortion": 0.17538757432601731,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.052109119950539,
+          "null": 0.048454966273023786,
+          "projection": 0.7102663758988739
+        },
+        {
+          "distortion": 0.1466751817035187,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.0347592693572387,
+          "null": 0.027016698021080008,
+          "projection": 0.726322573414297
+        }
+      ],
+      "scale": 1637462.588469681,
+      "seed": 111,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.14874655672821246,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.8481684275230827
+      }
+    },
+    {
+      "arm": "audit",
+      "estimates": [
+        {
+          "distortion": 0.5187715060205693,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.4948873035443977,
+          "null": 0.4386683434076076,
+          "projection": 0.6296477735819467
+        },
+        {
+          "distortion": 0.08793937748971588,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.272568138610567,
+          "null": -0.2068145080321336,
+          "projection": 0.5941852437772084
+        },
+        {
+          "distortion": 0.6127578824991783,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.1469552037070212,
+          "null": 0.26038774502113154,
+          "projection": 0.5767440033901058
+        },
+        {
+          "distortion": 0.3781038020667381,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.0303870776450754,
+          "null": 0.022591226015850778,
+          "projection": 0.583768583773141
+        },
+        {
+          "distortion": 0.3606941294633396,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 1.082227622703958,
+          "null": 0.08587551618766331,
+          "projection": 0.7019345511561628
+        },
+        {
+          "distortion": 0.23552904251190587,
+          "groups": 8,
+          "method": "cross",
+          "norm": 1.0292958232481944,
+          "null": -0.01495451905112613,
+          "projection": 0.712381489275266
+        },
+        {
+          "distortion": 0.3356775529070542,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 1.0230096220185718,
+          "null": 0.032260869563249236,
+          "projection": 0.7286232228180831
+        },
+        {
+          "distortion": 0.2757900667461335,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.996251107130012,
+          "null": -0.010959825438771057,
+          "projection": 0.7353745900136192
+        },
+        {
+          "distortion": 0.3331630116812456,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.0644179359899766,
+          "null": 0.020370070103507387,
+          "projection": 0.715435170250641
+        },
+        {
+          "distortion": 0.3039715776465968,
+          "groups": 32,
+          "method": "cross",
+          "norm": 1.0511995269968646,
+          "null": -0.000849947394987454,
+          "projection": 0.7192245446650654
+        }
+      ],
+      "scale": 51997.48335195212,
+      "seed": 111,
+      "task": "arithmetic",
+      "truth": {
+        "distortion": 0.3256473115939966,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.6880690277409832
+      }
+    },
+    {
+      "arm": "audit",
+      "estimates": [
+        {
+          "distortion": 0.3298108689788007,
+          "groups": 2,
+          "method": "plugin",
+          "norm": 1.2364612982478707,
+          "null": 0.1983748259095631,
+          "projection": 1.0381214742047247
+        },
+        {
+          "distortion": 0.1722915375892142,
+          "groups": 2,
+          "method": "cross",
+          "norm": 1.0417693264117869,
+          "null": 0.03798384853828406,
+          "projection": 1.1135006985324565
+        },
+        {
+          "distortion": 0.3945000628966226,
+          "groups": 4,
+          "method": "plugin",
+          "norm": 1.3147028263485503,
+          "null": 0.14406361494363457,
+          "projection": 0.6521257897662704
+        },
+        {
+          "distortion": 0.203123499200708,
+          "groups": 4,
+          "method": "cross",
+          "norm": 1.1931287936808725,
+          "null": 0.030417133106624458,
+          "projection": 0.7344298649958818
+        },
+        {
+          "distortion": 0.20697448600086177,
+          "groups": 8,
+          "method": "plugin",
+          "norm": 0.9348696106186436,
+          "null": 0.05865049605091211,
+          "projection": 0.9049962104654171
+        },
+        {
+          "distortion": 0.103986133746395,
+          "groups": 8,
+          "method": "cross",
+          "norm": 0.8652665925991718,
+          "null": -0.013175032821342768,
+          "projection": 0.9540779682325435
+        },
+        {
+          "distortion": 0.25366355033401794,
+          "groups": 16,
+          "method": "plugin",
+          "norm": 0.9287986446246276,
+          "null": 0.02806872907982586,
+          "projection": 0.880006262486851
+        },
+        {
+          "distortion": 0.20101832864444769,
+          "groups": 16,
+          "method": "cross",
+          "norm": 0.8924523127625057,
+          "null": -0.012074253505922299,
+          "projection": 0.9068603465478731
+        },
+        {
+          "distortion": 0.2628093311891206,
+          "groups": 32,
+          "method": "plugin",
+          "norm": 1.005070075404245,
+          "null": 0.01282647327666662,
+          "projection": 0.8132151215006198
+        },
+        {
+          "distortion": 0.23987799530310427,
+          "groups": 32,
+          "method": "cross",
+          "norm": 0.9905211914772646,
+          "null": -0.00507057988961443,
+          "projection": 0.8234166565901304
+        }
+      ],
+      "scale": 64923.29432659965,
+      "seed": 111,
+      "task": "grid",
+      "truth": {
+        "distortion": 0.2165817424958686,
+        "norm": 1.0,
+        "null": 0.0,
+        "projection": 0.8367690384375946
+      }
+    }
+  ]
+}

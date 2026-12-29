@@ -1,0 +1,57 @@
+\topic{Estimating the gradient shift}
+\section{A check with repeated groups}\label{app:distortion}
+An exhaustive trajectory sum is impractical for most policies. With access to
+the model, one can estimate the squared shift in the mean gradient using
+independent repetitions. A single eight-ticket pool can overstate this shift.
+Even two unbiased rules give different updates on individual groups.
+
+\subsection{Remove the self-products}
+At fixed policy and prompt, draw $B\ge2$ independent pools. For pool $b$ let
+$C_b$ be its four-subset census and $D_b=G(H_b)-C_b$. Write
+$\delta=\E D_b$. A weighted backward pass with the difference of the two
+coefficient vectors yields $D_b$. The squared length of its empirical mean has
+expectation
+\[
+ \E\norm{\bar D}^2=\norm{\delta}^2+
+      \frac{1}{B}\mathrm{tr}\{\mathrm{Cov}(D_b)\}.
+\]
+Use the order-two U-statistic~\cite{hoeffding}
+\[
+ \widehat T_B=\frac{\norm{\sum_b D_b}^2-\sum_b\norm{D_b}^2}{B(B-1)}.
+\]
+The numerator sums the cross-products over all ordered pairs of distinct pools.
+Each term has expectation $\norm{\delta}^2$ by independence. A running vector
+sum and a scalar suffice. A negative estimate is possible. Truncating it at zero
+would introduce bias. Replacing one factor with $C_b$ gives the analogous
+estimator for $(\E C_b)^\top\delta$. Fixed parameter projections work with the
+same argument and measure only the projected shift.
+
+\subsection{Check against the entire distribution}
+We drew 32 new eight-ticket pools at each of the 1,024 prompt-policy pairs
+in Section~\ref{sec:directions}. We also used Preselect in place of Race for
+a control whose true shift is zero. We sum estimates across the 64 prompts
+of each policy and divide by $A=\sum_i\norm{\E C_{ib}}^2$ from the exhaustive
+reference. This common scale isolates the numerator error. For projection we
+add one to the normalized cross-term. A ratio with an estimated denominator
+would require a separate analysis.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Squared shift}&\multicolumn{2}{c}{Zero control}&\multicolumn{2}{c}{Projection}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+&\multicolumn{2}{c}{Plug-in}&\multicolumn{2}{c}{Cross}&\multicolumn{2}{c}{Abs.\ error}&\multicolumn{2}{c}{Abs.\ error}\\
+$B$ & Signed & Abs. & Signed & Abs. & Plug-in & Cross & Plug-in & Cross\\
+\midrule
+\tabledata{distortion}\bottomrule
+\end{tabular*}
+\captionof{table}{Mean signed error and median absolute error across 16 checkpoints.
+Rows share draws. The control compares Preselect with the same pool's census.}
+\end{center}
+At 32 groups the mean signed error for the squared shift fell from $+0.0415$
+to $+0.0007$. For the zero control, six of 16 cross estimates fell below zero.
+Median absolute projection error rose slightly, from 0.040 to 0.044. Removing
+bias in expectation gives no guarantee of lower error on a particular run.
+The policies share prompts and some training history. These descriptive errors
+measure one realization of the experiment. Run \code{python -m examples.shift}
+for an unscaled example using one policy and one prompt.

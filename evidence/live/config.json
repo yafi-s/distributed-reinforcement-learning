@@ -1,0 +1,26 @@
+{
+  "arms": [
+    "uniform",
+    "replica",
+    "race",
+    "audit"
+  ],
+  "batch": 8,
+  "delay_us": 18000,
+  "replica": {
+    "interrupt": 13,
+    "kill_step": 7,
+    "pause_us": 160000
+  },
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "steps": 32,
+  "tasks": [
+    "arithmetic",
+    "grid"
+  ],
+  "workers": 4
+}

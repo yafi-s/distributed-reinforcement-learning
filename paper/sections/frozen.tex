@@ -1,0 +1,42 @@
+\topic{Error at a fixed policy}
+\section{What does random continuation cost?}\label{sec:frozen}
+Section~\ref{sec:directions} integrated over every possible trajectory. Here we draw
+one pool of eight and average over the plan and coin at fixed answers. We use
+64 validation prompts per supervised model and differentiate all parameters.
+For Qwen3-0.6B, we collect eight responses on each of 256 GSM8K questions and
+use only its 1,024 final normalization scales (Appendix~\ref{app:language}).
+
+\resultfig{variance}{Squared error from the four-subset mean, divided by Preselect
+error. The two corrections share the same observations and $b=1/2$. Markers show the
+training setting $p=1/2$. Each curve evaluates~\eqref{eq:mse} without sampling new plans.}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Relative error (squared)} & \\
+\cmidrule(lr){4-6}
+Bank & Mixed & Projection & Race & Paired & Audit & Reduction (\%)\\
+\midrule
+\tabledata{moments}\bottomrule
+\end{tabular*}
+\captionof{table}{Mixed counts pools with at least one success and one failure.
+Projection divides $\sum F^\top\T$ by $\sum\norm{\T}^2$. Its brackets give the
+central 95\% under random reassignment of early identities. Reduction is the percent
+decrease from Paired to Audit with a paired 95\% bootstrap interval.}
+\end{center}
+
+Although Audit improves on Paired, its squared error exceeds Preselect's on
+all three banks. It shortens the arithmetic and grid barriers by 8.8\% and
+11.9\%, at 89.0\% and 84.1\% more token work. Only the grid projection falls
+below the random-order range with the main verifier. For Qwen, switching the
+verifier to the last number reduces the projection to 0.752, below the new
+reference range $[0.866,1.134]$.
+
+\term{Computing the error.} Stack the eight score vectors as rows of $S$.
+For a coefficient error $d$ the squared error is $d^\top(SS^\top)d$.
+We keep this $8\times8$ matrix and enumerate all 70 plans. Ratios use sums
+across pools, including zeros. The reference distribution uses 9,999 draws of
+independent uniform heads. For the reduction, resample seeds on synthetic tasks
+or questions on Qwen 4,000 times. The resulting intervals describe different
+sources of variation.

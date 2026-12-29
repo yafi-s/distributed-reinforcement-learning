@@ -1,0 +1,83 @@
+{
+  "arithmetic-101-105": {
+    "bytes": 378295943,
+    "content": {
+      "index": "cd719bc3b4d5b6ed61991cb3381d4ab7969a08a4f5d79e3b81a17a9047f3aa66",
+      "policies": 100
+    },
+    "rescored": 100,
+    "sha256": "8df8390ade07099721737f88637f7e5e082250c977b51756e1d524d28dad2593"
+  },
+  "arithmetic-106-110": {
+    "bytes": 378284915,
+    "content": {
+      "index": "bd7092762ab4550e912be410b7f20f709b69514656f113226a78dcb89feba8d7",
+      "policies": 100
+    },
+    "rescored": 100,
+    "sha256": "557f12d9a385bda2ce82b22049e88e21164c6c6734426e48117b1efa3a074be9"
+  },
+  "arithmetic-111-115": {
+    "bytes": 453916026,
+    "content": {
+      "index": "3702f7c98e2544977681ee05c14fdee761bf39486d1047bc45e5b060404740cf",
+      "policies": 120
+    },
+    "rescored": 120,
+    "sha256": "bf5d21777a5cbb1ba62a766c78464b972bc93456b103c6859cc902a3c2b8843b"
+  },
+  "arithmetic-116-120": {
+    "bytes": 453930310,
+    "content": {
+      "index": "80c81180b9da2e4cd5bc324db11cc60d247dc8d9537cb2cdb481e3b0a8a56224",
+      "policies": 120
+    },
+    "rescored": 120,
+    "sha256": "37904740a090a44498f5287f4e69a1e671bef2e89750dfe970d32a3d051df7ad"
+  },
+  "grid-101-105": {
+    "bytes": 374175961,
+    "content": {
+      "index": "99015b635b3d46f70d2670e7e79ea2fe784811f3c902533a42750e30385684a1",
+      "policies": 100
+    },
+    "rescored": 100,
+    "sha256": "5c116ca16a80a87793806e5cc417288e4d6177c2b0b4eb6a98afb972a6e37195"
+  },
+  "grid-106-110": {
+    "bytes": 374163830,
+    "content": {
+      "index": "a68287a3b1863f8ad74afb77f60b2fb1962992ca617de5a8e60f911dd32ad27b",
+      "policies": 100
+    },
+    "rescored": 100,
+    "sha256": "2e8fe25f5e5d3261d801014434845b2709902df5ed537da6e78963a9ec406dc2"
+  },
+  "grid-111-115": {
+    "bytes": 449003419,
+    "content": {
+      "index": "30d670aa32a3700f71ae6edfdc88e5d6a96c5929135c8e86c03c2a3f5922d327",
+      "policies": 120
+    },
+    "rescored": 120,
+    "sha256": "4b61d1abde7b89a31fa3dcfbad5b49706d98ad4b4336c1d0ab20addd7ce156fa"
+  },
+  "grid-116-120": {
+    "bytes": 448992002,
+    "content": {
+      "index": "ea7cd2501aa63d7558268219c7b70e73be4e568717517f22a1bec1f2cf260bc1",
+      "policies": 120
+    },
+    "rescored": 120,
+    "sha256": "a809daaf7514f91db17414c15ef1719b78147c3909ac8d8108f099ea896ec879"
+  },
+  "inputs": {
+    "bytes": 5122651,
+    "content": {
+      "index": "506a2531f3da519f05a752271109244f0c9c24e334bca854d3b39e8cfdf6a3b2",
+      "policies": 0
+    },
+    "rescored": 0,
+    "sha256": "2556dea8240715d9efac188fb0f7362681ad7526677c611be0ba4b2c69b9e7e5"
+  }
+}

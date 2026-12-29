@@ -1,0 +1,56 @@
+\topic{Calibration and transfer}
+\section{What the fitted rules bought}\label{app:allocation}
+\subsection{From one training split to another}
+The fitted allocation decides only how many of the four late answers to finish.
+The identities come from a simple random sample of that size. A small probability
+of seeing all four can be sufficient to meet the mean constraints, yet require
+large coefficients. The ridge and coverage floor in Appendix~\ref{sec:certificate}
+were fixed before calibration.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Bank & $q_0$ & $q_1$ & $q_2$ & $q_3$ & $q_4$ & Gap bound\\
+\midrule
+\tabledata{allocation}\bottomrule
+\end{tabular*}
+\captionof{table}{Fitted count probabilities for Allocation, rounded for display.
+The last column uses the unrounded solution. For comparison, Lottery puts mass
+$3/4$ at zero and $1/4$ at four. Nested draws the original audit count.}
+\end{center}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Condition of $B$} &
+\multicolumn{2}{c}{Fitted objective}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Bank & Max $\kappa(K_d)$ & Nested & Allocation & Nested & Allocation\\
+\midrule
+\tabledata{conditions}\bottomrule
+\end{tabular*}
+\captionof{table}{Spectral condition numbers of the regularized systems. The objective
+is the minimum penalized, scaled second moment at each count law. Its natural scale
+depends on the bank.}
+\end{center}
+
+\subsection{Unpenalized results on new samples}
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Bank & Method & Squared error & Barrier & Tokens\\
+\midrule
+\tabledata{efficiency}\bottomrule
+\end{tabular*}
+\captionof{table}{Ratios of sums to Preselect on the held-out banks. Each bracket
+gives a descriptive paired 95\% percentile interval. All three strategies charge the
+same expected number of tokens on each fixed pool.}
+\end{center}
+
+On the 128 held-out Qwen questions, Allocation reduced squared error by
+16.9\% relative to Audit. It still incurred 1.33 times Preselect's error.
+
+Here the barrier is computed under simultaneous launch, conditioning on observed
+lengths and averaging over all reveal sets. The delay of getting the last required
+answer depends on joint inclusion probabilities even when marginal probabilities
+are fixed. Appendix~\ref{sec:oracle} gives an extremal comparison.

@@ -1,0 +1,41 @@
+\thispagestyle{opening}
+\pdfbookmark[1]{Hedged Rollouts}{opening}
+{\sffamily\bfseries\color{teal}\small
+REINFORCEMENT LEARNING \enspace / \enspace SYSTEMS\hfill TECHNICAL REPORT\par}
+\vspace{3pt}
+{\sffamily\bfseries\color{ink}\fontsize{33}{36}\selectfont Hedged Rollouts\par}
+\vspace{-4pt}
+{\sffamily\color{ink}\fontsize{20}{24}\selectfont When the fastest answers change the gradient\par}
+\vspace{2pt}
+{\sffamily\color{muted}Hedged Rollouts contributors\hfill December 2026\par}
+{\color{grid}\hrule height .7pt}\vspace{6pt}
+
+\term{Abstract.}
+Training on the fastest four of eight rollouts can change what a policy learns.
+Even when durations and rewards are independent at the current policy, the
+expected group-relative update can point downhill. In a four-action policy it
+need not follow any scalar objective's gradient, even up to smooth positive
+rescaling. We give a randomized continuation rule that recovers the mean raw
+update over all four-subsets at fixed potential answers and order. For binary
+rewards it uses only four score coefficients. Across 20 paired training seeds
+per task, racing reduced sampled success by 4.09 percentage points on arithmetic
+and 4.87 on navigation. The correction recovered 3.04 and 3.76 points,
+respectively. Preselection performed better under equal token budgets.
+In a 100-answer Qwen3-0.6B fine-tune, all six adjusted intervals for the original
+instruction included zero. On four CPU workers, replicating the same random
+stream cut collection p95 by 61\% and 70\% when only the first attempt could
+stall. The benefit disappeared when copies shared the stall. These measurements
+use one host. The correction applies before optimization.
+
+\vspace{5pt}
+\resultfig{example}{Four copies of one mistake. The earliest answers in this selected validation
+group are identical failures. Three later answers reach the goal. A learner standardizing
+only the first four rewards gets a zero gradient.}
+
+\term{One decision, measured exactly.}
+The trained policy has 4,243 possible terminal paths from this board. Summing
+their probabilities puts the chance that all four answers fail at 9.16\% for a
+preselected group and 56.43\% for a race. On the illustrated draw, one AdamW step
+on the preselected group raises success on the same board from 44.99\% to 59.76\%.
+Racing leaves it unchanged. Run \code{make case} to reproduce this example.
+Section~\ref{sec:outcomes} tests generalization to unseen problems.

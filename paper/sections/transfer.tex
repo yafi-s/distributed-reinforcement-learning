@@ -1,0 +1,38 @@
+\topic{Physical work and transport}
+\section{Worker measurements}\label{app:transfer}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.025}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Elapsed (ms)} & \multicolumn{4}{c}{Per group}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-10}
+Task & Delay & Policy & p50 & p95 & p99 & Tokens & Lost & Starts & Plan\\
+\midrule
+\tabledata{latency}\bottomrule
+\end{tabular*}
+\captionof{table}{2,048 groups per row. Lost counts discarded tokens and Starts
+counts attempts. Plan is the percentage of groups accepting exactly the planned
+tickets. About 20 groups exceed p99.}
+\end{center}
+
+\subsection{Transferring an unfinished ticket}
+Randomly assign 128 prompts per pause and task. Record early terminations
+but time only unfinished tickets. A warm receiver resumes and restarts each
+in random order. Require identical actions. For $h$ actions, prompt length $q$,
+width $d$ and $L$ layers the packet has $69+h+8Ld(q+h-1)$ bytes.
+Float32 keys and values exclude the last action. Feed it once on receipt.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Task & $h$ & Pairs & Bytes & Restart & Resume & Paired change & Faster\\
+\midrule
+\tabledata{handoff}\bottomrule
+\end{tabular*}
+\captionof{table}{Median remaining times in ms including packet creation.
+Paired change is the median of resume minus restart. Faster counts strict
+resume wins. Bytes exclude the common RPC envelope.}
+\end{center}
+One trusted host. No cross-machine transfer or proactive persistence costs.

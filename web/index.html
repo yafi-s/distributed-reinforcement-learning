@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'">
+<title>Hedged Rollouts · Explore the experiments</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#one">Skip to the experiments</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#one" aria-label="Hedged Rollouts home">
+      <svg width="37" height="30" viewBox="0 0 37 30" aria-hidden="true">
+        <path d="M2 5H11Q16 5 19 10L24 18Q27 23 32 23H35M2 24H10Q15 24 18 19L23 11Q27 5 31 5H35" stroke="currentColor" stroke-width="3" fill="none"/>
+        <circle cx="34" cy="5" r="3" fill="#00796a"/><circle cx="34" cy="23" r="3" fill="#bd4b2d"/>
+      </svg>Hedged Rollouts
+    </a>
+    <nav aria-label="Experiments">
+      <a href="#one" aria-label="One group"><span>One group</span><span class="compact">Group</span></a><a href="#training" aria-label="Training"><span>Training</span><span class="compact">Scores</span></a><a href="#risk" aria-label="Correction"><span>Correction</span><span class="compact">Audit</span></a><a href="#language" aria-label="GSM8K"><span>GSM8K</span><span class="compact">GSM8K</span></a><a href="#recovery" aria-label="Recovery"><span>Recovery</span><span class="compact">Faults</span></a><a href="#timing" aria-label="Timing"><span>Timing</span><span class="compact">Time</span></a>
+    </nav>
+    <button type="button" class="link" id="download" title="Save the numerical data behind this page">Data ↓</button>
+  </div>
+</header>
+<noscript>This local report needs JavaScript for the interactive examples. The PDF and the CSV of training outcomes in the project can also be read offline.</noscript>
+<main>
+<section id="one" class="wrap first">
+  <div class="lead">
+    <div>
+      <div id="groupSource" class="eyebrow">01 / A single rollout group</div>
+      <h1 id="title">The fastest four<br>all hit a wall.</h1>
+      <p id="deck" class="deck">Eight samples, three successful routes. A learner that keeps only the first four sees four failures and gives every answer zero weight.</p>
+      <div class="inline" id="bankControls">
+        <label>Task <select id="task"><option value="grid">Grid</option><option value="arithmetic">Arithmetic</option></select></label>
+        <label>Validation row <select id="prompt" aria-label="Validation row"></select></label>
+        <button type="button" class="link" id="next">Next →</button>
+      </div>
+      <button type="button" class="outline" id="editGrid" aria-controls="gridControls">Edit this maze and run the model</button>
+      <div id="gridControls" hidden>
+        <div class="seg" id="tools" role="group" aria-label="Choose what to place in the maze">
+          <button type="button" data-value="1" aria-pressed="true">Walls</button>
+          <button type="button" data-value="2" aria-pressed="false">Start</button>
+          <button type="button" data-value="3" aria-pressed="false">Goal</button>
+        </div>
+        <div class="inline">
+          <label>Random draw <select id="tape"></select></label>
+          <button class="outline" type="button" id="redraw">Draw again</button>
+          <button class="link" type="button" id="resetGrid">Reset maze</button>
+        </div>
+        <p class="muted" id="mazeInfo" role="status"></p>
+        <button class="link" type="button" id="exitGrid">← Back to the recorded group</button>
+      </div>
+    </div>
+    <div class="puzzle" id="puzzlePanel">
+      <div class="boardArea"><div id="board"></div><div id="tiles" role="group" aria-label="Editable maze" hidden></div></div>
+      <div id="route" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="switchline">
+    <div>
+      <h2 class="small">Which answers count?</h2>
+      <p class="muted">Select a ticket to inspect the model’s answer.</p>
+    </div>
+    <div class="seg" id="policy" role="group" aria-label="Observation rule">
+      <button data-value="race" aria-pressed="true">Race</button>
+      <button data-value="uniform" aria-pressed="false">Preselect</button>
+      <button data-value="audit" aria-pressed="false">Audit</button>
+      <button data-value="census" aria-pressed="false">Census</button>
+    </div>
+  </div>
+  <div class="example">
+    <div class="table8" id="tickets"></div>
+    <div class="sidenote">
+      <div class="kicker" id="policyTitle">Race</div>
+      <p id="explain"></p>
+      <div id="coinLine" hidden><label><input id="coin" type="checkbox"> Continue the plan</label><p class="muted" id="coinNote"></p></div>
+      <dl id="cost" aria-live="polite" class="quick"></dl>
+      <p class="footnote">Each lane advances one token per step. Solid bars show charged tokens. Hatching marks work avoided by cancellation or preselection.</p>
+    </div>
+  </div>
+  <div class="again" id="liveLaw" hidden>
+    <div>
+      <h2 class="small">How often would all four fail?</h2>
+      <p id="coverage" class="muted" aria-live="polite"></p>
+      <button class="outline" id="deeper" type="button">Evaluate more routes</button>
+      <p class="footnote">The model explores likely routes first. It bounds the remaining possibilities by treating every unfinished route as a success or a failure on its next move. These are numerical ranges from an incomplete search. They exclude floating-point error.</p>
+    </div>
+    <div>
+      <div id="ranges"></div>
+      <h3>Model’s first move</h3>
+      <div class="directions" id="firstMove"></div>
+      <p class="footnote">Full model inference in this file, with the original weights and higher precision arithmetic. Edited grids and new draws never enter the reported results.</p>
+    </div>
+  </div>
+  <div class="again" id="archivedLaw">
+    <div>
+      <h2 class="small">What if we tried this prompt again?</h2>
+      <p id="allPaths" class="muted"></p>
+      <label for="starts">Launch <output id="startNum" for="starts">8 answers</output> and keep the fastest four</label>
+      <input id="starts" type="range" min="4" max="16" step="1" value="8">
+      <p class="footnote">Compare a new race to four preselected answers. Every possible route or program is weighted by its model probability. The eight recorded answers above stay fixed.</p>
+    </div>
+    <div>
+      <div id="law" aria-live="polite"></div>
+      <p id="alignment" class="footnote" aria-live="polite"></p>
+    </div>
+  </div>
+  <details>
+    <summary>Can the average update point downhill?</summary>
+    <div class="cols turn" id="turn">
+      <div class="prose">
+        <p id="flipIntro"></p>
+        <p>Each row restarts the same model and moves the weights by the stated distance along each unit direction. The table shows the resulting success of a single draw over every possible path. A negative distance moves in the opposite direction.</p>
+        <button type="button" class="link" id="showFlip">Load grid 2098 in the explorer ↑</button>
+      </div>
+      <div><div id="flipTable" class="scroll"></div>
+        <p class="footnote">Fixed example · Eight launches and four returns · Full gradients in double precision · No optimizer or sampling. We chose this board after screening the validation prompts.</p>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Why signed weights, and how do we check the correction?</summary>
+    <div class="cols prose">
+      <p>Each weight multiplies a gradient of the sampled answer’s log probability. Positive values encourage that answer. A group with identical binary rewards contributes zero. The eight full answers come from supervised seed 101. The initial example was chosen to illustrate the failure. Both modes use the same 64 random draws and their tie ranks.</p>
+      <p>With probability ½, finish the planned late tickets. On this branch, return twice the average over every four-answer plan compatible with those late tickets, minus half the fast update. Otherwise, return half the fast update. Averaging across plans and coins gives the four-subset census.</p>
+    </div>
+    <p class="proof" id="identity"></p>
+  </details>
+</section>
+
+<section id="training" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">02 / Online reinforcement learning</div>
+    <h2>What changes after 400 updates?</h2>
+    <p class="intro">Each mark compares two policies trained from the same starting checkpoint. The score is success on 2,048 held-out prompts with four fresh samples each. The training seed is the unit of inference.</p>
+    <div class="controlbar">
+      <label>Task <select id="trainingTask"><option value="arithmetic">Arithmetic</option><option value="grid">Grid</option></select></label>
+      <label>Contrast <select id="pair"><option value="race-uniform">Race − Preselect</option><option value="audit-race">Audit − Race</option><option value="audit-uniform">Audit − Preselect</option></select></label>
+      <label>Stop at <select id="endpoint"><option value="steps">400 updates</option><option value="work">Token budget</option><option value="barrier">Barrier budget</option></select></label>
+    </div>
+    <div class="headline" id="pairedResult" aria-live="polite"></div>
+    <div class="data-block">
+      <div id="pairsChart" class="plot"></div>
+      <div class="under"><span>One paired difference per seed · percentage points</span><span id="pairCounts"></span></div>
+      <div id="oneSeed" class="seed" aria-live="polite"></div>
+    </div>
+    <p class="footnote" id="trainingNote"></p>
+    <details><summary>See every pair and the actual update counts</summary><div id="pairTable" class="scroll"></div></details>
+    <details id="swap">
+      <summary>Why did training on fast answers produce longer programs?</summary>
+      <p class="prose">One test question asked for 11. Preselect computed <b>14 − 3</b> and stopped. Race computed <b>14 − 3 − 6</b> and returned 5. These are two recorded draws on row 66, seed 101.</p>
+      <p class="prose">Pick a trained policy to choose numbers and operations. Then compare two rules for deciding when to stop. We can hold the arithmetic path fixed and score every possible stopping point.</p>
+      <div class="controlbar">
+        <label>Arithmetic choices <select id="source"><option value="R">Race</option><option value="P">Preselect</option></select></label>
+        <label>Minimum operands <select id="size"><option value="all">All</option><option value="2">2</option><option value="3">3</option><option value="4+">4 or 5</option></select></label>
+      </div>
+      <div class="legend"><span class="teal">Correct finish</span><span class="rust">Correct earlier, wrong at finish</span></div>
+      <div id="prefixCounts" aria-live="polite"></div>
+      <p id="stoppingEffect" class="callout"></p>
+      <p class="footnote">Post hoc intervention on 2,048 separate validation questions and 20 pairs of models. We sampled all five operands 327,680 times, then applied both models’ stopping probabilities to the same prefixes. Each bar spans 100% of programs.</p>
+    </details>
+    <details id="length">
+      <summary>Can one number fix a tendency to stop too late?</summary>
+      <p class="prose">Give the Race policy one extra incentive to stop. Add the same constant to its stop logit at every optional decision. For each seed, we set the constant to match Preselect’s average validation length without looking at rewards. Here is what happened on fresh test questions.</p>
+      <div class="controlbar"><label>Minimum operands <select id="depth"><option value="all">All</option><option value="2">2</option><option value="3">3</option><option value="4+">4 or 5</option></select></label></div>
+      <div id="lengthTable" class="scroll"></div>
+      <p id="lengthEffect" class="callout" aria-live="polite"></p>
+      <p class="footnote">Post hoc analysis of 491,520 paths on 3,072 new test rows. “Missed” counts every program that reached the target and finished wrong as a share of all draws. The two Race variants use the same arithmetic paths. Their relative probabilities of operations are unchanged. Intervals are pointwise paired 95% intervals over 20 training seeds.</p>
+    </details>
+  </div>
+</section>
+
+<section id="risk" class="wrap">
+  <div class="eyebrow">03 / Frozen model measurements</div>
+  <h2>How often should we wait?</h2>
+  <p class="intro">Audit trades a shorter expected wait for uncertainty in the update. Move the controls to recompute its exact conditional squared error from measured gradients. Each ratio uses a preselected group of four as 1×.</p>
+  <div class="risk">
+    <div class="knobs">
+      <label>Gradient bank <select id="bank"><option value="qwen">Qwen3 · GSM8K</option><option value="arithmetic">Arithmetic</option><option value="grid">Grid</option></select></label>
+      <label for="prob">Continuation probability <output id="pOut" for="prob">50%</output></label>
+      <input type="range" id="prob" min="0.05" max="1" step="0.01" value="0.5">
+      <label for="control">Fast control coefficient <output id="bOut" for="control">0.50</output></label>
+      <input type="range" id="control" min="-0.25" max="1.75" step="0.01" value="0.5">
+      <div class="inline"><button type="button" class="outline" id="reset">Training values</button><button class="link" type="button" id="tuned">Try fitted values</button></div>
+    </div>
+    <div>
+      <div id="riskChart" aria-live="polite"></div>
+      <p class="callout" id="trade"></p>
+    </div>
+  </div>
+  <p class="footnote" id="bankNote"></p>
+  <details><summary>How do the fitted alternatives compare on held-out pools?</summary>
+    <div class="cols prose"><p>All four designs resolve one extra late ticket in expectation. Lottery finishes the entire group a quarter of the time. Forecast uses the same lottery with a predictor fitted to early scores. Nested uses the Audit observations with fitted weights. Allocation also fits how many late tickets to finish.</p>
+      <p>Compare them on the second half of the bank, after fitting on the first. Error and barrier are relative to preselection. Brackets give descriptive 95% paired bootstrap intervals. These are fixed-policy calculations. Learning can change the distribution of answers.</p></div>
+    <div id="fitted" class="scroll"></div>
+  </details>
+</section>
+
+<section id="language" class="deep">
+  <div class="wrap">
+    <div class="eyebrow">04 / Qwen3 · training and replay</div>
+    <h2>One extra digit of work.</h2>
+    <p class="intro">Train the 1,024 final normalization scales of Qwen3-0.6B on 2,048 GSM8K questions. Each trial takes 400 updates. Answers must be integers from 0 to 99. A second digit costs one additional decoding step.</p>
+    <div class="controlbar">
+      <label>Range in prompt <select id="instruction"><option value="numbers">0 to 99</option><option value="words">zero to ninety-nine</option></select></label>
+      <label>Learning rate <select id="rate"><option value="low">0.005</option><option value="high">0.020</option></select></label>
+      <label>Test questions <select id="digits"><option value="sampled">All 890</option><option value="one">1-digit gold · 252</option><option value="two">2-digit gold · 638</option></select></label>
+    </div>
+    <div class="smallcap">Chance of returning the right number</div>
+    <div id="tuning" aria-live="polite"></div>
+    <p id="numberFinding" class="callout"></p>
+    <p class="footnote">Each trained row averages 20 training tapes from one pretrained model. The line marks Preselect. The last row always guesses the most common training answer. Reverse delays one-digit answers. Mean Preselect and Mean Race integrate over all possible draws during training. The two instructions share the same questions and random tapes. This exploratory task measures direct answers on a selected subset of questions.</p>
+    <details id="numberContrasts"><summary>How uncertain are the differences?</summary>
+      <div id="numberIntervals" class="scroll"></div>
+      <p class="footnote">All 890 questions, irrespective of length filter. Tape intervals hold the questions fixed and adjust for three contrasts at each of two rates. Crossed intervals resample questions as well and are pointwise. All differences are in percentage points.</p>
+    </details>
+    <details id="answerChecks"><summary>Do these models use the question?</summary>
+      <p class="prose">Compare success on all 890 questions with the expected score after randomly reassigning answers across questions. The last two columns show how often the model chooses a single digit or an endpoint of the stated range.</p>
+      <div id="controlTable" class="scroll" aria-live="polite"></div>
+    </details>
+    <details id="wordingCheck"><summary>Did writing the range in words change the effect?</summary>
+      <p id="promptEffect" class="prose"></p>
+      <div id="changeTable" class="scroll" aria-live="polite"></div>
+      <p id="interactionNote" class="footnote"></p>
+      <p class="footnote">We tried spelling out the range after noticing that the pretrained policy often emitted 99. This changes tokenization and position too. Repeating the same questions cannot establish why a prediction changed.</p>
+    </details>
+    <div class="eyebrow replay-label">Public response replay · fixed model</div>
+    <h2>Eight winners. How many starts?</h2>
+    <p class="intro">Each of 1,319 GSM8K test problems has 100 scored answers. Draw a subset and keep the shortest eight. Compare the expected results with drawing just eight. A mixed group contains both correct and incorrect answers.</p>
+    <div id="launchChoice" class="seg" role="group" aria-label="Number of answers launched"></div>
+    <div id="languageChart" aria-live="polite"></div>
+    <p class="footnote">The replay integrates over all draws and ties using re-tokenized lengths as a proxy for time. Shown intervals resample prompts 4,000 times. No model was updated here. This public answer bank is separate from the fresh 256-prompt gradient study.</p>
+    <details id="parsers">
+      <summary>What changes when we score the same answers two ways?</summary>
+      <p class="prose">We generated eight new answers on each of 256 GSM8K questions. The instruction asked for a final line with #### before the answer. A second parser takes the last number anywhere, which can also credit a number copied from the question.</p>
+      <div class="controlbar"><label>When the cutoff is tied <select id="tieRule"><option value="integrated">Average over all ties</option><option value="recorded">Use the recorded draw</option></select></label></div>
+      <div id="parserTable" class="scroll" aria-live="polite"></div>
+      <p class="footnote">Post hoc check on 2,048 fresh answers. The table compares all eight with the shortest four. Thirty prompts had ties for the last slot. Intervals resample the same questions 4,000 times. Neither parser verifies the reasoning.</p>
+    </details>
+    <details id="blind">
+      <summary>Could an unchanged reward log hide a reversal?</summary>
+      <div class="cols">
+        <div>
+          <p>Try a mathematical example. Half the answers are fast and half slow. Both kinds have 50% success. Change how their success rates respond to a tiny increase in one policy parameter. The overall slope stays at +0.25.</p>
+          <label for="slope">Success slope for fast answers <output for="slope" id="fastOut"></output></label>
+          <input type="range" id="slope" min="-0.5" max="1" value="-0.5" step="0.01">
+          <div class="muted">Success slope for slow answers <output id="slowOut" for="slope"></output></div>
+        </div>
+        <div>
+          <div class="smallcap">Expected raw update · Four retained</div>
+          <div class="headline" id="hiddenUpdate" aria-live="polite"></div>
+          <p id="hiddenNotes"></p>
+          <p class="footnote">All settings have the same length and reward distribution at the current parameter. Reproduce the calculation with <span class="mathcmd">python -m hedge.field</span>.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="recovery" class="wrap">
+  <div class="eyebrow">05 / Failure injection</div>
+  <h2>Retry the same sample.</h2>
+  <p class="intro">A replica inherits the policy, logical slot and random tape. Step seven kills a worker during generation. Inspect all six failures to see why the replacement sometimes finishes before the controller detects the disconnect.</p>
+  <div class="switchline">
+    <label>Recorded trial <select id="trial"></select></label>
+    <div class="legend"><span class="navy">Original</span><span class="teal">Copy</span><span class="rust">Lost</span><span class="stripes">Pause</span></div>
+  </div>
+  <div id="gantt"></div>
+  <p class="callout" id="failure" aria-live="polite"></p>
+  <div id="log" class="scroll"></div>
+  <p class="footnote">Timestamps use the controller’s dispatch clock. Hatching shows the planned delay from dispatch, clipped to the observed attempt duration. Every trial also interrupts the learner before committing step 13. Across six pairs, all 192 committed training states matched their clean reference.</p>
+</section>
+
+<section id="timing" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">06 / Physical CPU measurements</div>
+    <h2>Does copying help on four workers?</h2>
+    <p class="intro">Hold the worker count fixed. The timer includes waiting for canceled attempts to drain. Under an injected delay, a copy can escape a first-attempt stall. A shared stall also affects the copy.</p>
+    <div class="controlbar">
+      <label>Task <select id="physicalTask"><option value="arithmetic">Arithmetic</option><option value="grid">Grid</option></select></label>
+      <label>Injected delay <select id="scenario"><option value="first">First attempt only</option><option value="shared">All copies of the chosen slot</option><option value="healthy">None</option></select></label>
+      <label>Percentile <select id="percentile"><option value="p95">95th</option><option value="p50">Median</option><option value="p99">99th</option></select></label>
+    </div>
+    <div id="latency" aria-live="polite"></div>
+    <p class="footnote" id="latencyNote"></p>
+    <details id="mix">
+      <summary>How often must a replica escape a delay to meet a deadline?</summary>
+      <p class="prose">A third of groups receive a stall on one random slot, which may be outside the plan. Change the fraction of these stalls that affect only the first attempt. The others delay every copy. Both policies wait for the same four answers.</p>
+      <div class="risk">
+        <div class="knobs">
+          <label for="escape">Escapable stalls <output id="escapeOut" for="escape">75%</output></label>
+          <input type="range" id="escape" min="0" max="100" step="1" value="75">
+        </div>
+        <div>
+          <div class="smallcap">Predicted deadline misses · 5% target</div>
+          <div id="missChart" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="callout" id="mixNotes" aria-live="polite"></p>
+      <div id="mixTable" class="scroll"></div>
+      <p class="footnote">The line marks the 5% limit. The forecasts mix deadline miss rates recorded under first-attempt and shared stalls. The table checks the predictions on a separate 1,024 prompts per row. Each interval uses 2,000 resamples of consecutive prompt blocks.</p>
+    </details>
+    <h3>Training in a 30-second window</h3>
+    <p class="prose">Separate runs use the first-attempt stall setting throughout. Each row averages eight seeds at the last completed checkpoint by the deadline. Intervals compare sampled accuracy with Preselect across paired seeds.</p>
+    <div class="scroll" id="wall"></div>
+    <p class="footnote">Physical measurements depend on this host and injected load. Token counts include work on canceled prefixes. Timing cannot be extrapolated to accelerator clusters.</p>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <div class="brand">Hedged Rollouts</div>
+  <p>Offline companion to <em>When the fastest answers change the gradient</em>. All calculations run in this file. The repository contains the protocols, source code, unrounded evidence and a verifier.</p>
+  <div class="inline"><code>make verify</code><button class="link" type="button" id="download2">Save numerical data ↓</button><a href="#one">Back to top ↑</a></div>
+</footer>
+<script type="application/json" id="data">@@EVIDENCE@@</script>
+<script type="application/json" id="gridModel">@@MODEL@@</script>
+<script>/* MODEL */</script>
+<script>/* METRICS */</script>
+<script>/* APP */</script>
+</body>
+</html>

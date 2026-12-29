@@ -1,0 +1,52 @@
+\topic{Exhaustive population gradients}
+\section{Integrating a race with ties}\label{sec:population}
+For a fixed prompt, let $p_{\ell r}=\Prb(L=\ell,r)$ be the mass of one response
+in duration bin $\ell$ with binary reward $r$. Write $d_{\ell r}=\nabla_\theta p_{\ell r}$.
+This equals the integral of its score over that bin. We want the expected value of
+the \emph{selected} score update, averaging over all $n$ i.i.d.\ responses and all
+tie orders. The duration mechanism is fixed given each response.
+
+\subsection{Condition on the cutoff ticket}
+Give each response an independent uniform tie key. Suppose the $k$th finish
+has duration $\ell$, key $u$ and reward $r$. For each $z=0,1$ put
+\[
+ A_z=\sum_{l<\ell}p_{lz}+u p_{\ell z},\quad
+ D_z=\sum_{l<\ell}d_{lz}+u d_{\ell z},\quad B=1-A_0-A_1.
+\]
+An earlier ticket with reward $z$ has mass $A_z$ and integrated score $D_z$.
+Let $m_1=m$ and $m_0=k-1-m$ count the earlier successes and failures.
+For a group with $j=m+r$ successes, let $w_{jz}$ denote the coefficient on
+one member with reward $z$ in~\eqref{eq:target}.
+
+There are $k\binom nk\binom{k-1}m$ assignments of the roles. At fixed
+$\ell,u,m,r$ the density per assignment is $B^{n-k}p_{\ell r}\prod_z A_z^{m_z}$.
+For each winning ticket in turn, replace its probability factor by the corresponding
+score integral and multiply by its coefficient. The sum per assignment is
+\begin{equation}\label{eq:population}
+ B^{n-k}\left[
+ w_{jr}d_{\ell r}\prod_z A_z^{m_z}
+ + p_{\ell r}\!\!\sum_{z:m_z>0}\!\!
+ m_z w_{jz}D_z A_z^{m_z-1} A_{1-z}^{m_{1-z}}\right].
+\end{equation}
+Multiply by the assignment count, sum over $\ell,m,r$ and integrate $u$ from
+zero to one. This gives $\E G(H)$. Differentiating the full event density would
+insert scores from discarded responses. Those scores are absent in the learner.
+
+Each integrand has degree at most $n-1$ in $u$, so $\lceil n/2\rceil$ Gauss--Legendre
+nodes suffice. Accumulate the scalar coefficients of $d_{\ell r}$ before backpropagation.
+At eight launches and four retained answers this needs four nodes, even with ties.
+On small categorical laws we check the formula by enumerating all ordered draws.
+
+\subsection{From trajectories to gradients}
+Enumerate complete paths in chunks of 1,024 leaves. Within a chunk, distinct prefixes
+carry separate attention caches. Siblings share their parent's cached state. We
+use the float32 model and accumulate probabilities in float64. A prefix seen across
+chunk boundaries can have slightly different logits due to batch shape. For raw
+leaf probabilities $v_i$, normalize by $Z=\sum_i v_i$ and require $|Z-1|<10^{-5}$.
+Apply a frozen coefficient $c_i$ using
+\[
+  \sum_i c_i\nabla(v_i/Z)=\sum_i \frac{c_i-\sum_j c_j v_j/Z}{Z}\,\nabla v_i.
+\]
+A second pass checks the leaf probabilities and contracts both gradients. A small
+double-precision test independently runs ordinary causal attention on every complete
+history. The numerical checks concern the specified kernels and precision.

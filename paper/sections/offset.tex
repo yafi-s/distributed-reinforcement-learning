@@ -1,0 +1,54 @@
+\topic{Arithmetic controls}
+\section{What can a single logit change?}\label{app:offset}
+On test row 66, seed 101, draw four, both policies reached the requested 11
+with $14-3$. Race went on to subtract six. This first such common prefix
+in that seed illustrates a failure we probed in two post hoc checks.
+
+\subsection{The same calculation, two targets}
+Choose two targets $A,B$ with the same five operands and minimum solution
+size $d$. Force both shortest demonstrations $a,b$ at both targets. For each
+cell compute the natural log odds $L$ of stopping. Average is the mean of all
+four cells. Match is $(L_{Aa}+L_{Bb}-L_{Ab}-L_{Ba})/2$. This cancels any
+additive target or prefix effect. Use one random pair per eligible operand
+set and depth on validation rows from 20,480 onward. Stopping is compulsory
+at five operands.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Log odds & $d$ & Pairs & Warm & P & R & Audit & Race $-$ Preselect\\
+\midrule
+\tabledata{crossed-stop}\bottomrule
+\end{tabular*}
+\captionof{table}{Means over 20 seeds. P is Preselect, R is Race. A match effect
+can reflect regularities of demonstration prefixes. This test does not establish
+that a model checks its arithmetic.}
+\end{center}
+
+At depth three Race stopped on 58\% of correct and 11\% of incorrect
+demonstrations. Preselect stopped on 95\% and 37\%, respectively.
+
+\subsection{A length target without accuracy feedback}
+Add $c$ to the Race stop logit at each optional decision, replacing $h$ by
+$he^c/(1-h+he^c)$. For each seed, use bisection to match Preselect's validation
+length using only saved stop probabilities. Freeze the offsets (5.09--6.97).
+Draw four forced paths per model on each of 3,072 new test rows starting at
+8,192. Integrate stopping times on the same Race paths before and after adjustment.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Success (\%)} & \multicolumn{2}{c}{Adjusted minus (pp)} &
+ \multicolumn{3}{c}{Actions}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+Size & P & R & Adj. & Race & Preselect & P & R & Adj.\\
+\midrule
+\tabledata{offset}\bottomrule
+\end{tabular*}
+\captionof{table}{Adj.\ applies the reference-dependent offset to Race. Both tables
+use pointwise 95\% paired Student intervals over the original 20 seeds.}
+\end{center}
+
+Matching length recovered one quarter of the success gap. It helped by 4.12 points
+on two-operand problems and hurt by 2.03 on those requiring four or more.

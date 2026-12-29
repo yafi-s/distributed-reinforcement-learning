@@ -1,0 +1,9 @@
+{
+  "tasks": ["arithmetic", "grid"],
+  "seeds": [101,102,103,104,105,106,107,108],
+  "order_seed": 647108,
+  "train_seed_offset": 60000, "test_seed_offset": 70000,
+  "seconds": 30, "workers": 4, "batch": 8,
+  "test_start": 2112, "test": 2048, "samples": 4,
+  "stall_probability": 0.3333333333333333
+}

@@ -1,0 +1,92 @@
+\input{preamble}
+\geometry{left=0.95in,right=0.95in,top=0.86in,bottom=0.84in,headheight=23pt,headsep=10pt,footskip=26pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\hypersetup{pdftitle={Hedged Rollouts | Research brief},
+  pdfsubject={How completion order changes reinforcement learning}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Hedged Rollouts contributors\enspace /\enspace Research brief\enspace /\enspace December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage\enspace/\enspace2}
+\newcommand{\art}[2]{\par\begingroup\centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}\par\endgroup}
+\begin{document}
+\topic{Research brief\enspace / \enspace Learning}
+\pdfbookmark[1]{What the learner sees}{learning}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont\color{ink}The fastest four all hit a wall.\par}
+A Transformer tries eight routes through a maze. Three reach the goal. Train on the
+first four finishes and the model sees four zeros. A learner comparing those rewards
+gets no gradient. Which answers should it wait for?
+
+\art{.88}{example}
+{\small\color{muted}
+On this selected validation problem, the chance all four fail is 9.16\% for four
+chosen in advance and 56.43\% for the fastest four of eight. Run \code{make case}
+to sum over all 4,243 routes. Open \code{docs/index.html} to edit the maze
+and run the model offline.\par}
+
+\subsection*{What happens after 400 updates?}
+We trained 40 small Transformers from scratch and ran seven reinforcement learning
+methods from each supervised start. \textbf{Race} keeps the fastest four answers.
+\textbf{Preselect} chooses four before launch. \textbf{Audit} sometimes finishes
+late answers to correct the update. We scored each trained policy on new problems
+without filtering by speed.
+
+\art{.93}{primary}
+{\small\color{muted}
+Each dot compares runs sharing their starting weights, prompts and random numbers.
+Intervals adjust for six planned comparisons. They use 20 pairs per task and hold
+the test problems fixed.\par}
+
+\term{Race lost to Preselect in all 40 pairs.} Audit beat Race in 38.
+It recovered about three quarters of the average gap. A clear loss remained
+on arithmetic. On grid the interval includes both a loss and a small gain.
+
+\clearpage
+\topic{Research brief\enspace / \enspace Systems}
+\pdfbookmark[1]{What a scheduler can promise}{systems}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}What should a slow worker do?\par}
+If the goal is to preserve the sample, a backup must reproduce the original
+answer. Launching a new random draw can change whose answer gets credit and
+the group baseline used for the others.
+
+\subsection*{Retry an identity}
+Our C++ scheduler binds each request to its policy version, prompt, logical
+slot and random stream. The original attempt and its backup can both
+return. The learner accepts at most one answer per slot.
+
+\art{1}{transfer-trace}
+{\small\color{muted}Recorded worker loss in the grid trainer. The copy was
+already in flight when the first attempt disconnected. A different request
+determined the group's finishing time. Run \code{make trace} to inspect
+the events and check the entire trial against its clean partner.\par}
+
+Across six paired failures including interrupted publication, all \textbf{192
+committed model and optimizer states} matched their clean partners. A separate
+replay regenerated 26,171 accepted answers across 24 trials.
+
+On four CPU workers a copy cut p95 latency by \textbf{61\% on arithmetic
+and 70\% on grid} under first-attempt stalls. The gain disappeared for shared
+stalls. In the first setting we fit 34\% and 59\% more updates into 30 seconds
+while matching all 2,117 shared checkpoints.
+
+\subsection*{Correct a race among different answers}
+Launch eight independent draws. Choose four slots uniformly and hide them from the
+scheduler. On half the prompts, finish the chosen slots missing when the first four
+arrive. Audit uses these late answers to correct the early gradient. Averaged over
+plans and coin flips, it recovers the mean raw gradient of all 70 groups of four.
+Its variance still affects training.
+
+\term{When tokens are scarce, preselect.}
+In a simultaneous launch model charging every canceled prefix, Audit could
+afford about half as many updates. It trailed Preselect by 1.96 points in
+arithmetic and 3.16 in navigation. Under a budget charging only for the last
+required response per prompt, waiting for all eight gave the highest mean
+success in both tasks.
+
+\term{Language transfer remains open.}
+In a restricted Qwen3 fine-tune, always guessing 4 beat every sampled method's
+mean. Spelling out the allowed range changed the comparison. At the higher
+rate, Audit then beat Race by 0.32 points. Both tests allow just 100 answers.
+\boxnote{\small The repository contains the full technical report, offline explorer
+and per-run evidence. Run \code{make verify} to check the archived measurements.
+One CPU host, controlled delays and restricted tasks limit generalization.
+OpenAI Codex implemented the project, ran the experiments and drafted the
+report. No external peer review.}
+\end{document}

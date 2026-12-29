@@ -1,0 +1,40 @@
+\topic{Predicting deadline misses}
+\section{When are delays independent enough?}\label{sec:mix}
+Assign one stall per group with probability $1/3$. Conditional on a stall,
+it affects only the first attempt with probability $z$. Otherwise every copy
+of the chosen slot stalls. Set a target of at most 5\% of groups taking
+longer than $3m$ through drain, with $m$ fixed at the original calibration.
+
+\subsection{Forecast from the extremes}
+Let $a$ and $b$ be miss rates under shared and first-attempt stalls.
+If the component laws transfer, the miss probability is $(1-z)a+zb$.
+This argument applies to indicators. Averaging p95 latencies would
+lack that justification. We saved forecasts before the new measurements.
+
+\resultfig{mix}{Lines forecast from the two original workloads. Points and 95\%
+intervals use fresh measurements. Both policies are blind to stall type and slot.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Preselect (\%)} & \multicolumn{2}{c}{Replica (\%)} &
+\multicolumn{2}{c}{Replica change}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Task & $z$ & Forecast & Actual & Forecast & Actual & ms & Tokens\\
+\midrule
+\tabledata{mix}\bottomrule
+\end{tabular*}
+\captionof{table}{Deadline miss rates. The last columns give mean differences
+from Preselect on the new measurements. Time includes cancellation and drain.}
+\end{center}
+
+We randomly assigned the three settings within consecutive triples of new
+prompts, then randomized policy order per prompt. Each row uses 1,024 pairs.
+Intervals resample 32-triple blocks 2,000 times, omitting calibration error
+and between-run drift.
+
+Replica needs $z\geq 0.985$ on arithmetic and $z\geq 0.752$ on grid by
+the fitted rule. Only grid at 0.95 met the target, as predicted.
+On arithmetic at 0.95 we underpredicted misses by 3.30 points
+$[0.30,6.39]$. The new pairs preserved all logical responses.
+Identity alone does not guarantee a portable latency model.

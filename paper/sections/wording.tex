@@ -1,0 +1,46 @@
+\topic{Instruction sensitivity}
+\section{Replacing digits with words}\label{app:wording}
+After the original trials, a question about seven trays of six apples gave
+99 a probability of 43.4\% at the initial weights. We specified a post hoc
+check before measuring the second instruction. We replaced ``0 to 99'' with
+``zero to ninety-nine'', expecting less probability on 99. We recomputed all
+prefixes and refit 240 policies with the same initialization, questions and
+training tapes. The change also affects token positions and cannot isolate
+a copying mechanism.
+
+Initially, mean probability on 99 fell from 5.44\% to 0.79\%. The change
+was $-4.65$ pp $[-5.21,-4.09]$ across 890 questions. Probability on either
+endpoint fell from 11.73\% to 4.32\%, a shift of $-7.42$ pp $[-8.11,-6.73]$.
+Success changed by $-0.18$ pp $[-0.45,+0.09]$. Intervals here are pointwise.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Rate & Method & All & 1 digit & 2 digits & Output 1 & Greedy & $\norm{\Delta\gamma}$\\
+\midrule
+\tabledata{words}\bottomrule
+\end{tabular*}
+\captionof{table}{Spelled-out instruction. Columns as in Section~\ref{sec:numbers}.
+These are repeated measurements on the same 20 tapes.}
+\end{center}
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Rate & Contrast & Mean and tape interval & Crossed interval & Change in contrast\\
+\midrule
+\tabledata{word-effects}\bottomrule
+\end{tabular*}
+\captionof{table}{Success differences in pp as in Appendix~\ref{app:prefixes}.
+The final column subtracts the original contrast from the spelled-out one,
+pairing by training tape. Its 95\% intervals are pointwise.}
+\end{center}
+At the higher rate, Audit gained 0.32 points over Race, up from 0.10.
+Both of those means use the same checkpoint and questions. Resampling
+questions as well as tapes now leaves the Audit advantage over Race positive,
+but the Race loss to Preselect includes zero. None of the three lower-rate
+comparisons separates the sampled methods. The scope of any effect is narrow.
+At both rates and with both wordings, the modal guess alone outscored Race.

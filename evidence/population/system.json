@@ -1,0 +1,8 @@
+{
+  "git": "e8955eef2cba79a30822cfcac45e56f3296d9b2d",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "threads": 1,
+  "torch": "2.8.0+cpu"
+}

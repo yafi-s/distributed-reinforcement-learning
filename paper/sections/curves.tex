@@ -1,0 +1,38 @@
+\topic{Learning dynamics}
+\section{Length carries information}\label{sec:curves}
+The two tasks assign a different meaning to a short completion. In arithmetic the
+shortest programs can solve an easy question exactly. A one-move termination in
+Grid is always a collision because the goal is at least two steps away.
+The resulting selection pressure can change as the policy improves.
+
+\resultfig{curves}{Mean validation success across 20 training seeds. Each checkpoint uses
+two samples on each of the same 512 prompts. The first point uses the shared supervised
+policy. These curves have no role in stopping or model selection.}
+
+\subsection{Breaking the connection between answer and duration}
+Permuted draws the same number of candidates as Race and shuffles their lengths
+within prompt before ranking. Conditional on any group, this procedure selects a
+uniform four-subset. It retains the observed duration histogram and the incidence of
+ties. Hence its population update agrees with Preselect. Its actual selected subset
+and optimizer trajectory on a paired tape can differ.
+
+Permuted finished 0.14 and 0.40 points below Preselect. The largest
+arithmetic loss for Race came on the shortest problems. Despite selecting for
+speed, it produced \emph{longer} answers at test time, averaging 4.68 actions
+against 3.83. Appendix~\ref{app:stopping} probes this pattern.
+
+\subsection{Stratifying by the shortest solution}
+\begin{center}\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Task & Size & Prompts & Base (\%) & Race $-$ Base & Audit $-$ Base\\
+\midrule
+\tabledata{strata}\bottomrule
+\end{tabular*}
+\captionof{table}{Final sampled success by minimum operand count or shortest path
+length. Base denotes Preselect. Differences are in percentage points with descriptive
+paired 95\% intervals across seeds. Each prompt belongs to one stratum.}
+\end{center}
+Strata are fixed before training. Generated lengths can depend on the rule.
+Appendix~\ref{app:diagnostic} gives the training histories.

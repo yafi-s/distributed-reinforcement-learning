@@ -1,0 +1,51 @@
+\topic{Decision intervention}
+\section{Why did racing produce longer programs?}\label{app:stopping}
+This post hoc intervention followed the arithmetic results. Race produced
+longer programs and lost most on questions with short solutions. Which
+decisions account for the gap?
+
+\subsection{A two-by-two swap}
+Write $h_j(x)$ for the probability that model $j$ stops at prefix $x$,
+and $c_i(a\mid x)$ for the distribution over non-stop actions in model $i$
+conditional on continuing. The hybrid $ij$ stops with probability $h_j$ and
+otherwise draws from $c_i$. Take each source from Preselect (P) or Race (R)
+at step 400, within the same training seed. Diagonal cells use the original
+policies. The hybrids require no new training.
+
+\term{Integrate the stop draws.}
+Sample all five operands and operations from $c_i$ without stopping. Score
+both stop rules along the same path. Stopping first becomes legal at two
+operands and mandatory at five. For target $y$ and prefix value $v_t$, use
+\[
+ w_{jt}=h_j(x_t)\prod_{s=2}^{t-1}(1-h_j(x_s)),\qquad
+ \widehat Y_{ij}=\sum_{t=2}^5 w_{jt}\mathbf 1[v_t=y].
+\]
+Forced suffix probabilities sum to one, so averaging preserves the hybrid's
+success probability. Each of 20 starts uses four paths per content policy
+on 2,048 separate validation questions (rows 16,384--18,431). The 327,680
+paths share action uniforms across content policies.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Metric & Size & PP & PR & RP & RR & Content & Stop & Int.\\
+\midrule
+\tabledata{stopping}\bottomrule
+\end{tabular*}
+\captionof{table}{Means in percent or actions including stop, split by shortest
+solution size. Missed means reaching the target at a legal prefix but stopping
+with the wrong value. Differences in pp or actions. Brackets give descriptive
+paired 95\% Student intervals over training seeds.}
+\end{center}
+
+The two components split $Y_{RR}-Y_{PP}$ by averaging over both swap orders.
+For example, Stop is $[(Y_{PR}-Y_{PP})+(Y_{RR}-Y_{RP})]/2$. Int.\ gives the
+difference between the second and first of these swaps.
+
+Using P's stop rule on R's actions raised success by 2.15 points. In the
+reverse swap success fell by 2.49 points. Averaged over both orders,
+stopping accounts for 2.32 points of the 3.89 point gap and 0.67 of
+the 0.86 extra actions. A hybrid can put a model on unfamiliar prefixes.
+These swaps isolate inference decisions, leaving the cause of the parameter
+changes during training open. Appendix~\ref{app:offset} tests a single length adjustment.

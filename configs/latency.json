@@ -1,0 +1,7 @@
+{
+  "tasks": ["arithmetic","grid"], "checkpoint_seed": 101,
+  "seed": 58103, "workers": 4, "prompts": 2048, "start": 4096,
+  "warmup": 32, "calibration": 256, "delay_factor": 1.1,
+  "stall_factor": 6.0, "stall_probability": 0.3333333333333333,
+  "block": 32, "resamples": 2000, "chunk": 128
+}

@@ -1,0 +1,55 @@
+\topic{Training design}
+\section{A paired, on-policy training experiment}\label{sec:trials}
+We ask how a change to the raw gradient translates into learning over 400 nonlinear
+optimizer steps. Two synthetic environments make this tractable on CPUs. Both have
+sparse binary rewards, variable response lengths and exact verifiers. They create
+different links between length and success.
+
+\subsection{Tasks and policies}
+\term{Arithmetic.} The prompt gives five distinct sorted numbers from 1 to 19 and a target
+from 1 to 50. Emit a left-to-right program using at least two operands without replacement,
+addition, subtraction or multiplication, then stop. A grammar masks illegal actions. A
+two-operand solution needs three generated tokens including stop. The maximum is six.
+We include every attainable target and split by five-number set.
+
+\term{Grid.} The prompt describes a $4\times4$ board with three to six walls, start and
+goal. Emit cardinal moves without a map update in the prompt. Reaching the goal by move
+ten succeeds. A collision or timeout fails. For each eligible start, choose a reachable goal
+with a shortest route of length at least two. Split by wall layout. Here a very short answer
+can indicate failure.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Task & Train & Validation & Test bank & Parameters & SFT steps & RL rate\\
+\midrule
+Arithmetic & 474,453 & 49,522 & 50,698 & 1,015,920 & 1,800 & $6\cdot10^{-5}$\\
+Grid & 122,062 & 14,630 & 7,336 & 1,006,272 & 300 & $8\cdot10^{-5}$\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Prompt counts before evaluation subsampling. Independent dynamic programming
+and graph search verified every demonstration, shortest length and split boundary.}
+\end{center}
+
+For each task and each seed 101--120, train a four-layer causal Transformer with width 144,
+four attention heads, learned positions, pre-layer normalization and a width-576 GELU
+feedforward block. Teacher-force a shortest demonstration with AdamW, batch 128, a
+50-step linear ramp to $8\cdot10^{-4}$ and gradient clipping at one. Discard optimizer
+state. Every arm for that seed starts from the same checkpoint.
+
+\subsection{Seven arms, shared random draws}
+At each RL step, sample 16 prompts with replacement and generate eight fresh responses
+per prompt at temperature one. Share prompt indices and per-token uniforms across arms
+within a seed. The policies diverge, so identical uniforms can yield different actions.
+Use one AdamW update with betas $(0.9,0.95)$, zero weight decay and no clipping.
+\begin{itemize}
+\item \textbf{Preselect} uses $G(U)$ and \textbf{Race} uses $F$, with $k=4$.
+\textbf{Audit} uses~\eqref{eq:estimate}. \textbf{Paired} substitutes $G(U)$ for $R(D)$.
+\item \textbf{Mixture} uses $G(U)$ on continuation and $F$ otherwise.
+\textbf{Permuted} randomly reassigns durations within a prompt before racing.
+\textbf{Census} uses $\T$ after every answer finishes.
+\end{itemize}
+The vectorized experiment generates the full potential pool in every arm, then masks
+unobserved outcomes before computing gradient weights. This gives 14,336,000 freshly
+sampled RL responses and 112,000 optimizer updates. The costs in~\eqref{eq:cost} are
+counterfactual. A separate implementation runs actual workers and cancels in flight.

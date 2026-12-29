@@ -1,0 +1,80 @@
+[
+  {
+    "attempts": 128,
+    "bytes": 27718,
+    "encode_ms": 0.0863205,
+    "matched": 128,
+    "median_delta_ms": -0.8862944999999995,
+    "pause": 1,
+    "restart_ms": 4.862379499999999,
+    "resume_faster": 125,
+    "resume_ms": 4.0341605000000005,
+    "saved_actions": 128,
+    "task": "arithmetic"
+  },
+  {
+    "attempts": 128,
+    "bytes": 32327,
+    "encode_ms": 0.063504,
+    "matched": 128,
+    "median_delta_ms": -1.83629,
+    "pause": 2,
+    "restart_ms": 5.2711945,
+    "resume_faster": 125,
+    "resume_ms": 3.2888640000000002,
+    "saved_actions": 256,
+    "task": "arithmetic"
+  },
+  {
+    "attempts": 128,
+    "bytes": 36936,
+    "encode_ms": 0.066597,
+    "matched": 87,
+    "median_delta_ms": -2.8314199999999996,
+    "pause": 3,
+    "restart_ms": 5.621904,
+    "resume_faster": 85,
+    "resume_ms": 2.5978090000000003,
+    "saved_actions": 261,
+    "task": "arithmetic"
+  },
+  {
+    "attempts": 128,
+    "bytes": 73798,
+    "encode_ms": 0.180866,
+    "matched": 99,
+    "median_delta_ms": -1.0725550000000004,
+    "pause": 1,
+    "restart_ms": 4.332567,
+    "resume_faster": 90,
+    "resume_ms": 3.241967,
+    "saved_actions": 99,
+    "task": "grid"
+  },
+  {
+    "attempts": 128,
+    "bytes": 78407,
+    "encode_ms": 0.10963800000000001,
+    "matched": 34,
+    "median_delta_ms": -2.041555,
+    "pause": 2,
+    "restart_ms": 5.056509500000001,
+    "resume_faster": 32,
+    "resume_ms": 3.319445,
+    "saved_actions": 68,
+    "task": "grid"
+  },
+  {
+    "attempts": 128,
+    "bytes": 83016,
+    "encode_ms": 0.134723,
+    "matched": 18,
+    "median_delta_ms": -2.653504,
+    "pause": 3,
+    "restart_ms": 6.1267685,
+    "resume_faster": 18,
+    "resume_ms": 3.343654,
+    "saved_actions": 54,
+    "task": "grid"
+  }
+]

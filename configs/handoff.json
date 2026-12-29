@@ -1,0 +1,4 @@
+{
+  "tasks": ["arithmetic", "grid"], "seed": 211085, "checkpoint_seed": 101,
+  "start": 3072, "prompts": 384, "pause": [1,2,3], "warmup": 12
+}

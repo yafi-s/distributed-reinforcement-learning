@@ -1,0 +1,33 @@
+\topic{The six primary comparisons}
+\section{Held-out success after 400 updates}\label{sec:outcomes}
+Success estimates the chance that a single draw solves a problem. Each policy
+gets four draws on each of 2,048 fixed test prompts. We share the evaluation
+uniforms across methods within a training seed.
+
+\resultfig{primary}{Paired differences in percentage points (pp). Small points show all 20
+seed differences per contrast. Large markers give means. Bars give Bonferroni-adjusted
+Student intervals with nominal 95\% simultaneous coverage for these six contrasts.}
+
+Race fell behind Preselect in every pair. Audit recovered about three quarters
+of each mean deficit and trailed Preselect on arithmetic by 1.05 points.
+On Grid the interval for the residual difference runs from a 2.62 point loss
+to a 0.40 point gain. All three methods improved on the supervised mean.
+The uncorrected Mixture exceeded Audit by 0.40 points in arithmetic and
+trailed it by 1.49 on Grid.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Arithmetic}&\multicolumn{3}{c}{Grid}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Policy & Sampled & Greedy & Length & Sampled & Greedy & Length\\
+\midrule
+\tabledata{results}\bottomrule
+\end{tabular*}
+\captionof{table}{Mean success (\%) and mean sampled length (actions) across the
+20 starts. Greedy uses a single argmax trajectory per prompt. The supervised row
+precedes RL. The remaining rows all use the final checkpoint.}
+\end{center}
+
+Intervals condition on these prompts and recipe. We set no equivalence margin.
+Appendix~\ref{app:seeds} lists each pair. Appendix~\ref{app:families} varies the test families.

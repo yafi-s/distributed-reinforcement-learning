@@ -1,0 +1,117 @@
+{
+  "bank": "e545543da8e78d47a5eda7572d276d7faae44e976cc5ba60db288c2278b2972a",
+  "rows": [
+    {
+      "absolute_probability": 5.207766782255874e-07,
+      "position": 0,
+      "relative_logits": 5.545101913636832e-07,
+      "row": 1600,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 8.607192703014022e-08,
+      "position": 292,
+      "relative_logits": 8.43415311058805e-07,
+      "row": 6919,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 4.147619074926223e-07,
+      "position": 585,
+      "relative_logits": 8.015034106125215e-07,
+      "row": 280,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 1.7752450130886777e-06,
+      "position": 877,
+      "relative_logits": 7.326685587806314e-07,
+      "row": 910,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 4.089489157588222e-06,
+      "position": 1170,
+      "relative_logits": 1.774221871129293e-06,
+      "row": 3498,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 1.2481064261549157e-06,
+      "position": 1462,
+      "relative_logits": 6.847210356578446e-07,
+      "row": 4375,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 1.6786964741888344e-06,
+      "position": 1755,
+      "relative_logits": 1.7548313192001366e-06,
+      "row": 4247,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 1.5357993642384216e-06,
+      "position": 2047,
+      "relative_logits": 1.445559740622258e-06,
+      "row": 7346,
+      "split": "train"
+    },
+    {
+      "absolute_probability": 1.35548347407477e-06,
+      "position": 0,
+      "relative_logits": 5.667895474063226e-07,
+      "row": 0,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 7.538720486310879e-06,
+      "position": 127,
+      "relative_logits": 3.2063719535898286e-06,
+      "row": 191,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 1.3318528037209454e-05,
+      "position": 254,
+      "relative_logits": 2.07719028860432e-06,
+      "row": 375,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 2.1272205479178075e-06,
+      "position": 381,
+      "relative_logits": 1.622583069225997e-06,
+      "row": 554,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 1.499059963966376e-06,
+      "position": 508,
+      "relative_logits": 7.653710392741307e-07,
+      "row": 749,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 8.047384253556666e-07,
+      "position": 635,
+      "relative_logits": 1.6758720546102017e-06,
+      "row": 932,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 2.7640038327420013e-06,
+      "position": 762,
+      "relative_logits": 6.778894909932121e-07,
+      "row": 1135,
+      "split": "test"
+    },
+    {
+      "absolute_probability": 9.128287821597025e-06,
+      "position": 889,
+      "relative_logits": 1.9288271394915713e-06,
+      "row": 1318,
+      "split": "test"
+    }
+  ]
+}

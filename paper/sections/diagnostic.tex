@@ -1,0 +1,35 @@
+\topic{Observation and training dynamics}
+\section{Following an answer into the optimizer}\label{app:diagnostic}
+An observed answer can carry zero weight. Under correction even a positive
+reward can receive a negative weight.
+
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.89\linewidth]{figures/protocol.pdf}\captionof{figure}{A single potential pool under simultaneous launch. The plan and
+the completion order determine which answers the estimator may inspect. The full-pool
+training experiment can score the alternatives on the same random draws. In the
+worker experiment a canceled request may never yield an answer.}\end{minipage}
+
+\subsection{Training histories}
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Per prompt} & \multicolumn{2}{c}{Mixed (\%)} &
+\multicolumn{2}{c}{Gradient norm} & \multicolumn{2}{c}{Cost (thousands)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Task & Arm & Seen & Used & First & Plan & RMS & p95 & Work & Barrier\\
+\midrule
+\tabledata{diagnostic}\bottomrule
+\end{tabular*}
+\captionof{table}{Each entry averages 20 runs. Per-prompt values use 6,400 groups per
+run. Norm summaries use the 400 batch gradients before AdamW. Costs cover all updates,
+with losing tokens until cancellation in the idealized model.}
+\end{center}
+
+\term{Seen and used.} Seen counts distinct observed tickets even if two produce
+identical answers. Used counts nonzero score coefficients.
+
+\term{First and plan.} These columns measure how often the fastest and planned
+groups contain both rewards. The learner uses only permitted observations.
+The permuted control has no physical cost interpretation.

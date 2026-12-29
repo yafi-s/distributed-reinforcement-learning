@@ -1,0 +1,48 @@
+\topic{Prior work and limits}
+\section{What the correction can establish}\label{sec:discussion}
+\subsection{Where it fits}
+\term{Hedging.} Replicated requests can cut tail latency when delays are sufficiently
+independent~\cite{dean}. For a stochastic policy, a second call to an unchanged model
+can return a different answer. Replaying the same tape is a systems remedy. Accepting
+the first of several distinct samples raises a statistical question. Dependence between
+compute time and sample content also appears in anytime Monte Carlo~\cite{murray}.
+Here the unit being selected is a response within a group whose members affect one
+another's weights.
+
+\term{Rollout scheduling.} RollPacker balances the work in synchronous
+generation~\cite{rollpacker}. AReaL overlaps generation with updates~\cite{areal},
+and COPC treats policy mismatch in asynchronous training~\cite{copc}. Our example
+requires no policy lag. TAILROLL terminates long requests after a sufficiency gate and
+masks partial outputs~\cite{tailroll}. ARC explicitly discusses selection by completion
+and waits for the full candidate pool in its uniform group selection
+comparison~\cite{arc}. We study a narrower rule that ranks answers \emph{within} one
+prompt. Our measurements cannot estimate the end-to-end effects of those systems.
+
+\term{Group updates.} GRPO uses relative outcomes to avoid a separate
+critic~\cite{shao}. Length normalization and difficulty weighting affect learning
+even without scheduling~\cite{liu}. We sum token scores and keep the group-size target
+fixed. Our census is a complete U-statistic~\cite{hoeffding}. Gong et al.\ study that structure for
+choosing group size~\cite{gong}. We use it to specify the exact finite-population
+target when some outcomes are missing.
+
+\term{Random continuation.} Inverse inclusion weighting is classical~\cite{ht}.
+Lazy ABC randomizes expensive continuation~\cite{lazy}, and the randomized residual
+in~\eqref{eq:estimate} has the same algebra as the multifidelity estimator of
+Prescott and Baker~\cite[Sec.~2.3]{prescott}. Our application couples a uniform
+planned group to a potentially biased fast group and integrates the unknown choice
+of early members using the observed head. The covariance comparison follows by
+conditioning~\cite{blackwell}. These connections limit the methodological claim.
+
+\subsection{Failure modes and scope}
+A controller must give every required audit a chance to finish. Dropping a planned
+continuation on timeout, changing its random stream on retry or making the launch
+order depend on the plan can destroy the guarantee. A different serving kernel can
+change an action near a probability boundary. Sampling at one temperature and
+scoring under another also changes the estimand.
+
+The training results condition on two task generators, fixed evaluation rows and a
+single recipe. Short horizons, sparse rewards and small models constrain transfer.
+We tune only the last scale of a pretrained language model under a restrictive
+answer grammar. Free-form language generation is evaluated at frozen weights. The fault tests concern one host
+and deliberately chosen delays. None of these observations establishes improved
+frontier-model training efficiency.

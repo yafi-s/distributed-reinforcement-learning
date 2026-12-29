@@ -1,0 +1,52 @@
+{
+  "batch": 16,
+  "bootstrap_seed": 39811,
+  "instruction": "\nReturn only the answer, an integer from 0 to 99. Use digits only, without a leading zero.",
+  "methods": [
+    "uniform",
+    "race",
+    "audit",
+    "reverse",
+    "mean_uniform",
+    "mean_race"
+  ],
+  "rates": {
+    "high": 0.02,
+    "low": 0.005
+  },
+  "resamples": 4000,
+  "reserve": 64,
+  "rule": {
+    "beta": 0.5,
+    "k": 4,
+    "n": 8,
+    "p": 0.5
+  },
+  "seeds": [
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620
+  ],
+  "split_seed": 69143,
+  "steps": 400,
+  "temperature": 1.0,
+  "test_size": 890,
+  "train_size": 2048
+}

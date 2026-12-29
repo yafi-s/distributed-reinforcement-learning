@@ -1,0 +1,14 @@
+# Keep the numerical records and source digests stable on checkout.
+* text=auto eol=lf
+*.gz binary
+*.npz binary
+*.pdf binary
+*.png binary
+
+# GitHub can fold generated outputs while keeping the programs easy to review.
+evidence/** -text linguist-generated=true
+paper/values/** linguist-generated=true
+paper/figures/** linguist-generated=true
+paper/*.pdf linguist-generated=true
+docs/index.html linguist-generated=true
+docs/images/** linguist-generated=true

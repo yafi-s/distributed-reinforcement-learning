@@ -1,0 +1,81 @@
+{
+  "config": {
+    "bootstrap": 4000,
+    "bootstrap_seed": 36135,
+    "calibration": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "experiment": "forecast",
+    "methods": [
+      "forecast"
+    ],
+    "permutation_offset": 223157,
+    "ridge": 0.0001,
+    "test": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ]
+  },
+  "counts": [
+    212,
+    58,
+    74,
+    105,
+    191
+  ],
+  "digests": [
+    "e42951a5aff194b90fba0f52f147ec0021f93dbbb3eaba396f6b5a58593bd1a4",
+    "67c768c0928482545688f39af0667d074988a060b6e7ba1c82cbd8bfb11368fd",
+    "4784370e42d556763cb2c95ab543009cbe28a50d8e4319630c01cc27e7ffe369",
+    "6e2905e492b32578dbbea6c084d3d8c5cce416453e71115552b69c8342045cdd",
+    "3506488fa6842143a950ddc5cffd8a9f6ec6d9e0c71a688abc974d4cc442832b",
+    "8b0ae44b5197aa250d4a020671652532791ee7d85cc9b6c8bed52de8a69a7bd3",
+    "5dada27f8f962dfff66d81e3774e5267ff8772412b41ef42e0751d606738df7f",
+    "5ad29ca9d666ffc273b4ff9f8fea34893b4c33da8113ec706ddf52bdf1af168b",
+    "09751f40e4b530cdfdd4a9efc8149b9f7f1ef764ab72bf35ce6d83d24d7ca0a2",
+    "e2fccd2e1fb3704fef4886eb212e6a68faf62c24aba7c32c8e0bd9e0e18c2a5e"
+  ],
+  "forecast": {
+    "table": [
+      [
+        -0.16064470604859446,
+        0.0
+      ],
+      [
+        -0.10132899010583038,
+        0.4774562609759878
+      ],
+      [
+        -0.14686025943293202,
+        0.1836621132204146
+      ],
+      [
+        -0.2201503088456757,
+        0.14007408290395354
+      ],
+      [
+        0.0,
+        0.1233873305026473
+      ]
+    ]
+  },
+  "penalty": 110.98172570006271,
+  "source": "grid"
+}

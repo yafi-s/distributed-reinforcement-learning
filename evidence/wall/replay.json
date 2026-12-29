@@ -1,0 +1,514 @@
+{
+  "arithmetic-101-audit.json.gz": {
+    "accepted": 5197,
+    "samples": 10240,
+    "scored": "df8677f6738128eec7fd0521703e6746b10a612cb8c436969c79b92877736329",
+    "states": 132,
+    "trace": "7a9fe36bc86f9fdac4a4932589109144fe87bea4b3e64d313cad04171ade186d",
+    "trajectory": "a9d0876b4bdfdf820cabee629645fb088a1a689c54120a7984c1e05b2b353638"
+  },
+  "arithmetic-101-race.json.gz": {
+    "accepted": 6368,
+    "samples": 10240,
+    "scored": "b89b10ba94410214c1be5e0ea45e8017da4208a6d37eb51924a02f5c499976ef",
+    "states": 199,
+    "trace": "397bd0282aef9e7f73b3243bd09ea530ac8211020118f7b3b047eab7f7c98c26",
+    "trajectory": "95fa908b486cee788e4c73460e99819a3a2116f1bbe552cdda06a1fd4112c0c0"
+  },
+  "arithmetic-101-replica.json.gz": {
+    "accepted": 5888,
+    "samples": 10240,
+    "scored": "006f115f8be5bcbb21511aa5f3e60f8f6fd70f71501bef7f38ebc27caa3c3b4d",
+    "states": 184,
+    "trace": "0eae017949b42b78b2bc7638c4b97332e2cc3592f37dc53da6ab3fc63cf1ce7e",
+    "trajectory": "f96d5d1a7ee1257c0b4578efc6a5357a1b24f65d004bde6efd47a96559aa2de7"
+  },
+  "arithmetic-101-uniform.json.gz": {
+    "accepted": 4448,
+    "samples": 10240,
+    "scored": "0a7e9b6532ddedefc283cf78069309fb2845c0421781fae495dd13509a930ec5",
+    "states": 139,
+    "trace": "4c6e81016be7d52a3ce31eb8c3f0665d33fde76e5aafcfd2f3b359ecfd54dd50",
+    "trajectory": "4ff4139f388ca9f8522e8b501ab4d195e18c018fa3630c72a19bef3e99f451b0"
+  },
+  "arithmetic-102-audit.json.gz": {
+    "accepted": 5156,
+    "samples": 10240,
+    "scored": "af13cff6afe82b8f41413ee1364edf6d21e014f3fe16d14322dc610522c087a5",
+    "states": 129,
+    "trace": "77162dedddcf657f184719efcda71102bad6538ff98910fb4f4a3bb1af24f4e9",
+    "trajectory": "9201ec37d06c90209da0eceb9d42a6c8eecffe094388f767280694c46a2bed6a"
+  },
+  "arithmetic-102-race.json.gz": {
+    "accepted": 6656,
+    "samples": 10240,
+    "scored": "534809f57bce12e668333062aa7e6c1d53025f9915c11f246f1f4bd243f65675",
+    "states": 208,
+    "trace": "b86ed32f626a3e940823a482b25c8a4b63e864d11bb920c024d880c6f9233694",
+    "trajectory": "f4cf63cc716e9b216adc2699161e9368f58bed3da8f80fb14b16c7ebc2b9a82b"
+  },
+  "arithmetic-102-replica.json.gz": {
+    "accepted": 5440,
+    "samples": 10240,
+    "scored": "cae40bf3c7c5fca7318383ec642d601406ffd78f6e7368feee1e72d7fe4281fe",
+    "states": 170,
+    "trace": "223f6427a67ec642547a3058442d479474961a03d6b22fbbc3d7ddb5b1d3e79c",
+    "trajectory": "03469f69ca7e91f73b30e86f1bc9bbab10f3db21dc5f4e73939c33897d9aede2"
+  },
+  "arithmetic-102-uniform.json.gz": {
+    "accepted": 4864,
+    "samples": 10240,
+    "scored": "b4704ab565aef6aeef4d6134b9c120b9cc4e3093c7378b38ac972ff0a3e3f091",
+    "states": 152,
+    "trace": "13d32b1c8781dd3560004042973083877a2320b3e25313f150439ac6ded08a8c",
+    "trajectory": "be25f0679fced47e3eabfbe8868298768c2c4abe37ef1c91e4c6848e43988c10"
+  },
+  "arithmetic-103-audit.json.gz": {
+    "accepted": 6043,
+    "samples": 10240,
+    "scored": "b2d093c2c4aa8d52ae28380cdf5a471bb1e348cd420fb5ba7a1b2d50570678b1",
+    "states": 152,
+    "trace": "bf9e920d0591dc4109dff31947c05f02d3530f9ebf1aa0e46ca3b89515f8e1c5",
+    "trajectory": "b1905726b8272b6baddd30498696627ba7513dc09a9d0acb62c8d5e4515e1752"
+  },
+  "arithmetic-103-race.json.gz": {
+    "accepted": 7168,
+    "samples": 10240,
+    "scored": "e14d33da8aa0c01fc618e9ce78bc26e0a8c8dd1e73fac941e01c7f2635138526",
+    "states": 224,
+    "trace": "98c07f38188d4b6a2b9a35950809620a546a3b115300a726316014d6ef910cb4",
+    "trajectory": "362b6d3846df6e59d43c695f83781f324336a0c76032031c910583934b7e7294"
+  },
+  "arithmetic-103-replica.json.gz": {
+    "accepted": 6624,
+    "samples": 10240,
+    "scored": "a5c5bb257adda20f1bfe6f7bf2218d4f92b8b8a94a9fd8a8a06203b9f75d8e61",
+    "states": 207,
+    "trace": "867f4a6c453e4e7a1aff1d6c8e3ea27dde47d8e145ab55bb5414b93e4ad495e2",
+    "trajectory": "e218c6742dad71400f34a3a04b7a73040a07d8a8bc59b47c4d7649274b9392b0"
+  },
+  "arithmetic-103-uniform.json.gz": {
+    "accepted": 4992,
+    "samples": 10240,
+    "scored": "d597cc7b32be019af3e33ccd0d6aaced4d8ad1307da42b755f290f5049ff31ea",
+    "states": 156,
+    "trace": "8fef86689d1d678dea870e170583561ccfe5ff66568de26bc3a859a9d1f1ee31",
+    "trajectory": "c3ea3468cdafd8fd46f8140d139ba23827ddbe76d702abbb9580091ce58ae63e"
+  },
+  "arithmetic-104-audit.json.gz": {
+    "accepted": 5491,
+    "samples": 10240,
+    "scored": "8c58fd45659d343ad68dfa2abe92bbfec2047663c4f05007e24971d31de6a220",
+    "states": 136,
+    "trace": "94b4c6dd940cf0e524ba1e650a78706f28d406749ae4befc30015d5ea59ba630",
+    "trajectory": "69ccd99b9c50e75594f453c71944a0a8f74d9070bb3d8716bc91ee048f5e0c7e"
+  },
+  "arithmetic-104-race.json.gz": {
+    "accepted": 6272,
+    "samples": 10240,
+    "scored": "bc05789d1f1c09d9f8105455eba0beee3c97ea0ab733ba7c4a12de870f7d1321",
+    "states": 196,
+    "trace": "422bbe9481dd97eee9e132aa0de2c47de4ee78080d7898201a45f43e015152ed",
+    "trajectory": "eadc262e710964585b53448f362bfc7bab6fdb4d6bc7b44434cfd24c32f8b1cd"
+  },
+  "arithmetic-104-replica.json.gz": {
+    "accepted": 6368,
+    "samples": 10240,
+    "scored": "084c1fad630ddb24811eb1b34cc8dcbece61a74e4b129ba28cf99ac901c06db8",
+    "states": 199,
+    "trace": "b9cc3e711931145d10f22ca70c13415cd1e9496f4834f9208f3c78a9a25af0f6",
+    "trajectory": "08d7baccf5bd4741c140e01a93ea64003c7dc294fc5c4cec9dbbe9efec816f63"
+  },
+  "arithmetic-104-uniform.json.gz": {
+    "accepted": 4672,
+    "samples": 10240,
+    "scored": "fabc28763cda8e92936acdde2051a06153e90ab7c384ffe48b85871cb543746c",
+    "states": 146,
+    "trace": "aee10a38ffbec28979b491356d3ac3f80185fd1104f162b34e873ec378d06b5d",
+    "trajectory": "879654d9a8d9d3cc72a518fe550a1d37a0615aecb10dcc4329fe3583a18bf527"
+  },
+  "arithmetic-105-audit.json.gz": {
+    "accepted": 5468,
+    "samples": 10240,
+    "scored": "56bf18a43989932bad1725581e4f08563d65f4d49d8fe765e58ba461fc0db4d1",
+    "states": 136,
+    "trace": "7c2c01ab186fe886362d08a24fdea2d8c44f1997511248a32b3404f0dc57b141",
+    "trajectory": "78f395e3f910dcc60fac4ae9fb1ab1042a72e351bc30cd6f63fd4f573304ff5f"
+  },
+  "arithmetic-105-race.json.gz": {
+    "accepted": 6112,
+    "samples": 10240,
+    "scored": "e0a8b688eee0abbfd58a8f8f9adc4ba2bf65c551e97d0e4cebc030c23f82a1c1",
+    "states": 191,
+    "trace": "d4204d33d32e1017cfe4b5eff562b7c361dff7c589e66de742feaf74dcdcc2e8",
+    "trajectory": "215ffceb9f7a1933ae862ec65519bec9b5c6968cf74e51ada7d027fe5ccec1cb"
+  },
+  "arithmetic-105-replica.json.gz": {
+    "accepted": 6016,
+    "samples": 10240,
+    "scored": "17fc736adaf071ba861e0c5efbb63fa5f4ea6e9d9706a57c00868a2ced4bf32e",
+    "states": 188,
+    "trace": "2a02e2d101c3398ebdc7ce1bcff56b1fa5d41ec68250e04baf99e4e40c92812e",
+    "trajectory": "4b03f7fd79d6b7eccb941aad61e6eaa72c4ad9abb8eb97a8622965a84e741620"
+  },
+  "arithmetic-105-uniform.json.gz": {
+    "accepted": 4256,
+    "samples": 10240,
+    "scored": "8dcae0a4925930900d7fee7923d38821a7a02b922de53e1dbb424953610bda2c",
+    "states": 133,
+    "trace": "29d8804a3b6225164358c98699f79ea0b1fbd5e3c734101cdff2cbfa92a4b979",
+    "trajectory": "d7a0f8ec05446604444051610e952bcacc8353334751950a5bba24fbc80ed5e6"
+  },
+  "arithmetic-106-audit.json.gz": {
+    "accepted": 6160,
+    "samples": 10240,
+    "scored": "93677bdb9ca06fb846baeec078d55c15314873a64405d37023fad13064f67251",
+    "states": 154,
+    "trace": "8ed08097be68c8ce4a42e70717fb004322038af0108f76592961f5fc1252812f",
+    "trajectory": "fe717f6b3b7baad604e3ca801297f69e6bbaec7105e675788ed997bd1aa0383f"
+  },
+  "arithmetic-106-race.json.gz": {
+    "accepted": 6624,
+    "samples": 10240,
+    "scored": "97b683e12d760408731792818f2310028b60b4c22447ef43b546e03a57580694",
+    "states": 207,
+    "trace": "2cd311f34b24f583822da31cf8870bc7b350dfa55cf97d3961f0d6493d833a31",
+    "trajectory": "2a438970af8788d89d2fa28af469ec8684064f9a3559d40dd1cc883dced54fa1"
+  },
+  "arithmetic-106-replica.json.gz": {
+    "accepted": 7072,
+    "samples": 10240,
+    "scored": "8e2e60cb0e1d533c9924cd6f501b75329112648ea65e12aaaf02db11ddbe3d0b",
+    "states": 221,
+    "trace": "fdbc2be3623bbed2ea06d5aa9ef02e5d4d446e68752c29dd7e552ab7f8ebb123",
+    "trajectory": "d360d3c188b748fa7be354af6f60df9b4899b02d1fbdefadd1896e1ddd6e8129"
+  },
+  "arithmetic-106-uniform.json.gz": {
+    "accepted": 4800,
+    "samples": 10240,
+    "scored": "6bc807a65253070f5995562f4d88bc1bef790c42bb2e6f349ebcf5b45539c9af",
+    "states": 150,
+    "trace": "8d4eaecc5665288369d95f2bb675ab4b284da23750720781647ce682bf97d8ad",
+    "trajectory": "6353aaf699464833e663955658d07967c22f85e72600ef265a1fa4a72f3fd8e3"
+  },
+  "arithmetic-107-audit.json.gz": {
+    "accepted": 6388,
+    "samples": 10240,
+    "scored": "e79406fc5eff62c523068f2399f1a664d6f2eac6503bdd8441ae8ab39c648bc2",
+    "states": 159,
+    "trace": "0dcbebb7054df03c73bdc7de1fc2aa2b92f83a966155622af2c02aca100cd545",
+    "trajectory": "c9a20c33a87668383811d579471c6bda687a3a4ab2683bf0e8d57fbf372d9e1c"
+  },
+  "arithmetic-107-race.json.gz": {
+    "accepted": 6304,
+    "samples": 10240,
+    "scored": "d07f0a1e0db159716c6afb33a814a2c4d9f41eabd5f1efd682f378f645d85f07",
+    "states": 197,
+    "trace": "cf57c332ae02909769f7a7fe5b24631458c57e31dc590063891b4de6b2008e10",
+    "trajectory": "1d3454ba44b913c1fec75a3c9f6bd3c78fca8fa7f2f9a233c0558ef78039b6dc"
+  },
+  "arithmetic-107-replica.json.gz": {
+    "accepted": 6976,
+    "samples": 10240,
+    "scored": "e1f349addbf274e05478d18525f512d3ada6186cb73cb47b581f007101d5f27a",
+    "states": 218,
+    "trace": "e384f37987e2f9a57cf66a213127baf8a086b27065293f877134d8815965e3f3",
+    "trajectory": "f04d2c7722a6298a22173f98af6226afd1030d9d4fb85ccc5911b3134ddf5f02"
+  },
+  "arithmetic-107-uniform.json.gz": {
+    "accepted": 5056,
+    "samples": 10240,
+    "scored": "8aa7cfa4b557c0bbf96f9d1a3baa508fed98f95412bad1cd4d9eca0c75a2f3c2",
+    "states": 158,
+    "trace": "b4801f8f3b91f70c7646c7b4a177750f3481c9b1d39dd45b7f3389be97d6908b",
+    "trajectory": "80d9a98eb0c4757c3dbf9678674f8b952e1c43d1811158407332aa5a0906fa8a"
+  },
+  "arithmetic-108-audit.json.gz": {
+    "accepted": 5997,
+    "samples": 10240,
+    "scored": "ace1c6536f7408bc90de9b0a9f2310bad94cd1c5d8c1c4497a0d9914a3d0ae29",
+    "states": 149,
+    "trace": "a645d7773116c3e2bd14d05a72dd80d521705a03cee6b697bde76bc81bf5d81c",
+    "trajectory": "9b342225ca79ee7db9a9902d0f0815344b8064c9ddf0bef9ffd1952bc16af53f"
+  },
+  "arithmetic-108-race.json.gz": {
+    "accepted": 5664,
+    "samples": 10240,
+    "scored": "50c66267d766d8bf2f43a3cf7a1277344627e64c5df39cd47fb7e19bc28128a6",
+    "states": 177,
+    "trace": "70275815c1cabc1db4ae550948712bd2405c9833bb9a881aa5289bac2634d356",
+    "trajectory": "420e62143f14db1a4c890b0b9005c3510f890383c296935a1478d2aafc6ade58"
+  },
+  "arithmetic-108-replica.json.gz": {
+    "accepted": 6528,
+    "samples": 10240,
+    "scored": "1222aa36805fc04b2392007b04af4c2fecf3f097e3f71e3570e4640d01d0a293",
+    "states": 204,
+    "trace": "75080e251e9615725e6bf35597ebe6803c679fa2f02230f26e3654916868e403",
+    "trajectory": "fad82a9ad262e6a075b530eeba627221826a0cb9dabee8cfccf9d055e1899b51"
+  },
+  "arithmetic-108-uniform.json.gz": {
+    "accepted": 4896,
+    "samples": 10240,
+    "scored": "4a159deb081d45170128e493fddbfabed64e5980d5f8318ada19c593a2f5bc42",
+    "states": 153,
+    "trace": "95e58b2f45fdb7eea6b99097c2b6bbbad945c00e788dc27e98222a112f4224b8",
+    "trajectory": "0ea4fca83cf486d583c7a2c7fc86ad8652ec5eb0375e813ecc698f1c786450a9"
+  },
+  "grid-101-audit.json.gz": {
+    "accepted": 5519,
+    "samples": 10240,
+    "scored": "de10114e62d543664cf1b1c9b66f28f5875fdfd476e64c04f21b81e30e561ada",
+    "states": 138,
+    "trace": "cc916d4008d930006311a3d490a0239620d567d213f487efd34c8b8c752b1a97",
+    "trajectory": "0fa9a1129bfbf77953194dd2f4cee75aca9d860af4dc16fac118e2a73da7b540"
+  },
+  "grid-101-race.json.gz": {
+    "accepted": 6496,
+    "samples": 10240,
+    "scored": "84e570c49ca84366e3136c227a79e2c5d23e00952e2339a3c7784bb0a96ced9a",
+    "states": 203,
+    "trace": "1ea311904d00a401907accd00a68f2c4800ee6f6857e9596fcf0ce223a50d3d0",
+    "trajectory": "2109f89d8c01282c70d98eb67fa7391b00d48a47790a705ed13286d76eb7f6ab"
+  },
+  "grid-101-replica.json.gz": {
+    "accepted": 6080,
+    "samples": 10240,
+    "scored": "c9f935b04677894bfe3e9bdc8a9dc8d6439bfc8d61a9b6f8641a61a977a276f1",
+    "states": 190,
+    "trace": "3abea3f6bad978966fbe57693cba01b82cc6ad2b3d8d7f940079d25b3dfb13a2",
+    "trajectory": "30fd7a2ae15bd0a67de7bd12e1efc62cf54d918a1afd3f61e998c26921966bce"
+  },
+  "grid-101-uniform.json.gz": {
+    "accepted": 4032,
+    "samples": 10240,
+    "scored": "581fc337219d81f0e8a3017c121fdeae0a0e036560c9b0f06bdbb32d61a71d87",
+    "states": 126,
+    "trace": "5ef05c9ae068eed742b013d2c17d6e45ebf48eab7ea42552bac27b0883ad1848",
+    "trajectory": "219e1760707f58f22110b1be43b55d1571a3ebd721caad146b4d8dcb63fee3e4"
+  },
+  "grid-102-audit.json.gz": {
+    "accepted": 4988,
+    "samples": 10240,
+    "scored": "4d1827b7286b7493612c0aa173236b4c3e3f27fa9e1a6eef54b59a6118e7035b",
+    "states": 125,
+    "trace": "a8b8eedc8f83e122528fb6ec78ec3dce72d2c8fbdb2a4add6b1e4d425296a8f9",
+    "trajectory": "03dcb35b927b64c5eb6768a3e4f9c702d019708e57000ff3d3d4c9daecbe6480"
+  },
+  "grid-102-race.json.gz": {
+    "accepted": 6592,
+    "samples": 10240,
+    "scored": "c54450e8fac885e051f4ad37b6615ca9a3a58e46c2a875e98e2ea55c08818420",
+    "states": 206,
+    "trace": "a57436725d58f5c109903846f4b71e1cc86517b8c29b0b73bad061bce9a1ce87",
+    "trajectory": "dd8b9c943f3c4f49a3f7ce5dc1e3bd86048338177438c001b4c6748a8ee49e62"
+  },
+  "grid-102-replica.json.gz": {
+    "accepted": 5696,
+    "samples": 10240,
+    "scored": "73906d870852113122058545f79de6fd47b9010f1e12f32c4822c522d55f38d4",
+    "states": 178,
+    "trace": "1c52a108ced0f05a8273fa9a14278db33eb680e862e630a2084952b96389b3f7",
+    "trajectory": "e933399a37ffd0c45e3d26368f0ecf6cad3a0f6f324d5e9a799c6cc4f285bece"
+  },
+  "grid-102-uniform.json.gz": {
+    "accepted": 3616,
+    "samples": 10240,
+    "scored": "b1679db0d47970be1f5217b633fda1a2db7f564c9e07122aa634b53bf4594bda",
+    "states": 113,
+    "trace": "e8850cfce336d1231ca2b654dcaa62f069cbf6e12479cd1066a0a6618c54116f",
+    "trajectory": "6b3a45b06894b1e406f333ab86152f0028e1766c1b7f6631a4c794690cf5928a"
+  },
+  "grid-103-audit.json.gz": {
+    "accepted": 4590,
+    "samples": 10240,
+    "scored": "3784f07ed934d9f50fda0a5327738ad696b003947c39092c6c00155171c093b8",
+    "states": 115,
+    "trace": "85ca29c6880d7111e8a64bc3d8e8465cc25dd6d460b5e528a44c06243318a25f",
+    "trajectory": "5c4a91ac7014f47041c3d712ae52139cb599de6fa1441df0e25bea07c82e9c33"
+  },
+  "grid-103-race.json.gz": {
+    "accepted": 5568,
+    "samples": 10240,
+    "scored": "159ce12340e9c360b485aee3a41b682ab550beb06b7839543de367b1648cf856",
+    "states": 174,
+    "trace": "2bb2606a130b8678f0f0947b3abc573b02097105210812bf6cd6dc6917ce9e73",
+    "trajectory": "926615c7e0f5196c6015970a4c7816361eb32847b7221adc4dd0d812259c30d3"
+  },
+  "grid-103-replica.json.gz": {
+    "accepted": 6176,
+    "samples": 10240,
+    "scored": "8e837ef67c2372461244f7e7fa0f15dbd9c3e601118d6323e1bbe5c0f01026d0",
+    "states": 193,
+    "trace": "091592262598eb7a19f966043219bb9bddfdbb7de9dce7d55b2152a26e37d5b3",
+    "trajectory": "b192eecfb1822139915893b6369d14a4c3a51ee35933ebe9f5bb40c92e0c4bf1"
+  },
+  "grid-103-uniform.json.gz": {
+    "accepted": 4032,
+    "samples": 10240,
+    "scored": "dbad08cfce187c29a87d206cf9b6c9e80793d792bd19eaa09b527dfc30c6d677",
+    "states": 126,
+    "trace": "a118bb05c797b083692761c16adb5a3fdaf26fff559b93aabc1dbad55f5f8656",
+    "trajectory": "30e71ec87d2474eb795af6c6150a8776f07b6a2a5ef0b9a87b5fb9240bc1e8f0"
+  },
+  "grid-104-audit.json.gz": {
+    "accepted": 4620,
+    "samples": 10240,
+    "scored": "fcf0787048e8a0a0f0c84567a52ec1f6889b8d91ecd265e826dbe2093b0fea17",
+    "states": 115,
+    "trace": "5d6a6ab477fb5b2e20da9de2401e502079cca5df59de5ee2c128839085ba74f9",
+    "trajectory": "4e0c77889efd71378d0bc08acf56ac0e003c7b97e78fff6d09fe8578570ee425"
+  },
+  "grid-104-race.json.gz": {
+    "accepted": 5568,
+    "samples": 10240,
+    "scored": "e7e114eba40ca11e5e7ebabe21e1a5ae9f2f438acf76d7c54296509a7efe6f43",
+    "states": 174,
+    "trace": "52163d3bca08dd7434e40b7e33c63143fd1bf400e4cd83c24ba200f1bd3c12b8",
+    "trajectory": "aa0c59bbcd833c5606d66b57590351940b07814702aade69aa084a44f98dbf59"
+  },
+  "grid-104-replica.json.gz": {
+    "accepted": 6176,
+    "samples": 10240,
+    "scored": "cad970ca9a5636f35a9e20e608e44d796b6f2dbc73c116573729f21d2fab2356",
+    "states": 193,
+    "trace": "2e261e59f552ce2482e964b15575610c4d85fec911af5b50e761fcf917eb2de8",
+    "trajectory": "27aafecfcb635ab55e1abd247951a97b4dd7877024a0111a263c33817ff201a5"
+  },
+  "grid-104-uniform.json.gz": {
+    "accepted": 3328,
+    "samples": 10240,
+    "scored": "fbe6d8d1381d81c37a705f903c0c182d55fdf830c9c7752f70ec5d7946d0956c",
+    "states": 104,
+    "trace": "b696111fed9a487cf358feaf7d94e101c25418b3381d75c8ba827105a59065b7",
+    "trajectory": "722a5327a832e4ba72c4b2006bb11613b482024fb9a8de02749ef577c11bf759"
+  },
+  "grid-105-audit.json.gz": {
+    "accepted": 4736,
+    "samples": 10240,
+    "scored": "7d9c28b16c089774624414a11982d9eba1323f81c995a44a877c5b9ff01890c8",
+    "states": 118,
+    "trace": "618c6a74b6239ad67d64a901a764078e2e0cacae26e0781450bffe08780c6bf4",
+    "trajectory": "6c4b7dd3f27121f7a061db8586f6cce6e40bde52cf6ec9cfdbf024af0bd6fae2"
+  },
+  "grid-105-race.json.gz": {
+    "accepted": 4864,
+    "samples": 10240,
+    "scored": "c301fe73be4df30f32eb0577658e19d8a3275344fd50436e64e2c7306e301c4d",
+    "states": 152,
+    "trace": "0da9781bcdcab8b0b52fa52f9fc2bd27732be15591b063555e8c5390e7504631",
+    "trajectory": "d2d10a46962e3a0cb4856dd9ff9257d7252ff30a767831d6d38aaec56cd5e129"
+  },
+  "grid-105-replica.json.gz": {
+    "accepted": 5440,
+    "samples": 10240,
+    "scored": "320197d1f0b99fc2c9e5f211a92f8d2b2a5459162987ac4b5f1dac5dcf6e2c0c",
+    "states": 170,
+    "trace": "8a9feb829b0a238ef227f30c5509ef32fef0e00a3ec8a73cd181525f7f54c9c0",
+    "trajectory": "25e3ad0b0c14bfa11e1ca1e1c9639fdf6b1ed3481dd6c1242b42404a866544d6"
+  },
+  "grid-105-uniform.json.gz": {
+    "accepted": 3360,
+    "samples": 10240,
+    "scored": "59b69027bcee1930687ce09b05b1973447c1d3841b1093a42d847e9da50dd0de",
+    "states": 105,
+    "trace": "8f90c1b5b359691891f49b2e8cfea252a5c06bd2d28cf9755c45afad632ffbc0",
+    "trajectory": "18d9ca8d174e97d755a8cc35364eae2b6b46d79b3811f3c1ab8704f0e47ec9c2"
+  },
+  "grid-106-audit.json.gz": {
+    "accepted": 4942,
+    "samples": 10240,
+    "scored": "0e5e9c2fb56006eb2dd054f461b41a3ed17c23bf65b750d62dfe2f6dad37ed96",
+    "states": 123,
+    "trace": "1709b94d2cd71bc91242bb7cbe57735b008f35a80e3e6e795b585b493ec9b726",
+    "trajectory": "2d751eb9446d0bf3d27b1f27b7f5ad40efe90cc38adf66adfa0f52cf357b5a19"
+  },
+  "grid-106-race.json.gz": {
+    "accepted": 6240,
+    "samples": 10240,
+    "scored": "4c887252a619a533b7f0625b5bbd1483e091dea824a74d7db4b3a3affb4fc6ac",
+    "states": 195,
+    "trace": "3f5532ada2de8e7e242e124032651519426d01a619f7d992729afd2124066893",
+    "trajectory": "5e7adf12e3c938bcec85203d9454a27fb3481386ee6c92407c419ab38d37fcf0"
+  },
+  "grid-106-replica.json.gz": {
+    "accepted": 5504,
+    "samples": 10240,
+    "scored": "fd5bb2087b4e6cdd2cac4bed278a4cb2800e50b25ecafe5bdd6a9987c3dcf5da",
+    "states": 172,
+    "trace": "7ae527bc9bca3663525a5847d0809ff5d0b8419d2890a4ca8186ea76ee7fb4d8",
+    "trajectory": "8e98a44e5b2c5bbd31a47ebee3de2c8a054d30831a0327160568969ecae71d6f"
+  },
+  "grid-106-uniform.json.gz": {
+    "accepted": 3776,
+    "samples": 10240,
+    "scored": "47127075a51e9ef20c98cf0d22721d8005ac7f5ff342f37bbe9e8a9aad5328f6",
+    "states": 118,
+    "trace": "5adf3a8f97ee0e19b5e445887d231b7367cc8c56b30eb43b0d49c6e53286ad62",
+    "trajectory": "21f2a8b42b0bdddc58352d5c9dc1a5e3a3d334a7902f70458d10a9e9aa748d08"
+  },
+  "grid-107-audit.json.gz": {
+    "accepted": 5172,
+    "samples": 10240,
+    "scored": "427bda2707c5ea3c48ef482910ec2608105d545d5e7dc24a2c5538baf351f82b",
+    "states": 130,
+    "trace": "9670c7d2bf3132fd4e87a43f7b4a305173060660a9ae76763eec78b2c4f72dde",
+    "trajectory": "fd3ab9ec2cafb5b586efad724b36cfdf1983c465a7e459f646c8dc52f3fcf737"
+  },
+  "grid-107-race.json.gz": {
+    "accepted": 6528,
+    "samples": 10240,
+    "scored": "0f03072ac948a712a54bc5fb9a917a8512b3a99414509569a68ec5bc97deb2d0",
+    "states": 204,
+    "trace": "72fb7d060f7a3b9e5189af30f3a20dd3a8ca615f5add750d4a8a11f5d50bec90",
+    "trajectory": "195f7d0435d83309ea5ae827e5cd702426e5e4a20a84b6ce1820e4ef587ab83b"
+  },
+  "grid-107-replica.json.gz": {
+    "accepted": 5984,
+    "samples": 10240,
+    "scored": "41cde38b8a8cde831413f955b89d3cc53e0c5eab43518b1467b755a220c4edea",
+    "states": 187,
+    "trace": "a8438e4371a3e68bde082b30122fdc3236d720b0ebb0b9d99e6eacfcdecbd4f1",
+    "trajectory": "b04ff1b0c68fc2ac05615b632c564a660e235f29f3db476fedf1d287b912ff5d"
+  },
+  "grid-107-uniform.json.gz": {
+    "accepted": 3680,
+    "samples": 10240,
+    "scored": "cac6854cd24d71cf44f4a498762f3b5cdfdac6adb11b0d000bd96f80969664d5",
+    "states": 115,
+    "trace": "9c7e2efd7741b3d153e4d151668fd4b86f1516606324db0fe8f454d1e3b9f4ee",
+    "trajectory": "797cb51482e1e98d90f5f0d6175c3fa95fd1035f9f64cd878c06c9a065b34dfe"
+  },
+  "grid-108-audit.json.gz": {
+    "accepted": 5267,
+    "samples": 10240,
+    "scored": "1f9b6002018fadb082542f987836eb8fa6d86b225d47adb12f4fa9c73aa9ada0",
+    "states": 132,
+    "trace": "e32a0c108bbddaa57864ccb98e48e171dfc23b5fa6a5009f40237780131b156f",
+    "trajectory": "b6dc4316583eb6e359905b289c43280eaeb8a0dfbbffe5b541a762a01d5dcb79"
+  },
+  "grid-108-race.json.gz": {
+    "accepted": 6528,
+    "samples": 10240,
+    "scored": "dde4c50b9f4101ab304395da01a71411f8f449f114663f873df382f213de6fff",
+    "states": 204,
+    "trace": "17b66dc545255ec4c515aaca8e898bcd92aaa6178ecdb0feb82bba307df5eb44",
+    "trajectory": "76a69abe8617efb4c31ed85c75173711a601cf0111c6c18b534f1a0cdfb86d47"
+  },
+  "grid-108-replica.json.gz": {
+    "accepted": 6048,
+    "samples": 10240,
+    "scored": "0cbb39677cb55fd37c3105d27c652b74e03fafc7e2237c5610a74377f31d99db",
+    "states": 189,
+    "trace": "580b690a4fff192327d06565b1ca0b8728a8bdc5f0d817353bcf0db419415fd1",
+    "trajectory": "3e514cee403b6a81f114f60561a8293dc1484ff786f6be2130ae91c0b37057e3"
+  },
+  "grid-108-uniform.json.gz": {
+    "accepted": 3936,
+    "samples": 10240,
+    "scored": "e349af71969e485d0b94b8b2fdfb29e18f186d4cefba6465a0e2b3bdfbd6874e",
+    "states": 123,
+    "trace": "b877bcf95b76281dfc92465c1785932ee83cb3414c1761dcecf736ace4c67913",
+    "trajectory": "57631e1ab957a7b244835afcf597068caf3776451fd8397e151c165801f2c839"
+  }
+}

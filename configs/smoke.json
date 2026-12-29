@@ -1,0 +1,12 @@
+{
+  "seeds": [42],
+  "arms": ["uniform","race","audit","paired","mixture","permuted","census"],
+  "tasks": {
+    "arithmetic":{"warm":6,"lr":0.00006,"budgets":{"work":100,"barrier":26}},
+    "grid":{"warm":6,"lr":0.00008,"budgets":{"work":60,"barrier":14}}
+  },
+  "batch":4, "steps":4, "every":2, "validation":16,
+  "test":20, "samples":2, "warm_batch":32,
+  "shape":{"width":48,"layers":2,"heads":2},
+  "rule":{"k":4,"n":8,"p":0.5,"beta":0.5}
+}

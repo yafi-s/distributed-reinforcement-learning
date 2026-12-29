@@ -1,0 +1,50 @@
+\topic{Design at fixed expected work}
+\section{One extra answer in expectation}\label{sec:nesting}
+The four-of-eight audit with $p=1/2$ resolves each late ticket with probability
+$1/4$. A simple competitor is a \emph{lottery}. With probability $1/4$, finish all
+four late tickets and use the census in the residual. Otherwise return half the
+fast update. Both strategies spend exactly the same expected suffix tokens for
+\emph{any} fixed lengths under~\eqref{eq:cost}. Can a learner use the same work
+more efficiently? This question motivates a separate exploratory study.
+
+\subsection{Unbiased combinations of observable groups}
+Draw a count $d$ with probabilities $q_0,\ldots,q_4$. Select a uniform $d$-subset
+$S$ of the four late tickets. Require $\sum_d d q_d=1$. This makes each late
+inclusion probability $1/4$. For each $t\le d$ form the vector
+\begin{equation}\label{eq:nested}
+ M_t(S)=\operatorname*{avg}_{\substack{B\subseteq H,\ |B|=4-t\\
+                    C\subseteq S,\ |C|=t}} G(B\cup C),\qquad
+ Z=\sum_{t=0}^d a_{dt}M_t(S).
+\end{equation}
+Here $M_0=F$ and $M_d=R(S)$. A two-answer continuation also reveals groups
+using just \emph{one} of those two answers. The intermediate terms exploit such
+groups. The same counting argument as in Appendix~\ref{sec:implementation}
+gives four score coefficients for each realized set of counts.
+
+\term{Proposition 3.} Write $w_t=\binom{4}{t}^2/70$. The estimator $Z$ has
+conditional mean $\T$ for every fixed pool if
+\begin{equation}\label{eq:constraint}
+ \sum_{d=t}^4 q_d a_{dt}=w_t,\qquad t=0,\ldots,4 .
+\end{equation}
+\emph{Proof.} A uniform $t$-subset of a uniform $d$-subset is uniform among
+the $t$-subsets of the late population. Therefore $\E[M_t\mid d]$ is the mean
+over groups containing exactly $t$ late tickets for every $d\ge t$.
+Equation~\eqref{eq:constraint} weights each such stratum by its true share of the
+70 groups. The identity holds even for an arbitrary vector-valued group
+statistic.\hfill$\square$
+
+\subsection{Learning the coefficients without learning the target}
+On a calibration bank, let $Q_d$ be the average Gram matrix of
+$(M_0,\ldots,M_d)$ over prompts and uniform $d$-subsets. The mean is fixed, so
+minimizing squared error amounts to minimizing the second moment.
+Scale all $Q_d$ by the same positive constant and add a ridge to form $K_d$.
+Let $P_d$ retain the first $d+1$ coordinates and $a_d=(a_{d0},\ldots,a_{dd})^\top$.
+The minimum of $\sum_d q_da_d^\top K_da_d$ under~\eqref{eq:constraint} is
+\begin{equation}\label{eq:optimal}
+ B=\sum_d q_d P_d^\top K_d^{-1}P_d,\qquad
+ f(q)=w^\top B^{-1}w,\qquad a_d=K_d^{-1}P_d B^{-1}w .
+\end{equation}
+Appendix~\ref{sec:certificate} derives the solution and a certificate for optimizing
+$q$. \textbf{Nested} fixes $q=(e_0+w)/2$, exactly the original audit's reveal
+distribution. \textbf{Allocation} optimizes $q$ as well. Calibration error may
+affect variance on new pools. The mean constraint remains exact.

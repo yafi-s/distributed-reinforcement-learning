@@ -1,0 +1,42 @@
+{
+  "glibc_threshold_bytes": null,
+  "original": "0 seconds 3736.52 tokens 4502 truncated 6 strict 8 loose 16",
+  "protocol": {
+    "batch": 4,
+    "cap": 192,
+    "digests": {
+      "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+    },
+    "indices": [
+      4166,
+      6984,
+      246,
+      5398
+    ],
+    "instruction": "\nShow your work briefly. Finish with a line containing #### followed by just the numeric answer.",
+    "model_dtype": "float32",
+    "score": "model.norm.weight",
+    "seed": 74115,
+    "source_sha256": "f1f291058e41d25caf5fa99a07885da0be426075c84094b683a44866851884eb",
+    "split": "train",
+    "temp": 0.8,
+    "threads": 1,
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "reserved": "0 seconds 867.97 tokens 4502 truncated 6 strict 8 loose 16\nMatched batch-0.npz b2637ab34a5af18b4cb402e5d75669d514657204e4de2ca2f49248e22516a75f",
+  "system": {
+    "git": "2853164d38c82c30fb60af67f2b7b9226579ded9",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.8.0+cpu"
+  }
+}

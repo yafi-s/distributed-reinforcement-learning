@@ -1,0 +1,26 @@
+{
+  "batch": 8,
+  "order_seed": 647108,
+  "samples": 4,
+  "seconds": 30,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "stall_probability": 0.3333333333333333,
+  "tasks": [
+    "arithmetic",
+    "grid"
+  ],
+  "test": 2048,
+  "test_seed_offset": 70000,
+  "test_start": 2112,
+  "train_seed_offset": 60000,
+  "workers": 4
+}

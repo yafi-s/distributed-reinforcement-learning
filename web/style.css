@@ -1,0 +1,411 @@
+:root {
+  --ink: #132f41;
+  --muted: #496375;
+  --faint: #d3dfe2;
+  --wash: #f3f7f7;
+  --green: #006e62;
+  --mint: #d7f0e9;
+  --red: #ad4127;
+  --sand: #fbeae0;
+  --blue: #38659a;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --serif: Georgia, "Liberation Serif", serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.47;
+  font-variant-numeric: tabular-nums;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, dl, dd {margin: 0}
+body {overflow-wrap: break-word}
+.compact {display: none}
+button, input, select, summary, a {color: inherit; font: inherit; touch-action: manipulation}
+button, input, select, summary {cursor: pointer}
+button, a, select, input {transition: color .12s, background-color .12s, border-color .12s}
+button {border: 0; background: none; padding: 0}
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 3px solid #c8851a; outline-offset: 2px
+}
+a {text-decoration-thickness: 1px; text-underline-offset: .2em}
+footer a, .link {color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 650}
+footer a:hover, .link:hover {text-decoration: underline; text-underline-offset: .2em}
+.skip {position: absolute; top: -100px; left: 12px; z-index: 9; padding: 8px 18px; background: white}
+.skip:focus {top: 8px}
+code {font: .87rem var(--mono); background: var(--wash); padding: .3rem .55rem}
+.wrap {max-width: 1130px; width: calc(100% - clamp(40px, 10vw, 140px)); margin-inline: auto}
+header {position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--faint)}
+.head, .switchline, .under {display: flex; align-items: center; justify-content: space-between; gap: 15px}
+.head {height: 72px}
+.brand {display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 760; letter-spacing: -.04em; font-size: 1.27rem}
+nav {display: flex; gap: clamp(.6rem, 2.1vw, 2.25rem); min-width: 0}
+nav a {color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 550; padding: 1.5rem 0 1.35rem; border-bottom: 3px solid transparent}
+nav a:hover, nav a[aria-current] {color: var(--green); border-color: var(--green)}
+section {padding-block: clamp(52px, 6vw, 88px); scroll-margin-top: 70px}
+.first {padding-top: clamp(33px, 4.8vw, 75px)}
+.tint {background: var(--wash); border-block: 1px solid var(--faint)}
+.deep {background: var(--ink); color: #fff}
+.eyebrow, .kicker, .smallcap {
+  text-transform: uppercase; font: 700 .79rem/1.4 var(--mono); color: var(--green); letter-spacing: .075em
+}
+h1, h2 {font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -.048em; text-wrap: balance}
+h1 {font-size: clamp(3rem, 5.55vw, 5rem); margin: 17px 0 20px}
+h2 {font-size: clamp(2.05rem,4vw,3.35rem); margin: 14px 0}
+h2.small, h3 {font-family: inherit; font-weight: 700; font-size: 1.4rem; line-height: 1.3; margin: 0 0 2px; letter-spacing: -.035em}
+h3 {margin: 34px 0 8px}
+.deck, .intro {line-height: 1.5; max-width: 780px; color: var(--muted); font-size: clamp(1.03rem,1.5vw,1.18rem)}
+.deck {max-width: 565px; margin-bottom: 22px}
+.intro {margin-bottom: 30px}
+.lead, .cols, .risk, .example {display: grid; align-items: center; grid-template-columns: 1.24fr 1fr; gap: clamp(25px, 5vw, 68px)}
+.lead {margin-bottom: 49px}
+.lead > *, .risk > *, .example > * {min-width: 0}
+.inline, .controlbar, .seg, label, .legend, .under, .seed {display: flex; gap: 15px; align-items: center; flex-wrap: wrap}
+.controlbar {gap: 14px 28px; margin-bottom: 30px}
+label, .muted, .footnote, .under, .legend {font-size: .89rem; color: var(--muted)}
+label {font-weight: 550; gap: 9px}
+select, .outline {font-weight: 600; padding: 8px 11px; border-radius: 6px; border: 1px solid #b7c7cb; background: white; color: var(--ink); max-width: 100%; min-height: 38px}
+.outline {font-size: .89rem}
+select:hover, .outline:hover {border-color: var(--green); color: var(--green)}
+.seg {padding: 3px; background: #eef3f4; border-radius: 8px; gap: 1px; flex-wrap: nowrap}
+.seg button {padding: 8px 17px; border-radius: 6px; color: var(--muted); font-size: .94rem; font-weight: 600; line-height: 1.45; flex: 1}
+.seg button:hover {color: var(--green)}
+.seg button[aria-pressed=true] {background: var(--ink); color: #fff}
+.puzzle {display: grid; gap: 14px 20px; align-items: center; grid-template-columns: minmax(0,230px) 1fr; padding: 21px; background: linear-gradient(120deg,#f1f5f5,#f7f9f7); border-radius: 11px; border: 1px solid var(--faint)}
+#board svg {width: 100%; max-width: 244px; display: block; margin-inline: auto}
+#route {min-width: 0; font-size: .9rem; color: var(--muted)}
+#route b, #route strong {display: block; margin: 4px 0}
+#route strong {font: 700 1.3rem/1.25 var(--mono); color: var(--ink); overflow-wrap: anywhere}
+#route small {display: block; margin-top: 10px; font-size: .82rem}
+.puzzle.math {grid-template-columns: 1fr; padding: 24px 28px}
+.math #route strong {font-size: 1.42rem}
+.number {font: 600 1.2rem var(--mono); background: white; border: 1px solid var(--faint); padding: 6px 9px; border-radius: 5px}
+.math #board div {display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 12px}
+.math .number:last-child {background: var(--green); color: white}
+.good {color: var(--green)}
+.bad {color: var(--red)}
+.switchline {margin-bottom: 18px; flex-wrap: wrap}
+.example {grid-template-columns: 2.2fr 1fr; align-items: stretch; gap: clamp(22px,3vw,38px)}
+.table8 {border-top: 2px solid var(--ink); padding: 3px 0 0}
+.ticket {display: grid; width: 100%; align-items: center; grid-template-columns: 36px 2fr minmax(72px,1.6fr) 86px 80px; column-gap: 9px; min-height: 40px; text-align: left; border-bottom: 1px solid #e0e8e9; font: .9rem var(--mono); border-left: 3px solid transparent; padding: 5px 8px}
+.ticket > :nth-last-child(-n+2) {text-align: right}
+.ticket .answer {letter-spacing: -.035em; overflow-wrap: anywhere}
+.ticket > :nth-child(4) {font: 600 .79rem/1.2 Arial,sans-serif}
+.ticket.thead {font: 600 .8rem Arial,sans-serif; color: var(--muted); min-height: 32px}
+.ticket[aria-pressed=true] {border-left-color: var(--green); background: #edf7f4}
+.ticket:hover {background: #e1f1ed}
+.ticket .bar {height: 13px; background: #e9eff0; position: relative; border-radius: 2px}
+.bar i {height: 100%; display: block; background: var(--ink); border-radius: 2px}
+.accepted .bar i, .fill.audit {background: var(--green)}
+.failed .bar i, .fill.race {background: var(--red)}
+.excluded {color: var(--muted)}
+.excluded .bar {background: repeating-linear-gradient(120deg, transparent, transparent 3px, #d5dfe2 3px, #d5dfe2 5px); border: 1px solid var(--faint)}
+.excluded .bar i {background: #829aa3}
+.sidenote {background: var(--wash); border-radius: 8px; padding: 21px 25px; font-size: .98rem}
+.sidenote .kicker {margin-bottom: 7px}
+input {accent-color: var(--green)}
+#coinLine {margin: 10px 0}
+#coinLine input {margin: 0; height: 17px; width: 17px}
+.quick {margin-top: 15px}
+.quick > div {display: flex; align-items: center; justify-content: space-between; gap: 7px; border-top: 1px solid var(--faint); padding: 8px 0}
+.quick dt {font-size: .9rem; color: var(--muted)}
+.quick dd, .proof {font: bold 1rem/1.4 var(--mono)}
+.footnote {margin: 17px 0 0; line-height: 1.55; max-width: 880px}
+details {border-top: 1px solid var(--faint); margin-top: 22px}
+summary {color: var(--green); font-weight: 600; font-size: .96rem; padding-top: 15px}
+details[open] summary {margin-bottom: 13px}
+.cols {grid-template-columns: 1fr 1fr; align-items: start; gap: 25px}
+.prose {font-size: .98rem; max-width: 920px; line-height: 1.55; color: var(--muted)}
+.proof {margin-top: 15px; font-size: .84rem}
+.headline {display: flex; flex-wrap: wrap; gap: 7px 24px; align-items: baseline; margin: 22px 0 11px}
+.headline strong {font: 600 clamp(1.95rem,3.2vw,2.8rem) var(--mono); letter-spacing: -.06em}
+.headline span {font-size: 1.02rem}
+.data-block {border: 1px solid var(--faint); background: white; padding: 20px 26px; border-radius: 9px}
+.plot {position: relative; margin-inline: 10px; height: 166px}
+.plot .tick, .plot .point, .plot .ci {position: absolute}
+.tick {border-left: 1px solid var(--faint); top: 10px; bottom: 33px; z-index: 0}
+.tick span {position: absolute; left: 0; bottom: -25px; transform: translateX(-50%); font: .84rem var(--mono); color: var(--muted); white-space: nowrap}
+.tick.zero {border-left: 2px solid var(--ink)}
+.plot .point {width: 15px; height: 15px; background: var(--blue); border-radius: 50%; border: 1.5px solid white; box-shadow: 0 0 0 .5px #37649a; transform: translate(-50%,-50%); z-index: 1}
+.point[aria-pressed=true], .point:hover {z-index: 2; background: var(--ink); box-shadow: 0 0 0 3px #85cfbc}
+.plot .ci {height: 16px; border-inline: 2px solid var(--green); top: 105px; display: flex; align-items: center}
+.plot .ci:before {content: ""; width: 100%; height: 3px; background: var(--green)}
+.plot .ci:after {content: ""; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg); background: var(--green); position: absolute; left: 50%; border: 1px solid white}
+.under {justify-content: space-between; gap: 6px 12px; margin: 8px 0 14px}
+.seed {padding-top: 14px; border-top: 1px solid var(--faint); gap: 10px 22px; font-size: .92rem}
+.seed strong {color: var(--blue)}
+.seed label, .seed select {min-height: 28px; padding-block: 0}
+.scroll {overflow-x: auto; margin-top: 17px; scrollbar-width: thin}
+.scroll:focus-visible {outline: 3px solid #c8851a; outline-offset: 2px}
+@media screen {
+  .scroll.more {mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent)}
+  .scroll th:first-child {
+    --surface: #fff;
+    position: sticky; left: 0; background: var(--surface); z-index: 1;
+    max-width: min(40vw, 200px); white-space: normal
+  }
+  .tint .scroll th:first-child {--surface: var(--wash)}
+  .deep .scroll th:first-child {--surface: var(--ink)}
+  .scroll .active th:first-child {--surface: var(--mint)}
+  .scroll.shifted th:first-child::after {
+    content: ""; position: absolute; pointer-events: none; inset: 0 auto 0 100%;
+    width: 21px; border-left: 1px solid #76909d;
+    background: linear-gradient(to right, var(--surface) 3px, transparent)
+  }
+}
+table {border-collapse: collapse; width: 100%; font-size: .92rem; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums}
+th, td {border-bottom: 1px solid var(--faint); padding: 9px 12px}
+thead th {font-size: .82rem; color: var(--muted); border-top: 1.5px solid var(--ink)}
+th:first-child, td:first-child {text-align: left; padding-left: 4px}
+tr.active {background: var(--mint)}
+.risk {grid-template-columns: minmax(280px, .8fr) 1.5fr; align-items: start}
+.knobs {padding: 24px; border: 1px solid var(--faint); border-radius: 10px; background: var(--wash)}
+.knobs label {justify-content: space-between}
+.knobs > label:not(:first-child) {margin-top: 23px}
+.knobs output {font: 650 1rem var(--mono); color: var(--green)}
+input[type=range] {width: 100%; padding: 0; margin: 11px 0 0; height: 22px}
+.knobs .inline {margin-top: 19px; gap: 10px 16px}
+.meter {display: grid; grid-template-columns: 129px 1fr 72px; align-items: center; gap: 14px; min-height: 35px; font-size: .92rem}
+.meter b {font: 600 .97rem var(--mono); text-align: right}
+.track {position: relative; height: 15px; background: #eff3f4; border-radius: 2px}
+.fill {height: 100%; display: block; background: var(--ink); border-radius: 2px}
+.fill.replica, .fill.paired {background: var(--blue)}
+.origin {position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); border-left: 1px solid #fff}
+#riskChart .smallcap {margin: 2px 0 6px}
+#riskChart .smallcap:nth-of-type(2) {margin-top: 18px}
+.callout {border-left: 3px solid var(--green); padding: 0 0 0 16px; margin: 23px 0; font-size: 1.03rem; font-weight: 500; max-width: 890px}
+.deep .intro, .deep .footnote, .deep .prose, .deep .muted {color: #cadae2}
+.deep .eyebrow, .deep .positive {color: #65e1c8}
+.deep .negative {color: #ffb6a2}
+.deep .seg {width: fit-content; border: 1px solid #6e8d9e; background: transparent}
+.deep .seg button {color: white; min-width: 53px}
+.deep .seg button:hover {background: #2a495a}
+.deep .seg button[aria-pressed=true] {background: var(--mint); color: var(--ink)}
+.language-grid {display: grid; grid-template-columns: repeat(4,1fr); gap: 10px 20px; margin: 23px 0 28px}
+.language-grid > div {border-top: 1px solid #5a7684; padding-top: 14px}
+.language-grid strong {display: block; margin: 2px 0; font: 620 clamp(1.5rem,2.8vw,2.3rem) var(--mono); letter-spacing: -.06em}
+.language-grid small {display: block; font-size: .87rem; color: #cadae2}
+#languageChart p {font-size: 1.1rem}
+.legend span {display: flex; gap: 6px; align-items: center; white-space: nowrap}
+.legend span:before {content: ""; width: 17px; height: 12px; background: var(--ink); border-radius: 2px}
+.legend .teal:before, .copy {background: var(--green)}
+.legend .rust:before, .lost {background: var(--red)}
+.legend .stripes:before, .pause {background: repeating-linear-gradient(130deg,#839ca6,#839ca6 2px,#d1e0e3 2px,#d1e0e3 5px)}
+#gantt {margin: 35px 0; padding: 0 15px 25px 0}
+.lane {display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 15px; font-size: .93rem}
+.axis {position: relative; height: 43px; border-bottom: 1px solid #e0e7e8}
+.axis .tick {position: absolute; top: 0; bottom: 0}
+.axis .tick:nth-child(5) span {transform: translateX(-100%)}
+.axis .tick:nth-child(5) {margin-left:-1px}
+.run {position: absolute; top: 8px; height: 27px; background: var(--ink); color: white; border-radius: 2px; display: flex; align-items: center; justify-content: center; white-space: nowrap; font: 600 .85rem var(--mono); overflow: hidden}
+.run.copy {background: var(--green)}
+.run.lost {background: var(--red)}
+.pause {position: absolute; inset: 0 auto 0 0}
+.run span {position: relative}
+#latency {max-width: 860px; margin: 18px 0}
+#latency .track {background: #dfe9eb}
+#latency .meter {grid-template-columns: 92px 1fr 102px 105px; gap: 16px; min-height: 42px}
+#latency .meter span:last-child {text-align: right; font-size: .88rem}
+#mix .knobs {display: block; background: white}
+#mix .track {background: #dee6e9}
+footer {padding-block: 42px 60px}
+footer p {color: var(--muted); margin: 12px 0 20px; max-width: 760px}
+@media (max-width:1030px) {
+  .wrap {width: calc(100% - 64px)}
+  .lead {gap: 25px}
+  .puzzle {padding: 14px; gap: 12px; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr)}
+  .ticket {grid-template-columns: 25px minmax(90px,1.55fr) 1fr 78px 66px; font-size: .85rem; gap: 6px}
+  .example {grid-template-columns: 2.2fr 1.1fr}
+  .sidenote {padding: 18px}
+  .head {height: 65px}
+  nav {gap: 15px}
+  nav a {font-size: .83rem}
+  .risk {gap: 26px}
+}
+@media (max-width:850px) {
+  .head {height: auto; display: grid; grid-template-columns: 1fr auto; gap: 5px; padding-top: 12px}
+  .brand {font-size: 1.15rem}
+  nav {grid-row: 2; grid-column: 1/-1; overflow-x: auto; gap: 21px}
+  nav a {padding: 7px 0 9px; white-space: nowrap}
+  .lead, .example, .risk {grid-template-columns: 1fr; gap: 20px}
+  .lead {margin-bottom: 32px}
+  .deck {max-width: 640px}
+  .puzzle {grid-template-columns: minmax(0,185px) 1fr; gap: 24px; padding: 14px 25px}
+  .ticket {grid-template-columns: 30px minmax(115px,1.6fr) 1.2fr 80px 70px}
+  .sidenote {display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px}
+  .sidenote .quick {grid-column: 2; grid-row: 1/span 4; margin-top: 0}
+  .sidenote .footnote {grid-column: 1/-1}
+  .knobs {display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px}
+  .knobs > :first-child, .knobs .inline {grid-column: 1/-1; justify-content: flex-start}
+  .knobs label[for] {grid-row: 2; margin-top: 10px}
+  .language-grid {grid-template-columns: 1fr 1fr}
+  section {scroll-margin-top: 94px}
+}
+@media (max-width:580px) {
+  .wrap {width: calc(100% - 34px)}
+  nav {justify-content: space-between; gap: 0}
+  nav a {font-size: clamp(.68rem,3vw,.84rem); padding-block: 8px}
+  nav a span:first-child {display: none}
+  nav a span.compact {display: inline}
+  .lead .inline {gap: 10px}
+  label, .muted, .footnote, .under, .legend {font-size: .84rem}
+  .lead label {flex-direction: column; align-items: flex-start; gap: 5px}
+  .lead .inline {align-items: flex-end}
+  .lead .inline .link {min-height: 38px}
+  h1 {font-size: clamp(2.55rem,11vw,3.5rem)}
+  h2 {font-size: 2.08rem}
+  h2.small, h3 {font-size: 1.23rem}
+  .seg {width: 100%}
+  .seg button {font-size: .87rem; padding: 8px}
+  .puzzle {padding: 12px; grid-template-columns: 1.1fr 1fr; gap: 14px}
+  #route strong, .math #route strong {font-size: 1.05rem}
+  .ticket {grid-template-columns: 19px 1.32fr .68fr 59px 50px; padding: 5px 3px; font-size: .765rem; gap: 5px}
+  .ticket .answer {font-size: .73rem}
+  .ticket.thead, .ticket > :nth-child(4) {font-size: .69rem}
+  .ticket .bar {height: 10px}
+  .sidenote, .knobs, .cols {display: block}
+  .sidenote .quick {margin-top: 13px}
+  .cols p + p {margin-top: 12px}
+  .knobs {padding: 16px}
+  .knobs label[for] {margin-top: 17px}
+  .controlbar {gap: 10px}
+  .controlbar label {justify-content: space-between; width: 100%; gap: 6px}
+  .controlbar select {max-width: 70%}
+  .headline span {font-size: .96rem}
+  .data-block {padding: 15px 12px}
+  .plot {margin-inline: 15px}
+  .plot .point {width: 13px; height: 13px}
+  .seed {gap: 9px 15px}
+  .seed label {width: 100%}
+  .meter {grid-template-columns: 95px 1fr 60px; gap: 8px; font-size: .83rem}
+  .meter b, #latency .meter span:last-child {font-size: .81rem}
+  #latency .meter {grid-template-columns: 62px 1fr 76px 78px; gap: 5px}
+  .deep .seg {width: 100%}
+  .deep .seg button {min-width: 0; padding-inline: 3px}
+  .language-grid {gap: 21px 11px}
+  .language-grid strong {font-size: 1.5rem}
+  .language-grid small {font-size: .8rem}
+  .lane {grid-template-columns: 59px 1fr; gap: 10px; font-size: .8rem}
+  #gantt {padding-right: 20px}
+  .axis .tick:nth-child(2) span, .axis .tick:nth-child(4) span {display: none}
+  .legend {gap: 10px}
+  .legend span:before {width: 13px}
+  .tick span {font-size: .75rem}
+  td, th {padding: 8px 9px}
+  .scroll {font-size: .84rem}
+  .number {font-size: 1rem; padding: 5px}
+  .puzzle.math {padding: 14px}
+  .callout {font-size: .96rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none!important}
+}
+@media print {
+  header {position: static}
+  nav, .link, .outline {display: none}
+  section {padding: 22px 0; break-before: page}
+  .first {break-before: auto}
+  .wrap {width: 100%}
+  .deep {background: white; color: var(--ink)}
+  .deep .intro, .deep .footnote, .deep .eyebrow, .deep .positive, .deep .negative, .deep .seg button, .language-grid small {color: var(--ink)}
+  * {print-color-adjust: exact}
+}
+
+/* Complete response law on the selected prompt. */
+.again {display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(25px,5vw,64px); padding: 30px 0 12px; margin-top: 32px; border-top: 1px solid var(--faint)}
+.again > div {min-width: 0}
+.again .muted {margin: 4px 0 18px}
+.again label {display: block; font-size: .95rem}
+.again output {color: var(--green); font-weight: 700}
+.chance {display: grid; grid-template-columns: 120px 82px 1fr 74px; gap: 16px; align-items: center; min-height: 38px; font-size: .94rem; border-top: 1px solid var(--faint)}
+.chance b {font: 600 .96rem var(--mono); text-align: right}
+.chance .track {height: 11px}
+.chance.caps, .chance.caps b {font: 650 .79rem Arial, sans-serif; color: var(--muted); border: 0}
+.chance.caps b:last-child, .chance:not(.caps) b:last-child {color: var(--red)}
+@media (max-width: 930px) {
+  .again {grid-template-columns: 1fr; gap: 14px}
+}
+@media (max-width: 580px) {
+  .chance {grid-template-columns: minmax(0,1fr) 64px 64px; gap: 8px; font-size: .86rem}
+  .chance b {font-size: .86rem}
+  .chance > :nth-child(3) {display: none}
+}
+.turn {padding-top: 6px; column-gap: clamp(24px,4vw,54px)}
+.turn .scroll {margin-top: 0}
+.turn .prose p {margin: 0 0 12px}
+#alignment strong {font-family: var(--mono); color: var(--ink)}
+.turn > div {min-width: 0}
+@media (max-width: 420px) {
+  .turn th, .turn td {font-size: .81rem; padding: 8px 3px}
+}
+.deep summary, #blind output, .deep .smallcap {color: #65e1c8}
+#blind {border-color: #5a7684; margin-top: 28px}
+#blind .cols {font-size: .95rem; column-gap: 8%}
+#blind label {display: block; margin-top: 20px; color: #cadae2}
+#blind output, .mathcmd {font: 600 .94rem var(--mono)}
+#blind input {accent-color: #65e1c8}
+#hiddenUpdate strong {display: block; font-size: 1.9rem}
+#hiddenUpdate {margin: 11px 0}
+
+/* Stopping interventions and constrained Qwen training. */
+#swap .controlbar {margin: 17px 0 16px}
+#prefixCounts {display: grid; gap: 21px; margin: 24px 0 0}
+.stackKey {display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px}
+.stackKey b {font-size: 1rem}
+.stackKey span {font: 600 .94rem/1.45 var(--mono); text-wrap: balance}
+.stackBar {display: flex; height: 19px; background: #dee7ea; margin-top: 7px}
+.stackBar i {display: block; height: 100%; background: var(--green)}
+.stackBar i + i {background: var(--red); border-left: 1px solid white}
+#language label {color: #cadae2}
+.deep details {border-color: #5a7684}
+.deep table {color: #fff; background: transparent}
+.deep th, .deep td {color: inherit; background: transparent; border-color: #5a7684}
+.deep thead th {color: #cadae2}
+#numberFinding {border-color: #65e1c8}
+#tuning {margin-top: 10px}
+#tuning .meter {grid-template-columns: 150px 1fr 72px; min-height: 38px}
+#tuning .fill {background: #a4bdd0}
+#tuning .audit {background: #65e1c8}
+#tuning .race {background: #ffad92}
+#tuning .mode {background: repeating-linear-gradient(130deg, #a4bdd0 0 2px, transparent 2px 5px)}
+#tuning .meter:last-child {border-top: 1px solid #5a7684; margin-top: 7px; padding-top: 6px}
+#tuning .track {background: #2e4b5f}
+#tuning .origin {background: #fff; border-color: var(--ink)}
+.replay-label {margin-top: 50px; border-top: 1px solid #5a7684; padding-top: 44px}
+@media(max-width: 580px) {
+  #tuning .meter {grid-template-columns: 107px 1fr 58px; min-height: 36px}
+  .stackKey span {font-size: .85rem}
+}
+@media print {
+  .deep table, .deep thead th, .deep summary, .deep .smallcap, .deep .prose, .deep .muted,
+  #language label, #blind output {color: var(--ink)}
+}
+
+/* Local inference mode. The grid buttons overlay the cell rectangles, leaving
+   a complete SVG route visible with an independent keyboard focus ring. */
+[hidden] {display: none !important}
+.boardArea {position: relative; min-width: 0}
+.puzzle:not(.math) .boardArea {width: min(244px,100%); margin-inline: auto}
+#editGrid {color: var(--green); border-color: #8ab2ac; margin-top: 14px}
+#editGrid:hover, #deeper:hover:enabled {background: var(--mint)}
+#tiles {position: absolute; inset: 7.89%; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr)}
+#tiles button {border-radius: 5px; margin: 1px; cursor: crosshair}
+#tiles button:hover {background: rgba(16,148,119,.19); box-shadow: inset 0 0 0 2px #21927f}
+#tiles button:focus-visible {outline-offset: -3px; outline-width: 4px}
+#tools {max-width: 327px; margin-bottom: 14px}
+#mazeInfo {margin: 13px 0 5px; min-height: 1.5em}
+#deeper:disabled {cursor: default; color: var(--muted); background: var(--wash)}
+#ranges > div, #firstMove > div {display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--faint)}
+#firstMove {display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px}
+#firstMove > div {font-size: .93rem; padding: 4px 0}
+#ranges b, #firstMove b {font: 650 .93rem/1.4 var(--mono); color: var(--green)}
+#liveLaw h3 {font-size: 1.1rem; margin-top: 24px}
+@media (max-width:580px) {
+  #gridControls .inline {align-items: center}
+  #gridControls .inline label {flex-direction: row; align-items: center}
+  #tools button {padding-inline: 10px}
+  #ranges > div {font-size: .89rem}
+  #ranges b, #firstMove b {font-size: .84rem}
+  #puzzlePanel:has(#tiles:not([hidden])) {grid-template-columns: 1fr; padding-block: 9px}
+  #puzzlePanel:has(#tiles:not([hidden])) #route {display:flex; align-items: center; justify-content:center; flex-wrap:wrap; gap: 3px 12px; text-align:center}
+  #puzzlePanel:has(#tiles:not([hidden])) #route small {margin: 0}
+}

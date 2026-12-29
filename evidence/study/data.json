@@ -1,0 +1,8 @@
+{
+  "arithmetic-test.npz": "05f51dcfaab2bc03099665ac9efe25f5f2d6683eac357436212b1ab37522e725",
+  "arithmetic-train.npz": "b9410293d2e2db3568a3a352fbb96611e10060742ce4389ccf7600506fa232bc",
+  "arithmetic-valid.npz": "df03617cb05a9c007d338c939050ae2d433a932ffadd7843096cccfa7d3dc568",
+  "grid-test.npz": "10d973c22674a2b10eef0f3c862484957765d0ea706c87f4e9664212bedd1105",
+  "grid-train.npz": "90e13e43989abb475fef1b73b5becd4307b438e51d8decee9da78e2b911a78bb",
+  "grid-valid.npz": "8d105b029ccfca45882e0480db795acdaf1512a819ae9c762f004a77e8f0abac"
+}

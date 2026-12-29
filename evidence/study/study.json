@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "uniform",
+    "race",
+    "audit",
+    "paired",
+    "mixture",
+    "permuted",
+    "census"
+  ],
+  "batch": 16,
+  "every": 100,
+  "rule": {
+    "beta": 0.5,
+    "k": 4,
+    "n": 8,
+    "p": 0.5
+  },
+  "samples": 4,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "shape": {
+    "heads": 4,
+    "layers": 4,
+    "width": 144
+  },
+  "steps": 400,
+  "tasks": {
+    "arithmetic": {
+      "budgets": {
+        "barrier": 18000,
+        "work": 74000
+      },
+      "lr": 6e-05,
+      "warm": 1800
+    },
+    "grid": {
+      "budgets": {
+        "barrier": 10000,
+        "work": 40000
+      },
+      "lr": 8e-05,
+      "warm": 300
+    }
+  },
+  "test": 2048,
+  "test_start": 64,
+  "validation": 512,
+  "warm_batch": 128
+}

@@ -1,0 +1,12 @@
+{
+  "arms": ["warm", "uniform", "race", "audit"],
+  "match_start": 20480,
+  "match_seed": 628213,
+  "levels": [2, 3, 4],
+  "test_start": 8192,
+  "test_size": 3072,
+  "paths": 4,
+  "tape_offset": 151000,
+  "bracket": 48.0,
+  "iterations": 70
+}

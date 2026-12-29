@@ -1,0 +1,51 @@
+\topic{Implementing the estimator}
+\section{Coefficients, costs and exact checks}\label{sec:implementation}
+\subsection{Four coefficients suffice for binary rewards}
+For a group with $m$ successes write
+\[
+  w_+(m)=\frac{1}{k}\sqrt{\frac{k-m}{m}},\qquad
+  w_-(m)=-\frac{1}{k}\sqrt{\frac{m}{k-m}},
+  \qquad 0<m<k.
+\]
+Set both to zero at $m=0,k$. Suppose $D$ contains $d$ tickets with $z$ successes, and
+$H$ has $h$ successes. In the average of~\eqref{eq:rb}, the number $X$ of early successes
+included has law
+\[
+ \Prb(X=x)=\frac{\binom{h}x\binom{k-h}{k-d-x}}{\binom{k}{k-d}}.
+\]
+Given $X=x$, all early successes share inclusion probability $x/h$ and all early failures
+share inclusion probability $(k-d-x)/(k-h)$. Every ticket in $D$ is present. The four
+coefficients on individual scores are therefore
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+ & Success & Failure\\
+\midrule
+Early & $\E[Xw_+(X+z)/h]$ & $\E[(k-d-X)w_-(X+z)/(k-h)]$\\
+Planned late & $\E[w_+(X+z)]$ & $\E[w_-(X+z)]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+An absent class contributes zero. The implementation tabulates the coefficients for
+$(h,d,z)$ once per $k$, using $O(k^3)$ entries and $O(k^4)$ initial arithmetic. Given
+the masks, applying the table takes $O(n)$ per prompt. The training loop multiplies
+each sequence log probability by its detached coefficient and calls backward once.
+The terms for canceled tickets are zero. A direct enumeration oracle in a separate module
+checks the logged coefficients without relying on this table.
+
+\subsection{Exact replay with arbitrary ties}
+For a public bank of $N$ completed answers, draw $n$ IDs uniformly without replacement.
+Consider a length block with $B$ earlier, $J$ tied and $L$ later candidates. The probability of
+$u$ earlier and $v$ tied candidates in the draw is
+\[
+ \frac{\binom Bu\binom Jv\binom L{n-u-v}}{\binom Nn}.
+\]
+The block supplies the cutoff if $u<k\le u+v$. Conditional on these counts, winners are
+independent uniform subsets of $u$ earlier and $k-u$ tied candidates. If $b,j$ count
+successes in the two respective blocks, the probability of all successes is
+$\binom bu\binom j{k-u}/[\binom Bu\binom J{k-u}]$. Substitute $B-b,J-j$ for failures.
+Subtract the two probabilities from one for a mixed group. Expected work is the sum of
+$u$ times the mean earlier length (zero if $u=0$) and $n-u$ times the cutoff length.
+Summing these weighted quantities over blocks integrates both sources of randomness.
+The method avoids Monte Carlo error from selection, while the observed answer bank
+remains a finite sample.

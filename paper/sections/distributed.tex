@@ -1,0 +1,41 @@
+\topic{Distributed reduction}
+\section{When replicas change the denominator}\label{sec:ddp}
+The worker that delivers a sample can affect a distributed update. Assign each
+answer in Section~\ref{sec:failure} to the accepting worker's index modulo two.
+All 192 clean batches split evenly. With replication, 123 of their exact logical
+matches have unequal counts.
+
+Let $w_{ji}$ be the coefficient for answer $i$ of prompt $j$, including all within-group
+factors. For $B$ prompts and $W$ ranks with standard distributed gradient averaging,
+rank $r$ owns answers $R_r$ and minimizes
+\[
+  L_r=-\frac{W}{B}\sum_{(j,i)\in R_r} w_{ji}\log \pi_\theta(y_{ji}\mid x_j).
+\]
+Each group thus contributes with weight $1/B$. An empty rank still backpropagates
+a differentiable zero. Workers exchange a plan fingerprint and reduce counts and rewards
+by slot. Each rank checks coverage and reconstructs the weights.
+
+\resultfig{ranks}{A. Accepted counts from 768 replayed steps. Vertical jitter separates
+batches. B. Relative gradient error of the local-mean control on 473 uneven batches with
+a nonzero reference. Above the dashed line the error exceeds the reference norm.}
+
+Two local PyTorch DistributedDataParallel ranks use Gloo. We reset both to the serial
+weights before each update and compare the entire gradient to the serial pass. A
+single-process control multiplies each rank's terms by $N/(W |R_r|)$ for $N$ answers
+to mimic local means. No recorded rank was empty.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{13pt}}rrr@{}}
+\toprule
+& \multicolumn{2}{c}{Batches} & Correct & \multicolumn{3}{c}{Local mean (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-7}
+Policy & Uneven & Nonzero & Max $\times10^7$ & Median & p95 & Max\\
+\midrule
+\tabledata{ranks}\bottomrule
+\end{tabular*}
+\captionof{table}{Relative $\ell_2$ errors among all nonzero batches per policy, including
+balanced pairs. The correct reduction's worst error was $3.18\times10^{-7}$.}
+\end{center}
+
+On uneven nonzero batches the median control error was 9.42\%. The check covers
+one backward pass at a time. Longer-term drift and multi-host scaling remain open.

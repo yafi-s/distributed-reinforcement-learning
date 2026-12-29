@@ -1,0 +1,165 @@
+{
+  "config": {
+    "arms": [
+      "warm",
+      "uniform",
+      "race",
+      "audit"
+    ],
+    "bracket": 48.0,
+    "iterations": 70,
+    "levels": [
+      2,
+      3,
+      4
+    ],
+    "match_seed": 628213,
+    "match_start": 20480,
+    "paths": 4,
+    "tape_offset": 151000,
+    "test_size": 3072,
+    "test_start": 8192
+  },
+  "seeds": {
+    "101": {
+      "offset": 5.738332484931025,
+      "preselect": 3.742901991801828,
+      "race": 4.458073776155606,
+      "residual": 4.440892098500626e-16,
+      "source": "43d7a955d1784919c1f5b2937e1252b26dba23d0459619b6aa56c5cb5e51a2ad"
+    },
+    "102": {
+      "offset": 6.1975898060274535,
+      "preselect": 3.816274528019729,
+      "race": 4.6742411653221545,
+      "residual": 4.440892098500626e-16,
+      "source": "62981313cb8a11cd8e61cc68097f02d30c24b186d35119222d69d48a43591a2c"
+    },
+    "103": {
+      "offset": 5.839237338497364,
+      "preselect": 3.8547052608420973,
+      "race": 4.744152354633012,
+      "residual": 0.0,
+      "source": "2023ca313f31eb26103a6c4c95516058fbe58163e7b47ec95ea061ccbccf2fdd"
+    },
+    "104": {
+      "offset": 6.368170152074553,
+      "preselect": 3.898607452695244,
+      "race": 4.772544932201464,
+      "residual": 4.440892098500626e-16,
+      "source": "ad30191487f53d5ac95ed1b1df1f26787d69da5013096aba4c052c9e194a45a1"
+    },
+    "105": {
+      "offset": 6.965058810895961,
+      "preselect": 3.8046325181676304,
+      "race": 4.638347216468777,
+      "residual": 4.440892098500626e-16,
+      "source": "91a88ac53f2f4e87206583051a5c3fd8d54c1f2527bbf734ee6e83caf8151950"
+    },
+    "106": {
+      "offset": 6.093192141008393,
+      "preselect": 3.826163126801011,
+      "race": 4.738640775956327,
+      "residual": 4.440892098500626e-16,
+      "source": "193b8e462d5e9e4c496210162a3bd7ca253c59b0a30c3ba8d1446e4942945d02"
+    },
+    "107": {
+      "offset": 5.6282713394756065,
+      "preselect": 3.8190432408105326,
+      "race": 4.699989946882981,
+      "residual": 4.440892098500626e-16,
+      "source": "81dbbd8f96912583e8c3a1a8e0af03ceb0de193fc207cb948099bb7011ad8b32"
+    },
+    "108": {
+      "offset": 6.136980484202098,
+      "preselect": 3.790842092257571,
+      "race": 4.559678729263323,
+      "residual": 0.0,
+      "source": "d48fc42fc36feeed16ecbb7b3787342c77a727182b2dcc052c05a0b94f2c7cce"
+    },
+    "109": {
+      "offset": 5.785671883595365,
+      "preselect": 3.713572996433177,
+      "race": 4.635003169000313,
+      "residual": 4.440892098500626e-16,
+      "source": "c0217c44baf54088ab771c5a739f3d863c8b1a16b89e00326df48667d171bf99"
+    },
+    "110": {
+      "offset": 5.6765649124596536,
+      "preselect": 3.853888433348584,
+      "race": 4.691076734600035,
+      "residual": 0.0,
+      "source": "3e32e75a04e5f458bf53abbf7c2345edd66e470f7be84b67ddd0420d270b4271"
+    },
+    "111": {
+      "offset": 6.563868075586708,
+      "preselect": 3.821774921259621,
+      "race": 4.810265561835578,
+      "residual": 0.0,
+      "source": "e6d9a1f5103e703c1b5d4f9086131ee44cf1b7eed7f3ccfb56d39efe473bb39a"
+    },
+    "112": {
+      "offset": 6.506165307907045,
+      "preselect": 3.827912188616577,
+      "race": 4.780055493519943,
+      "residual": 4.440892098500626e-16,
+      "source": "dd7dfa6aea82ff7e409e8ac22c3a6518ecb10d881e581fac982e7bd144b4cb55"
+    },
+    "113": {
+      "offset": 6.1788127244965505,
+      "preselect": 3.8262149848368514,
+      "race": 4.793086637904611,
+      "residual": 0.0,
+      "source": "96a97bee69ab2d349941174d19965781d5a25c2ddf7996c5626bacb5e5ab5fca"
+    },
+    "114": {
+      "offset": 5.8139084508417,
+      "preselect": 3.7762215443440064,
+      "race": 4.542524356125846,
+      "residual": 4.440892098500626e-16,
+      "source": "cdacb48449614f8effcd27b15c692867652f29940611aac1691cc64c4832cf9c"
+    },
+    "115": {
+      "offset": 5.439736084289375,
+      "preselect": 3.801831017657794,
+      "race": 4.60757628526507,
+      "residual": 0.0,
+      "source": "73dee703ae7ee52182b6cdc17384874868823cf664e6d34996bbc515aca567eb"
+    },
+    "116": {
+      "offset": 6.289716495583647,
+      "preselect": 3.8308396747475006,
+      "race": 4.651835732903451,
+      "residual": 0.0,
+      "source": "d84399317384c8caa379d4cee6fb6b74b824abfdb07bed0760e1d37dec45b38e"
+    },
+    "117": {
+      "offset": 6.332512975006521,
+      "preselect": 3.7502858311514045,
+      "race": 4.665051324146621,
+      "residual": 0.0,
+      "source": "ca1b072df38de93bcd6b1d367b5d8b8ab13cd7801b9b95b5b275da07904008f5"
+    },
+    "118": {
+      "offset": 5.090200805679157,
+      "preselect": 3.8422409827775734,
+      "race": 4.520580213090332,
+      "residual": 0.0,
+      "source": "62985a6fe196101c6e86252d81ca4d11b0b762c83a6ff3c7d57555dd30b67d62"
+    },
+    "119": {
+      "offset": 5.637712149715295,
+      "preselect": 3.7848862507446004,
+      "race": 4.660335818347292,
+      "residual": 0.0,
+      "source": "ef62fdbf4c0196e97b06316dfa3f5c5978edb5e459c2f82527044e4e1741070b"
+    },
+    "120": {
+      "offset": 6.0564733919935545,
+      "preselect": 3.800628915385742,
+      "race": 4.7926184103575835,
+      "residual": 0.0,
+      "source": "f2fbfb20efffbad4c3f18eb2d7a36a21f5299ef4b7c8f53977748301177c2928"
+    }
+  }
+}

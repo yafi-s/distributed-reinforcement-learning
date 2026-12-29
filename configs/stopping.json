@@ -1,0 +1,8 @@
+{
+  "arms": ["uniform", "race"],
+  "split": "valid",
+  "start": 16384,
+  "prompts": 2048,
+  "paths": 4,
+  "tape_offset": 130000
+}

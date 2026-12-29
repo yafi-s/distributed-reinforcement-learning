@@ -1,0 +1,41 @@
+name: Replication result
+description: Share an independent check, a successful repeat or a discrepancy.
+title: "[Replication] "
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which calculation did you repeat?
+      options:
+        - Worked example or event replay
+        - Analysis from archived evidence
+        - Evaluation of a saved policy
+        - Training from scratch
+        - New physical timing measurements
+        - Other experiment
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision or archive SHA-256
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command and changes to defaults
+      description: Please remove local paths, credentials and identifying data.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What matched or differed?
+      description: Include a numerical comparison or the first observed difference. Keep private prompts and responses out of this report.
+    validations:
+      required: true
+  - type: textarea
+    id: platform
+    attributes:
+      label: Platform
+      description: OS, CPU architecture, thread count, Python and relevant package versions.

@@ -1,0 +1,41 @@
+\topic{Problem sensitivity}
+\section{Varying the test problems}\label{app:families}
+We tested sensitivity to problem choice with the same 120 trained policies.
+Reproduce four draws per policy on rows 64--2,111 using the original uniforms.
+Draw four more per row on 3,072 new problems (rows 4,160--7,231), sharing a fresh
+tape across methods within seed. A second interpreter checked all 2,457,600
+answers. The rows are disjoint. The slices share 856 five-number sets on
+arithmetic and 701 wall layouts on grid.
+
+\subsection{Two axes of variation}
+Within each task and slice, form a matrix $D_{sf}$ of the difference in success
+counts for training seed $s$ and problem family $f$. The family is the five-number
+set or the wall layout. Let $m_f$ count all four draws for each prompt in that family
+for one policy. Independently resample seeds and families with replacement, keeping
+the original sizes of both sets. With multiplicities $a_s$ and $b_f$ use
+\[
+   \Delta^*=100\frac{\sum_{s,f}a_s b_f D_{sf}}{\sum_{s,f}a_s b_f m_f}.
+\]
+The pigeonhole bootstrap~\cite{owen} preserves pairing and prompt weighting.
+It assumes exchangeability within each axis and can be conservative for
+cell-level noise.
+
+\begin{center}\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlrrr@{}}
+\toprule
+Task & Slice & Families & Contrast & Mean & Seed only & Crossed\\
+\midrule
+\tabledata{families}\bottomrule
+\end{tabular*}
+\captionof{table}{Differences in sampled success in percentage points. Seed only gives
+pointwise 95\% paired Student intervals. Crossed gives the central 95\% of 10,000 resamples.
+Neither column adjusts for multiplicity. The six original simultaneous intervals remain
+the primary analysis.}
+\end{center}
+
+The additional sample was planned before primary scoring. We later inspected
+arithmetic prefixes. Race reached the right value on 21.14\% of primary draws
+and Preselect on 21.06\%. Yet 4.94\% of Race draws reached it and finished wrong
+versus 0.77\% for Preselect. On the new slice those shares were 5.15\% and
+0.86\%. Longer programs also had more chances to reach the target.

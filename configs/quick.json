@@ -1,0 +1,9 @@
+{
+  "seeds": [731],
+  "arms": ["uniform", "race", "audit"],
+  "tasks": {"grid":{"warm":150,"lr":0.00015,"budgets":{"work":6200,"barrier":1400}}},
+  "batch":8, "steps":80, "every":40, "validation":128, "test_start":64, "test":256, "samples":2,
+  "warm_batch":96,
+  "shape":{"width":80,"layers":2,"heads":4},
+  "rule":{"k":4,"n":8,"p":0.5,"beta":0.5}
+}

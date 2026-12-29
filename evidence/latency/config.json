@@ -1,0 +1,19 @@
+{
+  "block": 32,
+  "calibration": 256,
+  "checkpoint_seed": 101,
+  "chunk": 128,
+  "delay_factor": 1.1,
+  "prompts": 2048,
+  "resamples": 2000,
+  "seed": 58103,
+  "stall_factor": 6.0,
+  "stall_probability": 0.3333333333333333,
+  "start": 4096,
+  "tasks": [
+    "arithmetic",
+    "grid"
+  ],
+  "warmup": 32,
+  "workers": 4
+}

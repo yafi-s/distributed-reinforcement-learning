@@ -1,0 +1,22 @@
+{
+  "arms": [
+    "warm",
+    "uniform",
+    "race",
+    "audit"
+  ],
+  "keep": 4,
+  "launch": 8,
+  "path_chunk": 1024,
+  "prompts": 64,
+  "seeds": [
+    101,
+    111
+  ],
+  "tasks": [
+    "arithmetic",
+    "grid"
+  ],
+  "temperature": 1,
+  "validation_start": 2048
+}

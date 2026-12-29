@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0", "pybind11==3.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hedged-rollouts"
+version = "0.1.0"
+readme = "README.md"
+description = "Completion order, replica semantics and training gradients in group-relative reinforcement learning"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy==2.3.5", "scipy==1.16.3", "torch==2.8.0"]
+
+[project.optional-dependencies]
+analysis = ["matplotlib==3.10.8", "reportlab==5.2.0", "pypdf==7.4.2"]
+test = ["pytest==9.2.0", "hypothesis==6.179.0", "ruff==0.17.8"]
+qwen = ["transformers==4.57.3", "tokenizers==0.22.2", "duckdb==2.0.1"]
+source = ["tokenizers==1.0.1", "duckdb==2.0.1"]
+trl = ["trl==1.20.0", "transformers==4.57.3", "tokenizers==0.22.2", "duckdb==2.0.1"]
+
+[project.scripts]
+hedge-audit = "hedge.audit:main"
+hedge-demo = "hedge.demo:main"
+hedge-study = "hedge.study:main"
+hedge-report = "hedge.report:main"
+hedge-trace = "hedge.trace:main"
+
+[tool.uv]
+conflicts = [
+    [{extra = "qwen"}, {extra = "source"}],
+    [{extra = "trl"}, {extra = "source"}],
+]
+
+[tool.uv.sources]
+torch = [{index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'"}]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.setuptools]
+packages = ["hedge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E","F","I","UP","B","SIM"]
+ignore = ["E501"]

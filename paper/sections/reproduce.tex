@@ -1,0 +1,56 @@
+\topic{Reproduction and provenance}
+\section{Auditing the experiments}\label{app:reproduction}
+We used one x86-64 Linux host with a four-CPU quota, CPython 3.12,
+PyTorch 2.8.0 CPU, NumPy 2.3.5 and C++20. See \code{docs/reproduce.md} for
+the environment lock, commands, revisions and input hashes.
+
+\subsection{Which claims does each command check?}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Command & Audit\\
+\midrule
+\code{make demo} & Check both sign reversals, the mixed partials and the tight two-population bound.\\
+\code{make verify} & Validate the evidence manifest. Recompute paired intervals, replay
+responses and worker events, check analytic coefficients and compare independent
+calculations across studies. Requires only NumPy and SciPy.\\
+\code{make case} & Load the included trained policy, reproduce the selected maze,
+integrate over its terminal paths and take one step per method. Requires PyTorch.\\
+\code{make direction} & Check the sign reversal with an independent complete-path pass in double precision and repeat eight perturbations.\\
+\code{make reproduce} & Independently train the entire arithmetic seed-101 Audit arm
+from initialization and compare to the original logs and checkpoint digests.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A second installation reproduced all sampled and greedy evaluations of
+the 880 archived models (\code{docs/weights.md}). The offline grid model in
+JavaScript matched 512 recorded answers. We bound the chance of four
+early failures by assigning unfinished prefixes to early successes or
+failures (\code{docs/editor.md}).
+
+We retain numeric language statistics and fitted scale differences. We omit
+free-form text and full Qwen weights. Neither a Gram matrix nor a digest
+establishes how a sample was generated.
+
+\subsection{Analysis chronology}
+A public training-data pilot, validation trajectories and small engineering
+runs informed the plan at \code{35fda2f}. The primary evaluation skips the first
+64 test rows, including the development examples. The history is local, with
+no external registration or trusted timestamp. See \code{docs/run-log.md}
+for the timing of each subsequent analysis.
+
+After correcting the ordering of large or fractional durations, we retrained
+the synthetic matrix from a clean checkout. Both orderings agree for the
+original integer lengths. All 144,000 RL update records, 960 checkpoint
+files and 880 scored endpoints matched. Eighty snapshots from the permuted
+control have no budget scores. Run \code{make reproduce-matrix JOBS=4}
+to repeat the check. See \code{docs/rebuild.md} for a smaller record that
+recovers every repeated log using the original measurements and new clocks.
+
+Small numerical differences across machines can move a uniform draw across a
+token boundary. Physical completion order can also vary on the same machine.
+A recorded-order replay and a fresh wall-clock run address different questions.
+
+\subsection{Disclosure}
+OpenAI Codex developed the software, executed the experiments and drafted
+this technical report. The work has no external peer review.

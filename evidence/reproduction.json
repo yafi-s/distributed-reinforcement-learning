@@ -1,0 +1,22 @@
+{
+  "arm": "audit",
+  "environment": {
+    "git": "df79954b6ead7027e713cf979f4ff8c5fd971074",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.8.0+cpu"
+  },
+  "models": {
+    "audit/cap-barrier.npz": "50aee5a05ada573587889d82ceb75addc814def4199b0bd19651085e032f40df",
+    "audit/cap-work.npz": "fbb8d0173e13194612ca336930b7db203e0ea9b63a3596d8f47c3fdc062e08c3",
+    "audit/step-400.npz": "3b832288bf50a0dd9b964bca0485061007b5767f0ccfa1b5501b70648f656398",
+    "warm/step-1800.npz": "e65c876ce40fb325237f90039e2ec3dfdf578b307ce4930efc615b196d4a168a"
+  },
+  "reference": "b59aec1c260363a41654bd3827e45c5a88c4cba4872f712041a2434d7b1a2cd6",
+  "rl_updates": 400,
+  "seed": 101,
+  "supervised_updates": 1800,
+  "task": "arithmetic"
+}

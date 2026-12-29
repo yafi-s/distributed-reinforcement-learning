@@ -1,0 +1,22 @@
+{
+  "arm": "race",
+  "environment": {
+    "git": "df79954b6ead7027e713cf979f4ff8c5fd971074",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.8.0+cpu"
+  },
+  "models": {
+    "race/cap-barrier.npz": "d729d6efb7d3c38f3620c1cd388f07a5304636eec9587371a91969b7edd6ed7a",
+    "race/cap-work.npz": "bf725eb11916fba8ffff1b732d20ae8961e13a977872f6afdd4fbdf2a99e8121",
+    "race/step-400.npz": "76c2fe27809111ecd598e2f18fa719513f94d6acf3adeeb0891e753643368497",
+    "warm/step-300.npz": "2bbca0d4c9466bad9f288f6eb2f773d86b4431257f6f02d897722eb0da969789"
+  },
+  "reference": "97785166febc3e9823f3587aeccb7a233598191e9fa504280a41d5fc429e4f95",
+  "rl_updates": 400,
+  "seed": 111,
+  "supervised_updates": 300,
+  "task": "grid"
+}

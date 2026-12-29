@@ -1,0 +1,60 @@
+\topic{Overview}
+\pdfbookmark[1]{Which work can we cancel?}{guide}
+\section*{Which work can we cancel?}
+Consider a training service that samples four answers to a prompt. Three have
+returned. The fourth worker could be stuck, or the model could be writing a
+long solution. In a read service, a second request to a replica can often
+stand in for the first~\cite{dean}. Here the two requests may produce different
+answers. If we accept whichever finishes first, the scheduler helps choose
+the training data.
+
+Selection matters twice for a group-relative update~\cite{shao}. We change
+whose answer receives credit and we change the baseline used to score its
+siblings. This effect can arise before any policy lag or disagreement between
+model versions. We ask when the first completions carry the right training
+signal, what it costs to correct their selection, and how those choices affect
+learning under a fixed budget.
+
+\subsection*{Three contracts a service can offer}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.2\linewidth}XX@{}}
+\toprule
+Contract & Scheduler decision & What a test must establish\\
+\midrule
+Same sample & Retry a delayed ticket with the same policy, inputs and random
+stream. & One accepted response per logical identity and the same learner state
+through recovery.\\[4pt]
+Same mean & Race distinct tickets. Randomly finish the missing members of a
+hidden plan and correct the update. & The expected raw gradient agrees at fixed
+potential responses and order. Variance can change.\\[4pt]
+First available & Learn on the first complete answers, with no correction. &
+Evaluate the resulting policy on a fresh stream of unscreened answers. Measure
+work lost to cancellation.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Reading the evidence}
+\term{Training.}
+Sections~\ref{sec:trials}--\ref{sec:budget} report the primary comparison and
+its two modeled resource budgets. Trial arms share an initialization, prompts
+and random tapes within each seed. Each arm generates new actions under its
+own changing weights. Appendix~\ref{app:families} varies the evaluation problems.
+Race lost to Preselect in all 40 pairs. Audit beat Race in 38.
+
+\term{Mechanism.}
+Sections~\ref{sec:target}--\ref{sec:nesting} derive the correction and its limits.
+Sections~\ref{sec:directions}--\ref{sec:fitted} compare full trajectory sums,
+sampled groups and frozen language-model scores. Section~\ref{sec:numbers}
+tests actual scale updates under a constrained grammar. Appendix~\ref{app:distortion}
+gives a check using repeated groups when enumerating trajectories is infeasible.
+
+\term{Systems.}
+Sections~\ref{sec:failure}--\ref{sec:wall} cover physical cancellation, actual
+worker loss, distributed gradient normalization, latency through drain and a
+timed training experiment. The service uses four local worker processes.
+Copying a ticket cut tail latency when the copy escaped the stall.
+
+\boxnote{The fixed-update training comparisons follow a plan recorded before
+fitting. The remaining studies help explain and stress-test the result. See
+Appendix~\ref{app:reproduction} for the order of decisions and replication steps.}

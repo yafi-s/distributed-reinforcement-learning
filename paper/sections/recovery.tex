@@ -1,0 +1,41 @@
+\topic{Live worker experiments}
+\section{What is safe to retry?}\label{sec:failure}
+We separately train with real CPU workers so the controller must decide which
+requests to cancel before seeing the missing outputs. A learner owns the current
+policy and optimizer. Four processes read the frozen parameters. Each process
+has one active request and a dedicated pipe. A C++20 controller tracks logical
+samples separately from their physical attempts. An attempt carries a version,
+prompt index, logical slot, attempt number and worker ID.
+
+A replica inherits its prompt and its sequence of uniform random numbers. After a
+delay, one idle worker may copy the oldest eligible request. Originals have priority.
+The first copy to finish wins. An obsolete reply cannot free a new worker assignment.
+Conflicting copies fail the group. Cancellation is advisory. Each worker checks at token
+boundaries, then reports either its generated prefix length or a complete answer.
+The learner drains all outstanding attempts before changing the weights.
+
+\resultfig{transfer-trace}{Actual controller events from one disrupted group. The numbers
+identify logical slots. Worker 0 finished slot 1, then started a copy of slot 0 before
+the controller detected the original worker's death. Slot 6 experienced a separate
+injected delay. The barrier was 171.5 ms. This example illustrates recovery order.}
+
+\subsection{Six paired failure tests}
+Start four separate 32-step runs from each of the first three supervised seeds per
+task, using eight prompts per update. Preselection is the clean reference. In Replica,
+delay one original attempt on the first prompt of each step by 160 ms. Kill a worker
+on another planned slot at step seven. At step 13 interrupt publication after the
+optimizer snapshot and trace have been written. Restore the last committed state
+and recompute the step. Race and Audit run without injected faults.
+
+Across all six injected disconnects, two new retries launched, three replicas were
+already active and one had already returned. Every committed model and optimizer
+digest matched the clean partner at the same step, \textbf{192 of 192}. The six
+interrupted updates also matched their recomputations. Across all 24 runs, a second
+pass regenerated 26,171 accepted responses and checked all 768 committed states
+against the original random tapes and logged orders.
+
+An initial analysis incorrectly required a dispatch after each disconnect. Four traces
+exposed that error. We corrected the checker and kept all runs. These measurements
+test one local implementation. A new physical race can reorder the same tapes.
+Here correctness of a replica means preserving the intended sample, even if the
+winning physical attempt changes.

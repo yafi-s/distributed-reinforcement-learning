@@ -1,0 +1,506 @@
+{
+  "matched_updates": 192,
+  "paired_runs": 6,
+  "runs": [
+    {
+      "arm": "audit",
+      "counts": {
+        "accepted": 1272,
+        "cancel": 521,
+        "cancelled": 386,
+        "complete": 1424,
+        "groups": 256,
+        "retained_tokens": 4770,
+        "retries": 0,
+        "send": 1810,
+        "tokens": 5990,
+        "wins": 178
+      },
+      "file": "arithmetic-101-audit.json.gz",
+      "policy": "1d2ae8da9941f33997cbd4aab03c474353ff29dae199c20bf017bf14b95ee75f",
+      "seed": 40101,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "race",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 620,
+        "cancelled": 428,
+        "complete": 1291,
+        "groups": 256,
+        "retained_tokens": 3878,
+        "retries": 0,
+        "send": 1719,
+        "tokens": 5605,
+        "wins": 154
+      },
+      "file": "arithmetic-101-race.json.gz",
+      "policy": "c3e4a35540ca25e534903a840c0892c19e2efcca9e39ae039ab860111984c575",
+      "seed": 40101,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "replica",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 227,
+        "cancelled": 188,
+        "complete": 1066,
+        "disconnect": 1,
+        "groups": 256,
+        "replicas": 231,
+        "retained_tokens": 3890,
+        "retries": 0,
+        "send": 1255,
+        "tokens": 4346,
+        "wins": 140
+      },
+      "file": "arithmetic-101-replica.json.gz",
+      "policy": "8e241930518d9f4df9532ba75f78ac09530e5c10253ececf2e90bf97917fad3b",
+      "replacement": "replica_inflight",
+      "seed": 40101,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "uniform",
+      "counts": {
+        "accepted": 1024,
+        "complete": 1024,
+        "groups": 256,
+        "retained_tokens": 3890,
+        "retries": 0,
+        "send": 1024,
+        "tokens": 3890,
+        "wins": 140
+      },
+      "file": "arithmetic-101-uniform.json.gz",
+      "policy": "8e241930518d9f4df9532ba75f78ac09530e5c10253ececf2e90bf97917fad3b",
+      "seed": 40101,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "audit",
+      "counts": {
+        "accepted": 1264,
+        "cancel": 524,
+        "cancelled": 367,
+        "complete": 1445,
+        "groups": 256,
+        "retained_tokens": 4857,
+        "retries": 0,
+        "send": 1812,
+        "tokens": 6169,
+        "wins": 228
+      },
+      "file": "arithmetic-102-audit.json.gz",
+      "policy": "3fbf4a8907997e2426fe7c681e5a231f5f91d9d82957855e1eea3bcebf394051",
+      "seed": 40102,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "race",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 672,
+        "cancelled": 477,
+        "complete": 1265,
+        "groups": 256,
+        "retained_tokens": 3916,
+        "retries": 0,
+        "send": 1742,
+        "tokens": 5637,
+        "wins": 181
+      },
+      "file": "arithmetic-102-race.json.gz",
+      "policy": "935e310e96eb5fe80266c61f8f8beeab3cd0acca94e3c5015d2d0837f5144b49",
+      "seed": 40102,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "replica",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 212,
+        "cancelled": 160,
+        "complete": 1084,
+        "disconnect": 1,
+        "groups": 256,
+        "replicas": 220,
+        "retained_tokens": 3966,
+        "retries": 1,
+        "send": 1245,
+        "tokens": 4489,
+        "wins": 174
+      },
+      "file": "arithmetic-102-replica.json.gz",
+      "policy": "dd65477d770554b1cfd02d05ad28041a50757c58cb9aad994b7870225398e2ea",
+      "replacement": "retry",
+      "seed": 40102,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "uniform",
+      "counts": {
+        "accepted": 1024,
+        "complete": 1024,
+        "groups": 256,
+        "retained_tokens": 3966,
+        "retries": 0,
+        "send": 1024,
+        "tokens": 3966,
+        "wins": 174
+      },
+      "file": "arithmetic-102-uniform.json.gz",
+      "policy": "dd65477d770554b1cfd02d05ad28041a50757c58cb9aad994b7870225398e2ea",
+      "seed": 40102,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "audit",
+      "counts": {
+        "accepted": 1313,
+        "cancel": 495,
+        "cancelled": 369,
+        "complete": 1464,
+        "groups": 256,
+        "retained_tokens": 5189,
+        "retries": 0,
+        "send": 1833,
+        "tokens": 6457,
+        "wins": 195
+      },
+      "file": "arithmetic-103-audit.json.gz",
+      "policy": "6011fb07bfd8869a094bd8685e78a9ce68be3e101be2a387271bf5fef5f5cdb2",
+      "seed": 40103,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "race",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 662,
+        "cancelled": 483,
+        "complete": 1244,
+        "groups": 256,
+        "retained_tokens": 4011,
+        "retries": 0,
+        "send": 1727,
+        "tokens": 5756,
+        "wins": 158
+      },
+      "file": "arithmetic-103-race.json.gz",
+      "policy": "d3b20e7f7e2e92d50ac648dae12a8859f64f1ce244b80041cfc66b98c13c28fa",
+      "seed": 40103,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "replica",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 245,
+        "cancelled": 185,
+        "complete": 1089,
+        "disconnect": 1,
+        "groups": 256,
+        "replicas": 250,
+        "retained_tokens": 4108,
+        "retries": 1,
+        "send": 1275,
+        "tokens": 4689,
+        "wins": 168
+      },
+      "file": "arithmetic-103-replica.json.gz",
+      "policy": "c5454dca19ee053b4477a1c7b91303b6a18f20efef1742a3e39603357004ef6b",
+      "replacement": "retry",
+      "seed": 40103,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "uniform",
+      "counts": {
+        "accepted": 1024,
+        "complete": 1024,
+        "groups": 256,
+        "retained_tokens": 4108,
+        "retries": 0,
+        "send": 1024,
+        "tokens": 4108,
+        "wins": 168
+      },
+      "file": "arithmetic-103-uniform.json.gz",
+      "policy": "c5454dca19ee053b4477a1c7b91303b6a18f20efef1742a3e39603357004ef6b",
+      "seed": 40103,
+      "steps": 32,
+      "task": "arithmetic"
+    },
+    {
+      "arm": "audit",
+      "counts": {
+        "accepted": 1278,
+        "cancel": 471,
+        "cancelled": 282,
+        "complete": 1512,
+        "groups": 256,
+        "retained_tokens": 2907,
+        "retries": 0,
+        "send": 1794,
+        "tokens": 3716,
+        "wins": 744
+      },
+      "file": "grid-101-audit.json.gz",
+      "policy": "7285dd6a0c97c7cc030aea44ebe169d358c24ecd3123076b85b051b82658c457",
+      "seed": 40101,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "race",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 591,
+        "cancelled": 372,
+        "complete": 1326,
+        "groups": 256,
+        "retained_tokens": 2335,
+        "retries": 0,
+        "send": 1698,
+        "tokens": 3302,
+        "wins": 618
+      },
+      "file": "grid-101-race.json.gz",
+      "policy": "759d9e5c47716030912c1a8ff50c6ccb9aab47acb6e5b1dce8a9c2e292630154",
+      "seed": 40101,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "replica",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 188,
+        "cancelled": 124,
+        "complete": 1102,
+        "disconnect": 1,
+        "groups": 256,
+        "replicas": 203,
+        "retained_tokens": 2379,
+        "retries": 0,
+        "send": 1227,
+        "tokens": 2728,
+        "wins": 645
+      },
+      "file": "grid-101-replica.json.gz",
+      "policy": "15152e20caf07df386bb53e8f2b112bbfeb006c82261f4392bb0622b52d78728",
+      "replacement": "replica_inflight",
+      "seed": 40101,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "uniform",
+      "counts": {
+        "accepted": 1024,
+        "complete": 1024,
+        "groups": 256,
+        "retained_tokens": 2379,
+        "retries": 0,
+        "send": 1024,
+        "tokens": 2379,
+        "wins": 645
+      },
+      "file": "grid-101-uniform.json.gz",
+      "policy": "15152e20caf07df386bb53e8f2b112bbfeb006c82261f4392bb0622b52d78728",
+      "seed": 40101,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "audit",
+      "counts": {
+        "accepted": 1337,
+        "cancel": 468,
+        "cancelled": 256,
+        "complete": 1587,
+        "groups": 256,
+        "retained_tokens": 3036,
+        "retries": 0,
+        "send": 1843,
+        "tokens": 3894,
+        "wins": 758
+      },
+      "file": "grid-102-audit.json.gz",
+      "policy": "d15deb69e580fab44be5b99ee8edf9f081592de601e772f0da53468123298e17",
+      "seed": 40102,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "race",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 656,
+        "cancelled": 371,
+        "complete": 1356,
+        "groups": 256,
+        "retained_tokens": 2280,
+        "retries": 0,
+        "send": 1727,
+        "tokens": 3484,
+        "wins": 547
+      },
+      "file": "grid-102-race.json.gz",
+      "policy": "bf35a26b596726aabd8232bd7369b794a91dd2ba43975cd17afd172ba81aebc5",
+      "seed": 40102,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "replica",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 188,
+        "cancelled": 134,
+        "complete": 1083,
+        "disconnect": 1,
+        "groups": 256,
+        "replicas": 194,
+        "retained_tokens": 2384,
+        "retries": 0,
+        "send": 1218,
+        "tokens": 2654,
+        "wins": 547
+      },
+      "file": "grid-102-replica.json.gz",
+      "policy": "1ad4f1b8c50bb02a66e0384a286a06eda45d14e0b7cda72d9a3a4d1523289f13",
+      "replacement": "replica_finished",
+      "seed": 40102,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "uniform",
+      "counts": {
+        "accepted": 1024,
+        "complete": 1024,
+        "groups": 256,
+        "retained_tokens": 2384,
+        "retries": 0,
+        "send": 1024,
+        "tokens": 2384,
+        "wins": 547
+      },
+      "file": "grid-102-uniform.json.gz",
+      "policy": "1ad4f1b8c50bb02a66e0384a286a06eda45d14e0b7cda72d9a3a4d1523289f13",
+      "seed": 40102,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "audit",
+      "counts": {
+        "accepted": 1275,
+        "cancel": 488,
+        "cancelled": 271,
+        "complete": 1533,
+        "groups": 256,
+        "retained_tokens": 2696,
+        "retries": 0,
+        "send": 1804,
+        "tokens": 3525,
+        "wins": 699
+      },
+      "file": "grid-103-audit.json.gz",
+      "policy": "d9c51b888a6255865f77ccf47325fa82011dd19600b5249d782ff9b8e49529ce",
+      "seed": 40103,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "race",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 643,
+        "cancelled": 373,
+        "complete": 1354,
+        "groups": 256,
+        "retained_tokens": 2094,
+        "retries": 0,
+        "send": 1727,
+        "tokens": 3206,
+        "wins": 522
+      },
+      "file": "grid-103-race.json.gz",
+      "policy": "e6632a3cc0249a4da0f2787b8233f4d8e2afd9b6a1b6b27fe471d6bb5c652be6",
+      "seed": 40103,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "replica",
+      "counts": {
+        "accepted": 1024,
+        "cancel": 209,
+        "cancelled": 122,
+        "complete": 1124,
+        "disconnect": 1,
+        "groups": 256,
+        "replicas": 223,
+        "retained_tokens": 2253,
+        "retries": 0,
+        "send": 1247,
+        "tokens": 2621,
+        "wins": 566
+      },
+      "file": "grid-103-replica.json.gz",
+      "policy": "f368202b28b167efbe38769918cbd803f5dd3294d3aa60fc79f5d2c59fbf3e74",
+      "replacement": "replica_inflight",
+      "seed": 40103,
+      "steps": 32,
+      "task": "grid"
+    },
+    {
+      "arm": "uniform",
+      "counts": {
+        "accepted": 1024,
+        "complete": 1024,
+        "groups": 256,
+        "retained_tokens": 2253,
+        "retries": 0,
+        "send": 1024,
+        "tokens": 2253,
+        "wins": 566
+      },
+      "file": "grid-103-uniform.json.gz",
+      "policy": "f368202b28b167efbe38769918cbd803f5dd3294d3aa60fc79f5d2c59fbf3e74",
+      "seed": 40103,
+      "steps": 32,
+      "task": "grid"
+    }
+  ],
+  "totals": {
+    "accepted": 26171,
+    "cancel": 8080,
+    "cancelled": 5348,
+    "complete": 29493,
+    "disconnect": 6,
+    "groups": 6144,
+    "replicas": 1321,
+    "retained_tokens": 79929,
+    "retries": 2,
+    "send": 34847,
+    "tokens": 97248,
+    "wins": 9462
+  }
+}

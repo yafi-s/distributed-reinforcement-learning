@@ -1,0 +1,54 @@
+\topic{A second sign reversal}
+\section{The sign of the first AdamW step}\label{app:adam}
+On the first AdamW step~\cite{adamw} with zero initial moments and zero weight decay, bias
+correction cancels both moment-decay factors. If $g$ is the batch-mean ascent
+estimate, the parameter displacement divided by learning rate is
+$\phi(g)=g/(|g|+10^{-8})$. This emphasizes frequency of signs over magnitude.
+Convergence failures for adaptive and sign-based methods are already
+known~\cite{reddi,sign}. Here the two compared sampling rules have exactly
+the same expected update before the optimizer. We use the main trial's
+group size, launch width and batch size.
+
+\subsection{A three-action policy near stationarity}
+Keep durations $(1,2,3)$ and rewards $(1,0,1)$ for A, B and C. Change the logits to
+$\log(333,333,334)+\theta(0,1,2)$, taking the logarithm elementwise. At $\theta=0$,
+the derivative of success is $p_B(p_C-p_A)=0.000333>0$. For each prompt draw
+eight times and keep four. Use $p=b=1/2$ in both corrections.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Expected first displacement divided by learning rate}\\
+\cmidrule(l){3-7}
+Rule & Raw mean & $B=1$ & $B=2$ & $B=4$ & $B=8$ & $B=16$\\
+\midrule
+\tabledata{first-step}\bottomrule
+\end{tabular*}
+\captionof{table}{Each batch contains $B$ independent copies of the prompt. The
+second column is $\E g$ and the remaining columns give $\E\phi(g)$. Bounds on the
+expectations round to the same displayed values.}
+\end{center}
+
+For $B=16$, Audit has the same positive expected raw gradient as Preselect.
+Their mean parameter displacements have \emph{opposite signs}. This is a
+counterexample about the expected first step, with base probabilities chosen
+by numerical exploration. It makes no claim about how often a reversal occurs
+or the sign of an expected change in nonlinear reward.
+
+\subsection{Checking the sign with integers}
+In a four-subset with $0<m<4$ successes let $D$ be the number of Cs minus
+the number of As. The common score offset cancels. All failures have feature
+one, giving $G=D\sqrt{(4-m)/m}/4$. Represent the update as $(u+v\sqrt3)/144$.
+For $m=1,2,3$ the integer pairs are $(0,36D)$, $(36D,0)$ and $(0,12D)$.
+The remaining groups give zero. Compatible early choices have count 1, 4 or 6,
+so the averaged pairs and both corrected updates stay on this grid.
+
+The 45 population count triples $(a,b,c)$ suffice because ties have identical
+features and rewards. Enumerate all 70 plans and both fair coin outcomes. Each
+event has mass $\binom{8}{a,b,c}333^{a+b}334^c/(140\cdot1000^8)$.
+Convolve the integer pairs $B$ times with exact multiplicities. Enclose $\sqrt3$
+between consecutive multiples of $10^{-18}$ using an integer square root.
+By monotonicity of $\phi$, evaluating at both endpoints after division by $B$
+gives bounds on each step. Round outwards to multiples of $10^{-10}$ before
+and after summation. The entire calculation is in \code{hedge/optimizer\_example.py}.

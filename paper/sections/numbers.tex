@@ -1,0 +1,49 @@
+\topic{An exploratory language experiment}
+\section{One more digit before finishing}\label{sec:numbers}
+We constrain Qwen3-0.6B to give one integer answer with no reasoning tokens.
+Including end, the model spends two steps on one digit and three on two.
+Ties are random. We select questions by their gold answers (0--99), so the
+scores have no direct comparison to standard GSM8K accuracy.
+
+\term{One model, 20 training tapes.}
+Train only the 1,024 final normalization scales $\gamma$. Cache frozen states
+at every decision prefix and recompute probabilities at each update.
+From 4,964 eligible training rows we reserve 64 for checks and sample 2,048
+for training. Evaluate exactly on all 890 eligible test prompts, 165 shared
+with the frozen study. We specified this design after the synthetic results
+and before training under this grammar.
+
+\term{Controls.}
+Each tape gives 400 batches of 16 prompts with the RL optimizer
+of Section~\ref{sec:trials}. Four arms share action uniforms. Reverse adds two
+waiting steps to single digits, favoring longer answers. Mean Preselect and
+Mean Race integrate out all eight draws. Only minibatch noise remains.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & &\multicolumn{3}{c}{Sampled success (\%)} & & & \\
+\cmidrule(lr){3-5}
+Rate & Method & All & 1 digit & 2 digits & Output 1 & Greedy & $\norm{\Delta\gamma}$\\
+\midrule
+\tabledata{numbers}\bottomrule
+\end{tabular*}
+\captionof{table}{Means across 20 matched tapes from a single pretrained checkpoint.
+Gold length splits 252 and 638 questions. Output 1 gives the probability (\%) of
+producing one digit on the full test set. Greedy takes the best token at each step.
+The initial scale vector has norm 125.24.}
+\end{center}
+
+\subsection{How much does the question matter?}
+All six adjusted intervals include zero. The modal training answer, 4,
+scores 35/890 (3.93\%), beating all four sampled arms at both rates. Yet
+randomly reassigning the test questions lowers Preselect at rate 0.020 from
+3.81\% to 2.54\% in expectation. Reverse shifts probability away from single
+digits and performs worse overall at both rates. Without response sampling
+noise, Mean Race trails Mean Preselect by 0.080 and 0.374 points. The first
+difference is sensitive to resampling questions. Neither comparison predicts
+the behavior of an unrestricted decoder.
+
+Appendices~\ref{app:prefixes} and~\ref{app:wording} give intervals, test the
+cache against full model gradients and vary one phrase in the instruction.

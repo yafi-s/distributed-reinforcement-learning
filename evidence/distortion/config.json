@@ -1,0 +1,16 @@
+{
+  "design": "population.json",
+  "directions": [
+    "census",
+    "race-census",
+    "uniform-census"
+  ],
+  "groups": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "seed": 86517
+}

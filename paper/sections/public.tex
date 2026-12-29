@@ -1,0 +1,43 @@
+\topic{Language-model replay}
+\section{What a length race selects on GSM8K}\label{sec:bank}
+The RLHF Book release~\cite{bank} supplies 100 scored Qwen3-0.6B responses to
+each of 7,473 training and 1,319 test questions from GSM8K~\cite{qwen,cobbe}.
+Two training shards motivated this project. We now use all 879,200 responses.
+The bank contains decoded text and publisher labels. Re-tokenize without adding
+special tokens and treat 35 empty, unsuccessful strings as single termination steps.
+There are no serving timestamps. Length serves as a timing proxy.
+
+For each prompt draw 16 distinct candidates without replacement and retain the
+eight shortest, breaking ties uniformly. Compare to eight uniform samples. Integrate
+over the exact finite draw and tie distributions (Appendix~\ref{sec:implementation}).
+Each prompt has equal weight. A group with both outcomes is \emph{mixed}. A
+constant group contributes zero under~\eqref{eq:target}. A mixed group can still
+have a small or misdirected gradient.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Split & Rule & Correct (\%) & Mixed (\%) & Steps & Tokens & Mixed per M\\
+\midrule
+\tabledata{public}
+\bottomrule
+\end{tabular*}
+\captionof{table}{Expected retention and ideal costs per prompt. The last column divides
+the mixed fraction by mean work in millions of generated tokens. This analysis never
+updates a model.}
+\end{center}
+
+\resultfig{width}{Test split with eight winners at each launch width. The vertical
+line marks sixteen. Shading gives pointwise 95\% paired percentile intervals from
+4,000 prompt resamples. Each point compares with uniform preselection.}
+
+At sixteen launches, test correctness among retained answers increased by 0.42
+percentage points (pp), with a paired interval of $[0.09,0.76]$. The mixed fraction
+decreased by 1.87 pp $[-2.63,-1.15]$. Mean barrier fell by 56.2\%, while mean work
+rose by 47.3\%. The ratio of mixed groups to token cost fell from 38.88 to 25.26
+per million tokens. The small gain in retained accuracy therefore coexists with
+fewer opportunities for a nonzero group update.
+
+The width sweep is descriptive. It reveals a nonmonotone change in the mixed
+fraction and falling barrier gains per additional launch. Independently permuting
+lengths within a prompt returns a uniform retained set in expectation by symmetry.

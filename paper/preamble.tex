@@ -1,0 +1,69 @@
+\documentclass[11pt,letterpaper]{article}
+% Stable metadata when rebuilding the report with the same TeX toolchain.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\renewcommand{\rmdefault}{bch}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.94in,bottom=0.94in,headheight=23pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype,graphicx,booktabs,array,tabularx,enumitem,caption,titlesec,fancyhdr}
+\usepackage[table]{xcolor}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{teal}{HTML}{006F64}
+\definecolor{rust}{HTML}{AC4228}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CBD8DD}
+\definecolor{wash}{HTML}{F1F6F6}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+    pdftitle={Hedged Rollouts -- When the fastest answers change the gradient},
+    pdfauthor={Hedged Rollouts contributors},
+    pdfsubject={Completion order in on-policy group-relative reinforcement learning},
+    pdfkeywords={reinforcement learning, tail latency, control variates, finite population}}
+\usepackage{xurl}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}HEDGED ROLLOUTS}
+\fancyhead[R]{\small\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Technical report\enspace /\enspace December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{ink}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{12}{15}\selectfont\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{2pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=ink},textfont={color=muted},labelsep=period,
+    justification=raggedright,singlelinecheck=false,skip=5pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlist{nosep,leftmargin=1.4em,topsep=4pt,itemsep=3pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\T}{G_\star}
+\newcommand{\est}{\widehat G}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\term}[1]{\textbf{\color{ink}#1}\enspace}
+\renewcommand{\sectionmark}[1]{}
+\newcommand{\topic}[1]{\markboth{#1}{#1}}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+  \colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\resultfig}[2]{\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{figures/#1.pdf}\captionof{figure}{#2}\end{minipage}\par}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi.org/#1}}
+% Use the expandable input primitive inside an alignment.
+\makeatletter
+\newcommand{\tabledata}[1]{\@@input values/#1.tex }
+\makeatother

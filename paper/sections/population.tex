@@ -1,0 +1,37 @@
+\topic{Population gradients}
+\section{Integrating every possible answer}\label{sec:directions}
+A single pool of eight can produce an unusual fast subset by chance. Does a
+difference persist after averaging over the entire output distribution? We freeze
+16 checkpoints and enumerate every legal terminal trajectory for 64 validation
+prompts per model. For each prompt we compute the expected update under
+Preselect ($u$) and under Race ($v$) at the \emph{same} weights. Integration covers
+all eight samples and random ties via a four-node polynomial quadrature
+(Appendix~\ref{sec:population}). The expectation of Audit equals $u$.
+
+\resultfig{population}{Each dot represents a prompt and checkpoint. The horizontal
+axis is the probability of a single success. The vertical axis compares expected
+full-parameter ascent directions. Color and shape specify which policy supplied
+the weights. The horizontal line marks orthogonality.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+ & & & & & \multicolumn{2}{c}{Mean-vector cosine}\\
+\cmidrule(l){6-7}
+Task & Checkpoint & Projection & Rel.\ error & Negative & 101 & 111\\
+\midrule
+\tabledata{population}\bottomrule
+\end{tabular*}
+\captionof{table}{Projection $\sum u^\top v/\sum\norm{u}^2$ and relative error
+$(\sum\norm{v-u}^2/\sum\norm{u}^2)^{1/2}$ across 128 prompt-policy pairs per row.
+The last columns compare the two gradients averaged over the 64 prompts within a
+seed. Each RL checkpoint is taken at step 400.}
+\end{center}
+The plot and negative counts require both gradient norms above $10^{-10}$.
+We count cosines below $-10^{-6}$ as negative. The two pooled statistics use
+all prompts. This descriptive analysis reuses prompts across seeds and arms.
+We found 22 negative cosines among 994 eligible pairs. All 16
+mean-vector cosines were positive. The relative errors, 0.42 to 0.63, reveal
+changes in scale and direction even where the updates broadly agree.
+Appendix~\ref{app:distortion} tests whether repeated groups can estimate the
+shift when full enumeration is infeasible.

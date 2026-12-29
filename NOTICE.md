@@ -1,0 +1,12 @@
+# Provenance and reuse
+
+The [MIT license](LICENSE) covers original source, documentation and locally trained synthetic-task models. Third-party material remains under its own terms. This repository ships numeric measurements, training logs and one locally trained grid checkpoint. It also includes the numerical changes from fine-tuning one scale vector and the restricted training answer IDs. It contains no original pretrained Qwen weights, original GSM8K questions, worked solutions or generated prose. The separate [training kit](docs/number-kit.md) includes 11 output rows and the original scale, extracted and converted to float32. Those portions and Qwen-derived scale updates retain the upstream [Apache 2.0 terms](licenses/Qwen3.txt).
+
+| Material | Source and terms | Use here |
+|---|---|---|
+| GSM8K | [OpenAI, 2021](https://github.com/openai/grade-school-math), [MIT text](licenses/GSM8K.txt). [Pinned data](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866) | The fresh Qwen experiments store row indices, lengths, numeric scores, labels and restricted answer IDs. |
+| GSM8K Qwen3-0.6B Rollouts | [RLHF Book, revision 00ae8aa](https://huggingface.co/datasets/RLHF-Book/gsm8k-qwen3-0.6B-rollouts/blob/00ae8aad1285028de1cad8ff7df4789923c3eafd/README.md). The publisher marks this release MIT. The card supplies no separate copyright line. The [MIT permission and warranty terms](https://opensource.org/license/mit) apply. | The public replay stores re-tokenized counts, empty indicators, numeric cluster IDs and verifier labels. Source digests are in [the manifest](configs/rollout-shards.json). |
+| Qwen3-0.6B | [Qwen Team, revision c1899de](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca), [Apache 2.0](https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/LICENSE) | The frozen-gradient and restricted fine-tuning commands use its tokenizer and pretrained weights. Files are downloaded separately, pinned and checked. |
+| Arithmetic and grid data | [Local generators](hedge/tasks.py) | Synthetic prompts and demonstrations, independently initialized policies, sampled actions and evaluation scores. |
+
+The public rollout card describes thinking mode, temperature 1 and a 16,384-token cap. The smaller independent experiment uses different settings, documented in [measurements](docs/measurements.md). These studies share source questions. They should not be pooled as independent samples.

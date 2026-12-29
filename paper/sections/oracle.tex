@@ -1,0 +1,52 @@
+\topic{Barrier, work and an oracle}
+\section{When to finish the entire pool}\label{sec:oracle}
+Here we compare reveal sets $M$ with the same marginal inclusion probability
+$r$ for every late ticket. The all-or-none Lottery can minimize the time to the last
+required answer while maximizing variability in the amount of work.
+
+\subsection{Two different resource objectives}
+Fix a population in the simultaneous model. Write $l_i=(L_i-T)_+$ for suffix
+lengths, $D=\sum_i l_i$, $S=\sum_{i\in M} l_i$ and $Y=\max_{i\in M} l_i$,
+with an empty maximum of zero. Every such design has $\E S=rD$.
+
+\term{Proposition 5.} At fixed individual coverage, Lottery minimizes the extra
+barrier in first-order stochastic order and maximizes suffix work in convex order.
+
+\emph{Proof.} For every $0\le x<\max_i l_i$, revealing a particular longest
+ticket suffices for $Y>x$. Hence $\Prb(Y>x)\ge r$. Lottery attains equality
+for all such $x$. For $D>0$ the chord of any convex $\phi$ on $[0,D]$ gives
+$\E\phi(S)\le(1-r)\phi(0)+r\phi(D)$. Lottery again attains equality. When
+$D=0$ both claims are trivial.\hfill$\square$
+
+\subsection{An estimation benchmark with independent tails}
+Condition on information $\mathcal H$ available at the fourth finish. Suppose the
+unseen marks $X_i$ of the remaining tickets are conditionally independent. With
+i.i.d.\ tickets, observing the first four identities, answers, times and continuous
+tie keys leaves a separate threshold constraint on each remaining ticket.
+Shared latent delays may violate this condition. Given $\mathcal H$, use an
+independent tape to select $M$. The estimator sees only $\mathcal H$, this tape
+and the revealed marks. Let $g(X)=\T$ have finite second moment.
+
+\term{Proposition 6.} Among estimators $Z$ unbiased at each population, an
+all-or-none reveal with the true conditional mean as control achieves the minimum
+integrated squared error at fixed individual coverage $r>0$.
+
+\emph{Proof.} Use the Hoeffding decomposition~\cite{hoeffding} $g=\sum_S g_S$. Apply the product of centering
+operators on coordinates in $S$ and averaging operators elsewhere. Conditional
+independence makes these operators commute. Terms for distinct subsets are orthogonal
+since one is centered in a coordinate the other omits. For each fixed random tape,
+$Z_S$ vanishes unless $S\subseteq M$. Averaging over tapes must recover $g_S$.
+With $\lambda_S=\Prb(S\subseteq M\mid\mathcal H)$, the second-moment inequality
+in Appendix~\ref{sec:support} gives, conditionally on $\mathcal H$,
+\[
+ \E\norm{Z-g}^2\ \ge\sum_{S:g_S\ne0}(\lambda_S^{-1}-1)\E\norm{g_S}^2
+ \ \ge\ (r^{-1}-1)\E\norm{g-\E[g\mid\mathcal H]}^2 .
+\]
+Zero coverage of a nonzero component precludes unbiasedness. Otherwise, the last
+inequality uses $\lambda_S\le r$ for every nonempty set. Take $J\sim\mathrm{Bernoulli}(r)$.
+For $C=\E[g\mid\mathcal H]$, $C+J(g-C)/r$ gives equality.\hfill$\square$
+
+For any predictor $C(\mathcal H)$ the same rule is unbiased. Its excess error over
+oracle Lottery is $(r^{-1}-1)\norm{C-\E[g\mid\mathcal H]}^2$. The lower bound
+can fail with dependent marks. If two hidden signs are identical and the target is
+their common value, revealing a random one suffices on that support.

@@ -1,0 +1,7 @@
+{
+  "selected": {"task": "grid", "seed": 101, "arm": "warm", "row": 2098},
+  "norm_min": 1e-10,
+  "cosine_max": -1e-6,
+  "step_sizes": [-0.001, -0.0001, 0.0, 0.0001, 0.001],
+  "chunk": 128
+}

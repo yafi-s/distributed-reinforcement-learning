@@ -1,0 +1,43 @@
+\topic{Physical collection latency}
+\section{Hedging on four workers}\label{sec:latency}
+With a fixed number of decoding workers, launching more tickets can put extra
+work in a queue. To measure this effect, freeze each supervised policy of seed
+101. Use four single-threaded decoder processes on one host. Time collection
+from dispatch until canceled work has drained, including verification and weight
+calculation. Exclude preparation of the random tapes and all optimizer work.
+
+\subsection{Can a replica escape the slowdown?}
+After 32 warm-up prompts, collect 256 calibration groups per task. Let $m$ be
+the median time until the last required result under Preselect. Replica may
+launch one speculative copy on a free worker after $1.1m$. Its duplicate uses
+the same logical random tape. We compare three delay conditions.
+\begin{itemize}
+\item \textbf{Healthy.} Ordinary host variation with no injected delay.
+\item \textbf{First attempt.} On one third of prompts in expectation, choose one
+of the eight slots uniformly and inject an interruptible wait of $6m$ on its
+first attempt if scheduled. A second attempt escapes the wait.
+\item \textbf{Shared.} Delay every attempt for that same slot by $6m$. A copy
+now shares the original's source of delay.
+\end{itemize}
+
+Run the four policies under all three conditions on each of 2,048 prompts
+per task in random order within prompt. This produces 49,152 timed collections.
+The treatments share prompts, random streams, plans and potential stall slots.
+The selected slot may fall outside the planned four.
+
+\resultfig{latency}{Relative changes in the 95th percentile of collection time.
+Below zero is faster. Each pointwise interval uses 2,000 paired bootstrap draws
+of 32-prompt blocks. Appendix~\ref{app:transfer} gives the absolute times and work.}
+
+A replica preserved the planned answers in every group. Under first-attempt
+stalls, p95 fell from 58.24 to 22.79 ms on arithmetic and 86.41 to 25.59 ms
+on grid, for 2.52\% and 1.61\% more tokens. On healthy grid workers p95
+\emph{increased} 12.16\% $[5.83,20.87]$. The two shared-delay intervals for
+Replica include zero. Race bypassed even a shared stall by taking different
+samples. Audit sometimes had to wait for the stalled slot.
+
+
+These paired measurements share one host, CPU quota and history of preceding
+requests. The blocks preserve some short-range dependence. The chosen delays
+are stress tests. A service with batched GPU inference and correlated queues
+would require its own measurements.

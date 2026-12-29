@@ -1,0 +1,55 @@
+\topic{Training under a deadline}
+\section{What fits into thirty seconds?}\label{sec:wall}
+A latency comparison with frozen weights leaves out learning. For each of
+seeds 101--108 on each task, train four policies using the workers and first-attempt
+stalls from Section~\ref{sec:latency}. Use eight prompts per update. Randomize
+the order of starting models. Within each block of four seeds per task, balance
+the position of each rule and adjacent pairs of rules. Each strategy receives
+its own 30-second window, giving 64 separately timed runs.
+
+\subsection{Which checkpoint counts?}
+Start the monotonic clock before the first prompt draw. Include dispatch, draining,
+learning, policy publication to the workers, in-memory tracing, a parameter copy
+and a digest per update. Exclude startup, disk writes and scoring. Keep the last
+whole snapshot within the window. Also complete the next step to prove that the
+boundary was crossed. The extra step is logged separately and excluded from
+the reported work and test score.
+
+\begin{center}\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Task & Rule & Updates & Tokens & Draw & Greedy & Draw $-$ Preselect\\
+\midrule
+\tabledata{wall}\bottomrule
+\end{tabular*}
+\captionof{table}{Means over eight seeds. Draw is sampled success (\%) over four
+evaluations on each of 2,048 fresh test prompts, separate from the main comparison.
+Paired differences are percentage points with descriptive 95\% Student intervals.}
+\end{center}
+
+Replica fit more steps than Preselect in all 16 pairs, averaging 34\% more
+on arithmetic and 59\% more on grid. Its gain in success was clear on grid
+($+1.97$ points) and uncertain on arithmetic ($+0.45$). Race also fit more
+updates. Its mean success exceeded Preselect on both tasks, with both
+intervals covering zero.
+
+\term{Why check the weights?} Replica and Preselect shared all 2,117
+parameter digests through their common prefixes, including the shorter
+run's first overrun. The difference lies in the number of completed steps.
+Race and Audit can change the learning trajectory itself.
+
+A second installation replayed all 64 traces off the clock. It regenerated
+351,046 accepted answers, matched all 10,434 parameter digests including
+the overruns and reproduced both evaluations of each in-budget policy.
+
+\subsection{Can another worker resume instead?}
+We sent the prefix and attention keys and values to a warm worker
+(Appendix~\ref{app:transfer}). All 494 transfers preserved the answer.
+Resuming beat restarting the same tape in 475, including serialization
+and validation. A dead worker needs a surviving snapshot for this to work.
+
+The window measures throughput and learning jointly, with shorter horizons,
+different batch sizes and real queues compared to the fixed-update study.
+Time to convergence remains unknown. A hard stop can also lose a snapshot
+still waiting to be written.

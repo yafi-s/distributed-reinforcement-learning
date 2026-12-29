@@ -1,0 +1,20 @@
+{
+  "block": 32,
+  "deadline_factor": 3.0,
+  "miss_limit": 0.05,
+  "prompts_per_share": 1024,
+  "resamples": 2000,
+  "seed": 82501,
+  "shares": [
+    0.25,
+    0.75,
+    0.95
+  ],
+  "start": 6144,
+  "tasks": [
+    "arithmetic",
+    "grid"
+  ],
+  "triples_per_chunk": 64,
+  "warmup": 32
+}

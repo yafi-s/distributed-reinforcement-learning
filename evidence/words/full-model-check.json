@@ -1,0 +1,9 @@
+{
+  "max_probability_error": 6.990450182456365e-05,
+  "prefixes": 40,
+  "prompts": 4,
+  "relative_score_error": 5.430450791212827e-05,
+  "score_norm": 0.3911351815583486,
+  "sha256": "820a911573d1c4c2f73d059760f5f07220a331f75def657b9c75a4e2ecbd9f76",
+  "trial": "high-601-audit.npz"
+}

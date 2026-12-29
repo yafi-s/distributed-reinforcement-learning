@@ -1,0 +1,22 @@
+{
+  "arms": [
+    "uniform",
+    "race",
+    "audit"
+  ],
+  "resamples": 10000,
+  "samples": 4,
+  "seed": 91733,
+  "slices": {
+    "additional": {
+      "size": 3072,
+      "start": 4160,
+      "tape_offset": 90000
+    },
+    "primary": {
+      "size": 2048,
+      "start": 64,
+      "tape_offset": 20000
+    }
+  }
+}

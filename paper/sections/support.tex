@@ -1,0 +1,50 @@
+\topic{Joint observation}
+\section{Can we always cancel one late answer?}\label{sec:support}
+Our design in Section~\ref{sec:nesting} assigns some mass to observing all four
+late answers. Could a different estimator always stop sooner? Even a uniform three
+out of four late tickets, giving every ticket 75\% coverage, can be insufficient.
+
+\subsection{A fourth-order interaction}
+Hold the early responses, lengths and visible prefixes fixed. Index 16 populations
+by signs $x_1,\ldots,x_4\in\{-1,1\}$. All early tickets have reward and scalar score
+zero. Late ticket 1 has reward zero and score $x_1$. Late tickets $i=2,3,4$ have
+zero score and reward $(1+x_i)/2$. The hidden outcomes can be terminal branches
+of a policy with features $(-1,0,0,1)$ at zero logits. Only one zero-feature outcome
+succeeds. As in Section~\ref{sec:bounds}, any computation revealing a bit counts
+as observing it.
+
+Write $g(x)=\T$ and let $\E_x$ be the uniform average. In
+$\E_x[g(x)x_1x_2x_3x_4]$ every group omitting any late ticket cancels. In the
+all-late group the weight on ticket 1 is $u_m=-\sqrt{m/(4-m)}/4$ for
+$m=0,\ldots,3$ successes. The surviving term is
+\begin{equation}
+ \E_x[g(x)x_1x_2x_3x_4]=\frac{u_3-3u_2+3u_1-u_0}{8\cdot70}
+ =\frac{3/4-\sqrt{3}/2}{560}\ne0.
+\end{equation}
+\term{Proposition 4.} No procedure that always leaves at least one of these bits
+hidden can be unbiased on all 16 populations, even with adaptive queries.
+
+\emph{Proof.} Fix all private randomness. On each terminal branch, flipping an
+unqueried bit leaves the branch and output unchanged and negates the product.
+Summing within branches and averaging over the randomness gives zero for the
+same coefficient of its mean, a contradiction.\hfill$\square$
+
+\subsection{An oracle comparison under independent signs}
+Now take a reveal set $M$ independent of $x$. For $S\subseteq\{1,2,3,4\}$ put
+$\chi_S=\prod_{i\in S}x_i$, $g_S=\E_x[g(x)\chi_S(x)]$ and
+$\lambda_S=\Prb(S\subseteq M)$. Assume $\lambda_S>0$ whenever $g_S\ne0$.
+The 16 functions $\chi_S$ form an orthonormal basis. For a fixed random tape the
+output's coefficient $Z_S$ vanishes unless $S\subseteq M$. Unbiasedness requires
+$\E Z_S=g_S$, so $\E Z_S^2\ge g_S^2/\lambda_S$ for each nonzero coefficient.
+By orthogonality the exact minimum integrated squared error is
+\begin{equation}
+ \min_Z\E_{x,M}(Z-g(x))^2=\sum_{S:g_S\ne0}(\lambda_S^{-1}-1)g_S^2.
+\end{equation}
+Summing $g_S\chi_S/\lambda_S$ over observed nonzero terms attains it. If all late
+marginals equal $r$, every nonempty $S$ has $\lambda_S\le r$. Observing all or
+none makes every such $\lambda_S=r$, attaining $(r^{-1}-1)\V_x(g)$.
+
+At $r=1/4$, the oracle errors are 0.011079 for the Audit reveal distribution and
+0.007789 for the Lottery reveal distribution. A separate least-squares solution
+agrees. These oracles know all 16 values of $g$. This example establishes a support
+requirement. The effects of real dependence and approximate controls are empirical.

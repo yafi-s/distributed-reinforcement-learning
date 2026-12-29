@@ -1,0 +1,56 @@
+\topic{Language-model score measurement}
+\section{Fresh answers and verifier sensitivity}\label{app:language}
+Use 256 of 1,319 GSM8K test problems permuted with NumPy seed 74115.
+Sample Qwen3-0.6B at $\tau=0.8$ with full softmax and thinking disabled.
+Append ``Show your work briefly. Finish with a line containing \texttt{\#\#\#\#}
+followed by just the numeric answer.'' Include the first end-of-turn or
+end-of-text token, stopping at 256 tokens.
+
+\subsection{A tractable parameter subspace}
+Let $z$ be the final hidden state after normalization and before elementwise
+scaling, $W$ the output matrix, $\pi$ the full softmax after temperature division,
+and $y$ the next token. The score for the final RMSNorm scale is
+$z\odot W^\top(e_y-\pi)/\tau$. This layer follows the attention cache. Sum
+token scores for the sequence. We also measure $e_y-\pi$ for a hypothetical
+offset on the temperature-adjusted logits. Use float32 for model operations,
+float64 for softmax, inverse-CDF sampling and accumulation. A small random
+Qwen3 gives a direct autograd check.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Verifier / score & Pools & Win (\%) & Projection & Race & Paired & Audit\\
+\midrule
+\tabledata{sensitivity}\bottomrule
+\end{tabular*}
+\captionof{table}{The last three columns give squared errors relative to Preselect
+under the indicated definition. Strict requires the final answer line and a matching
+decimal. Last number accepts the last numeric span anywhere. Logit offset retains
+strict rewards and changes the parameter subspace.}
+\end{center}
+
+We sampled 298,395 tokens. The 256-token cap cut off 202 answers across 73 prompts.
+None of the unfinished answers passed the strict check.
+
+All ended keeps only pools with eight end tokens, changing the population.
+
+\term{Same answers, opposite selection effects.}
+After observing a reversal, we averaged over all 30 cutoff ties.
+Selecting the shortest four raised strict accuracy by 1.95 points and lowered
+last-number accuracy by 2.55. Their difference was 4.50 points $[2.79,6.22]$
+in 4,000 paired prompt resamples. The gradient analysis retains the recorded ties.
+
+\subsection{Calibrating the simple audit}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Bank & $b$ & $p$ & Squared error & Barrier & Work & Cosine\\
+\midrule
+\tabledata{rates}\bottomrule
+\end{tabular*}
+\captionof{table}{Fit $b$ and $p$ as in Section~\ref{sec:bounds} with a 5\% minimum
+rate on the first half of each bank. The next three columns give ratios to Preselect
+on the second half. The last is a separate whole-bank statistic, the cosine of the
+mean Race and census vectors averaged over checkpoints.}
+\end{center}
+The target ratio of one on the calibration bank rose to 1.12 on held-out Qwen prompts.

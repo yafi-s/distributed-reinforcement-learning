@@ -1,0 +1,54 @@
+\topic{Language model fine-tuning}
+\section{Exact control of a 100-answer policy}\label{app:prefixes}
+Use the Qwen3 chat template with thinking disabled. Append the instruction
+``Return only the answer, an integer from 0 to 99. Use digits only, without a
+leading zero.'' The grammar allows one digit at the root. After 0 the end
+token is mandatory. After each nonzero first digit, choose a second digit or
+end. Only end can follow two digits.
+
+\subsection{Where the gradient is computed}
+Let $z(x)$ denote the final normalized residual at a prefix $x$ before scaling,
+and $W$ the output rows for ten digits and the end token. The logits are
+$W(\gamma\odot z(x))$. We cache ten vectors per prompt, covering the root
+and nine expandable first digits. Restrict the logits to legal actions and
+take a softmax at temperature one. A forced end contributes no gradient.
+The trunk runs in float32, the final projection and optimizer in float64.
+The cache remains valid throughout because $z$ does not depend on $\gamma$.
+
+On 40 reserved prefixes, maximum absolute probability error against
+unbranched Qwen was below $7\times10^{-6}$ before fitting and
+$4\times10^{-6}$ after loading the first high-rate Audit fit. Relative
+error for a gradient probe was below $3\times10^{-6}$ in both cases.
+An independent NumPy readout agreed on all greedy decisions across
+241 policies. On 16 questions reloaded directly from the source, all
+1,600 probabilities matched unpadded histories within $5\times10^{-6}$.
+
+\subsection{Removing the randomness in each group}
+Merge the 100 answers into three cells with probabilities $p_i$. One cell is
+correct, the others are one-digit and two-digit errors. At histogram $m$ of
+eight draws, average the total gradient weight $A_i(m)$ on cell $i$ over ties.
+The number of selected successes follows a hypergeometric law within the
+duration containing the correct answer. Conditional on a cell, the mean score
+is $\nabla p_i/p_i$. Hence the expected Race ascent is
+\[
+ \sum_{i=1}^3\left[
+ \sum_{m:\,\sum_jm_j=8,\,m_i>0}
+ \binom{8}{m_1,m_2,m_3} A_i(m)
+ \prod_j p_j^{m_j-\mathbf 1[j=i]}\right]\nabla p_i.
+\]
+Hold the bracket fixed in backpropagation. This degree-seven polynomial also
+handles zero masses. The ordinary mean uses Section~\ref{sec:target} directly.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Rate & Contrast & Mean and tape interval & Crossed interval\\
+\midrule
+\tabledata{number-effects}\bottomrule
+\end{tabular*}
+\captionof{table}{Success differences in pp. The first three rows per rate use a
+separate six-comparison Bonferroni family. Other tape intervals are pointwise.
+Means compares Mean Race with Mean Preselect. The last column independently
+resamples tapes and test questions 4,000 times with pairing preserved.}
+\end{center}

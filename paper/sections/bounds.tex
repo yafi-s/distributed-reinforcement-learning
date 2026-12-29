@@ -1,0 +1,56 @@
+\topic{Information and resource costs}
+\section{The price of a missing answer}\label{sec:bounds}
+The inverse probability factor in~\eqref{eq:mse} can be costly. Is that purely a
+property of this correction? A pair of indistinguishable populations exhibits a necessary
+cost for every estimator unbiased on both.
+
+\subsection{A sharp two-population bound}
+Suppose one late ticket $j$ is informative. In both populations every other ticket fails
+and has score zero. Ticket $j$ succeeds and has score $+v$ or $-v$. The observable
+history before revealing $j$ has the same law. For example, at zero logits, take a fast
+action of feature zero and two equally slow terminal branches with opposite features.
+Condition on $n-1$ fast draws and one slow draw. Both slow branches share the same
+prefix until the sign is revealed. Any side channel or computation that resolves the
+hidden sign counts as observing the ticket.
+
+Ticket $j$ enters a fraction $k/n$ of the subsets, with weight $\sqrt{k-1}/k$ when
+included. The two targets are therefore $\mu_+=m$ and $\mu_-=-m$, with
+$m=\sqrt{k-1}\,v/n$. Let $\rho$ be the probability of observing $j$ in both
+populations. When $\rho=0$ the entire observation laws coincide and no estimator is
+unbiased for both distinct targets.
+
+\term{Proposition 2.} For $0<\rho\le1$, any estimator $Z$ unbiased on both populations
+with identical conditional information on non-observation satisfies
+\begin{equation}\label{eq:bound}
+ \max_{a\in\{+,-\}}\E_a\norm{Z-\mu_a}^2
+ \ \ge\ \frac{1-\rho}{\rho}\norm{m}^2 .
+\end{equation}
+The audited race attains equality on this pair at $\rho=pk/n$.
+
+\emph{Proof.} The case $\rho=1$ is immediate. Otherwise let $w$ be the common
+conditional mean on non-observation. On observation, unbiasedness forces the mean to
+be $[\mu_a-(1-\rho)w]/\rho$. The variance of these two conditional means alone has
+trace $(1-\rho)\norm{\mu_a-w}^2/\rho$. The average of the two squared distances is
+$\norm{m}^2+\norm{w}^2$. For the audited race $F=0$, and $j$ is revealed when both
+$A=1$ and $j\in U$. Equation~\eqref{eq:estimate} returns $\mu_a/\rho$ on observation
+and zero otherwise, attaining the bound.\hfill$\square$
+
+\subsection{A barrier is different from a work budget}
+Suppose all tickets start together, each active lane generates one token per step and
+cancellation is instantaneous. Write $T=L_{(k)}$, $B=\E_U\max_{i\in U}L_i$ and
+$W_F=\sum_i\min(L_i,T)$. Preselection costs $(k/n)\sum_i L_i$ tokens on average.
+On continuation the maximum planned length is at least $T$, and each suffix has
+probability $pk/n$ of being needed. Thus
+\begin{equation}\label{eq:cost}
+ B_{\mathrm{audit}}=(1-p)T+pB,\qquad
+ W_{\mathrm{audit}}=W_F+p\frac{k}{n}\sum_i(L_i-T)_+.
+\end{equation}
+A lower barrier can coexist with higher work. Neither quantity captures queueing, prompt
+prefill, a batched optimizer, verifier costs or physical cancellation delays.
+
+\subsection{Choosing a constant continuation rate}
+Sum the moments in~\eqref{eq:mse} across calibration pools. If $\sum\norm{F}^2>0$,
+least squares minimizes the control residual at
+$b=\sum\langle F,\T\rangle/\sum\norm{F}^2$. With a positive denominator, the smallest
+rate matching preselection error is $p_{\min}=(D_v+C_b)/(V+C_b)$. This plug-in rule is
+checked on separate pools. The training study keeps $p=b=1/2$.

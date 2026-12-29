@@ -1,0 +1,52 @@
+\topic{Estimator and conditional variance}
+\section{Randomly finish the missing planned answers}\label{sec:method}
+Write $F=G(H)$ for the fast update. The following rule uses $F$ on every prompt and
+occasionally pays to resolve a planned group. The scheduler must keep the planned
+identities and the continuation decision from affecting $H$. For example, dispatching
+planned tickets first would generally invalidate the argument.
+
+\boxnote{\term{Algorithm 1\quad Audited race} For each prompt, freeze the policy and random tapes.
+\begin{enumerate}[leftmargin=1.65em,topsep=5pt,itemsep=4pt]
+\item Choose a uniform plan $U$ of $k$ tickets. Launch the race in independent order.
+Record the answers from the first $k$ distinct tickets $H$ and their scores. Let $D=U\setminus H$.
+\item Draw $A\sim\mathrm{Bernoulli}(p)$ independently, with $0<p\le1$.
+If $A=0$, cancel all outstanding work and return $bF$.
+\item Otherwise finish $D$ and cancel all other unfinished tickets. Compute $R(D)$
+in~\eqref{eq:rb} and return $bF+[R(D)-bF]/p$.
+\end{enumerate}
+Average the resulting vectors over prompts before the optimizer step.}
+
+\subsection{Use every early answer}
+On continuation we know $H\cup D$. Given $D$, the early members of $U$ form a uniform
+subset of $H$ of size $k-|D|$. Average over
+every compatible choice. The integrated update and our estimator are
+\begin{align}
+ R(D)&=\binom{k}{k-|D|}^{-1}
+ \sum_{\substack{B\subseteq H\\ |B|=k-|D|}}G(B\cup D),\label{eq:rb}\\
+ \est&=bF+\frac{A}{p}\bigl(R(D)-bF\bigr).\label{eq:estimate}
+\end{align}
+Here $b$ is a scalar control coefficient. The indicator in~\eqref{eq:estimate} gates
+computation as well as multiplication. For binary rewards, the coefficients of observed
+scores depend only on success counts. A hypergeometric lookup implements~\eqref{eq:rb}
+without enumerating subsets during training (Appendix~\ref{sec:implementation}).
+
+\subsection{Conditional mean and variance}
+\term{Proposition 1.} The conditional mean of $\est$ is $\T$. Replacing $R(D)$ by $G(U)$
+in~\eqref{eq:estimate} gives a paired correction with the same mean and observation cost.
+Its covariance minus that of $\est$ is positive semidefinite.
+
+\emph{Proof.} First average over $A$ to obtain $R(D)$. By construction
+$R(D)=\E[G(U)\mid D]$ under the fixed population and head. Averaging over $D$ gives
+$\E[G(U)]=\T$. Conditioning the paired correction on $(A,D)$ gives $\est$, so the
+covariance difference is the expected conditional covariance~\cite{blackwell}.
+In particular, define $V=\E\norm{G(U)-\T}^2$, $D_v=\E\norm{R(D)-\T}^2$ and
+$C_b=\norm{\T-bF}^2$. Decompose the error into the centered integrated update and
+the centered Bernoulli residual. Their cross term has zero expectation, giving
+\begin{equation}\label{eq:mse}
+ \E\norm{\est-\T}^2=\frac{D_v}{p}+\left(\frac{1}{p}-1\right)C_b.
+\end{equation}
+For the paired correction, substitute $V$ for $D_v$. The reduction in squared error is
+$(V-D_v)/p\ge0$.\hfill$\square$
+
+The comparison is specific to these two estimators. The variance can exceed preselection
+variance. Equal mean gradients can even give opposite mean AdamW steps (Appendix~\ref{app:adam}).
