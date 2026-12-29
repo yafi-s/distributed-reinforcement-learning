@@ -1,0 +1,22 @@
+{
+  "nonzero": {
+    "changed_actions": 0,
+    "cosine": 0.9999999999994427,
+    "gradient_norm": 10.780174255371094,
+    "max_logit_abs": 2.6702880859375e-05,
+    "max_sequence_logprob_abs": 6.198883056640625e-06,
+    "prefix_nodes": 22,
+    "relative_gradient_l2": 1.1208541081941803e-06,
+    "tokens": 80
+  },
+  "zero": {
+    "changed_actions": 0,
+    "cosine": 0.9999999999994786,
+    "gradient_norm": 10.290854454040527,
+    "max_logit_abs": 3.0517578125e-05,
+    "max_sequence_logprob_abs": 3.6954879760742188e-06,
+    "prefix_nodes": 23,
+    "relative_gradient_l2": 1.0239357379759895e-06,
+    "tokens": 79
+  }
+}

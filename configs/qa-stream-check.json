@@ -1,0 +1,30 @@
+{
+  "alpha": 16.0,
+  "arms": [
+    "uniform",
+    "race",
+    "audit"
+  ],
+  "batch": 8,
+  "clip_norm": 1.0,
+  "collector": "stream",
+  "eval_batch": 16,
+  "eval_examples": 32,
+  "eval_samples": 4,
+  "eval_split": "tune",
+  "fit_split": "pilot",
+  "frozen_temperatures": [],
+  "layers": 4,
+  "limit": 20,
+  "lr": 0.001,
+  "rank": 8,
+  "seeds": [
+    671
+  ],
+  "shard_offset": 1,
+  "shard_stride": 4,
+  "temperature": 1.0,
+  "tickets": 8,
+  "updates": 3,
+  "work_cap": 280
+}

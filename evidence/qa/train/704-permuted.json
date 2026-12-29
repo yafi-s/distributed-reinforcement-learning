@@ -1,0 +1,17 @@
+{
+  "arm": "permuted",
+  "bank": "7d07e186a3ab1aa848bea838b3be393181bc186cbaa2073984f41318825d3f9c",
+  "checkpoints": {
+    "steps": {
+      "model": "b4e4f307ce0b117a4d699983b87e6bfc4f7dce3f471560744137cf8e426e28ef",
+      "sha256": "e13dd77ca5a360561510a396ebb671318a31c27a7c85a7cc4b8255b728b4e319",
+      "step": 192
+    }
+  },
+  "config": "bfb2eca5639b285d9c137753e102726c1393bf66f54b87b1c1103f091fcc8750",
+  "parameters": 163840,
+  "questions": "ec9422505cd2601c5ff9c6dd3573b76c9691982e2da0498b58973d8b365eadb8",
+  "seed": 704,
+  "start": "41c097b348256adb371d963d327acfa9ab7d6bcc52a0efed2d3042603518a70a",
+  "trace": "5a5ed44ecea6a6e879a5ada8a8c957147e922492ec151ac6a2dd6946c3ec934d"
+}

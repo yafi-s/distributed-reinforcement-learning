@@ -1,0 +1,42 @@
+{
+  "adv-validation.parquet": {
+    "sha256": "1ed5569eb1dedc73ad7a1dc34d9064ca8693216b1b47e5c2773a9b2a81668f1f",
+    "url": "https://huggingface.co/datasets/UCLNLP/adversarial_qa/resolve/c2d5f738db1ad21a4126a144dfbb00cb51e0a4a9/adversarialQA/validation-00000-of-00001.parquet"
+  },
+  "flan/config.json": {
+    "sha256": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/config.json"
+  },
+  "flan/generation_config.json": {
+    "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/generation_config.json"
+  },
+  "flan/model.safetensors": {
+    "sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/model.safetensors"
+  },
+  "flan/special_tokens_map.json": {
+    "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/special_tokens_map.json"
+  },
+  "flan/spiece.model": {
+    "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/spiece.model"
+  },
+  "flan/tokenizer.json": {
+    "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/tokenizer.json"
+  },
+  "flan/tokenizer_config.json": {
+    "sha256": "fcde0f79bffda3688119c94330866a8fbf8de20ae65a8c492c9bd47c704655a0",
+    "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/tokenizer_config.json"
+  },
+  "squad-train.parquet": {
+    "sha256": "ea7f52bac024f6b1bdc7aaa2a4ee302cba8c2fdc8d4a235cf18a9a5196b6175b",
+    "url": "https://huggingface.co/datasets/rajpurkar/squad/resolve/7b6d24c440a36b6815f21b70d25016731768db1f/plain_text/train-00000-of-00001.parquet"
+  },
+  "squad-validation.parquet": {
+    "sha256": "8c6646d36bd5a95061e076788cf3161d11f6f3e7d625dac7a83bbed0a49f69f7",
+    "url": "https://huggingface.co/datasets/rajpurkar/squad/resolve/7b6d24c440a36b6815f21b70d25016731768db1f/plain_text/validation-00000-of-00001.parquet"
+  }
+}

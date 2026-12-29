@@ -1,0 +1,51 @@
+{
+  "cross_split_questions_removed": {
+    "pilot": 1,
+    "train": 10,
+    "tune": 0
+  },
+  "limit": 320,
+  "sources": "8220ba8c7965e7736b5583f42576e62d35514c7dc313384930e256b55d6fc11b",
+  "splits": {
+    "adv": {
+      "articles": 21,
+      "count": 2858,
+      "input_tokens": 508586,
+      "passages": 400,
+      "raw": 3000,
+      "sha256": "28533f38b7c188a7d0e39a9612139037be474494b755223ea5ccda8ba5b3167c"
+    },
+    "pilot": {
+      "articles": 16,
+      "count": 3150,
+      "input_tokens": 570727,
+      "passages": 700,
+      "raw": 3321,
+      "sha256": "5242cf271e563de25fa31614a61f74b9381acfb3ab07e5183b9c626cce6e3b0b"
+    },
+    "squad": {
+      "articles": 48,
+      "count": 9889,
+      "input_tokens": 1807741,
+      "passages": 1951,
+      "raw": 10570,
+      "sha256": "6cbbb08b8b0e0bc0b01ad4dbb7b779db5d71e1cb31b1cf9bed011d7118e726f9"
+    },
+    "train": {
+      "articles": 418,
+      "count": 76874,
+      "input_tokens": 13969911,
+      "passages": 16787,
+      "raw": 81887,
+      "sha256": "4416a87b50255fee90bf3e71b85faa3725b5d0d5ed401f1ebbd7dc86c15356c4"
+    },
+    "tune": {
+      "articles": 8,
+      "count": 2307,
+      "input_tokens": 380075,
+      "passages": 405,
+      "raw": 2380,
+      "sha256": "fc266c51c609ebbf9675356b821b78496ac0be1b0d771ce973b0d22d2f0429dd"
+    }
+  }
+}

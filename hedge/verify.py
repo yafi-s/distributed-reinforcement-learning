@@ -38,6 +38,9 @@ from . import (
 from .audit import audit
 from .demo import hidden_ticket, reversal
 from .estimator import Rule, Selection, decide
+from .qa import order as qa_order
+from .qa import report as qa_report
+from .qa import stream_report
 from .support import experiment as check_support
 from .trace import file_index
 from .wire import check, dump, equivalent, read, sha, unpack
@@ -434,6 +437,10 @@ def verify(root, config):
     _maze(root, config, study)
     _anchors(root, config, study)
     print("Warm model and data digests agree across experiments", flush=True)
+    qa = root / "qa"
+    qa_report.audit_training(qa, config)
+    stream_report.verify(qa / "stream-check", qa, config, smoke=True)
+    qa_order.verify(qa, config)
 
 
 if __name__ == "__main__":

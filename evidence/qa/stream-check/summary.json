@@ -1,0 +1,355 @@
+{
+  "articles": 7,
+  "checkpoints": 6,
+  "comparison": {
+    "steps": {
+      "audit": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": 35.9375,
+        "masked": 35.9375
+      },
+      "race": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": 35.9375,
+        "masked": 35.9375
+      },
+      "uniform": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": 34.375,
+        "masked": 34.375
+      }
+    },
+    "work": {
+      "audit": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": 35.9375,
+        "masked": 35.9375
+      },
+      "race": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": 35.9375,
+        "masked": 35.9375
+      },
+      "uniform": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": 35.9375,
+        "masked": 35.9375
+      }
+    }
+  },
+  "contrasts": {
+    "steps": {
+      "audit-race": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "masked": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "audit-uniform": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": {
+          "mean": 1.5625,
+          "n": 1
+        },
+        "masked": {
+          "mean": 1.5625,
+          "n": 1
+        }
+      },
+      "race-uniform": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": {
+          "mean": 1.5625,
+          "n": 1
+        },
+        "masked": {
+          "mean": 1.5625,
+          "n": 1
+        }
+      }
+    },
+    "work": {
+      "audit-race": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "masked": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "audit-uniform": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "masked": {
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "race-uniform": {
+        "change": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "live": {
+          "mean": 0.0,
+          "n": 1
+        },
+        "masked": {
+          "mean": 0.0,
+          "n": 1
+        }
+      }
+    }
+  },
+  "evaluation_answers": 560,
+  "fits": 3,
+  "frozen_answers": 80,
+  "questions": 16,
+  "scores": {
+    "671-audit-steps": {
+      "live": 35.9375,
+      "masked": 35.9375
+    },
+    "671-audit-work": {
+      "live": 35.9375,
+      "masked": 35.9375
+    },
+    "671-race-steps": {
+      "live": 35.9375,
+      "masked": 35.9375
+    },
+    "671-race-work": {
+      "live": 35.9375,
+      "masked": 35.9375
+    },
+    "671-uniform-steps": {
+      "live": 34.375,
+      "masked": 34.375
+    },
+    "671-uniform-work": {
+      "live": 35.9375,
+      "masked": 35.9375
+    },
+    "base": {
+      "live": 35.9375,
+      "masked": 35.9375
+    }
+  },
+  "shards": [
+    1
+  ],
+  "training": {
+    "audit": {
+      "canceled": 32,
+      "completed": 160,
+      "first_charge": {
+        "different": 1,
+        "median": 2.0
+      },
+      "first_mask": {
+        "different": 0,
+        "median": null
+      },
+      "first_model": {
+        "different": 1,
+        "median": 1.0
+      },
+      "first_shared_reward": {
+        "different": 0,
+        "median": null
+      },
+      "first_visible_outcome": {
+        "different": 0,
+        "median": null
+      },
+      "jointly_visible": 119,
+      "live_steps": 1,
+      "masked_charge": 818,
+      "masked_steps": 1,
+      "matched_labels": 119,
+      "matched_masks": 24,
+      "nodes": 302,
+      "tokens": 820,
+      "unlaunched": 0,
+      "visible": 119
+    },
+    "race": {
+      "canceled": 39,
+      "completed": 153,
+      "first_charge": {
+        "different": 0,
+        "median": null
+      },
+      "first_mask": {
+        "different": 0,
+        "median": null
+      },
+      "first_model": {
+        "different": 1,
+        "median": 2.0
+      },
+      "first_shared_reward": {
+        "different": 0,
+        "median": null
+      },
+      "first_visible_outcome": {
+        "different": 0,
+        "median": null
+      },
+      "jointly_visible": 96,
+      "live_steps": 1,
+      "masked_charge": 797,
+      "masked_steps": 1,
+      "matched_labels": 96,
+      "matched_masks": 24,
+      "nodes": 277,
+      "tokens": 797,
+      "unlaunched": 0,
+      "visible": 96
+    },
+    "uniform": {
+      "canceled": 0,
+      "completed": 96,
+      "first_charge": {
+        "different": 0,
+        "median": null
+      },
+      "first_mask": {
+        "different": 0,
+        "median": null
+      },
+      "first_model": {
+        "different": 1,
+        "median": 1.0
+      },
+      "first_shared_reward": {
+        "different": 0,
+        "median": null
+      },
+      "first_visible_outcome": {
+        "different": 0,
+        "median": null
+      },
+      "jointly_visible": 96,
+      "live_steps": 1,
+      "masked_charge": 472,
+      "masked_steps": 1,
+      "matched_labels": 96,
+      "matched_masks": 24,
+      "nodes": 252,
+      "tokens": 472,
+      "unlaunched": 96,
+      "visible": 96
+    }
+  },
+  "trajectories": {
+    "audit": {
+      "671": {
+        "canceled": 32,
+        "completed": 160,
+        "first_charge": 2,
+        "first_mask": null,
+        "first_model": 1,
+        "first_shared_reward": null,
+        "first_visible_outcome": null,
+        "jointly_visible": 119,
+        "live_steps": 1,
+        "masked_charge": 818,
+        "masked_steps": 1,
+        "matched_labels": 119,
+        "matched_masks": 24,
+        "nodes": 302,
+        "tokens": 820,
+        "unlaunched": 0,
+        "visible": 119
+      }
+    },
+    "race": {
+      "671": {
+        "canceled": 39,
+        "completed": 153,
+        "first_charge": null,
+        "first_mask": null,
+        "first_model": 2,
+        "first_shared_reward": null,
+        "first_visible_outcome": null,
+        "jointly_visible": 96,
+        "live_steps": 1,
+        "masked_charge": 797,
+        "masked_steps": 1,
+        "matched_labels": 96,
+        "matched_masks": 24,
+        "nodes": 277,
+        "tokens": 797,
+        "unlaunched": 0,
+        "visible": 96
+      }
+    },
+    "uniform": {
+      "671": {
+        "canceled": 0,
+        "completed": 96,
+        "first_charge": null,
+        "first_mask": null,
+        "first_model": 1,
+        "first_shared_reward": null,
+        "first_visible_outcome": null,
+        "jointly_visible": 96,
+        "live_steps": 1,
+        "masked_charge": 472,
+        "masked_steps": 1,
+        "matched_labels": 96,
+        "matched_masks": 24,
+        "nodes": 252,
+        "tokens": 472,
+        "unlaunched": 96,
+        "visible": 96
+      }
+    }
+  },
+  "updates": 9
+}

@@ -1,0 +1,20 @@
+{
+  "seeds": [671],
+  "arms": ["uniform", "race", "audit", "permuted", "census"],
+  "fit_split": "pilot",
+  "eval_split": "tune",
+  "batch": 8,
+  "updates": 3,
+  "tickets": 8,
+  "limit": 20,
+  "temperature": 1.0,
+  "layers": 4,
+  "rank": 8,
+  "alpha": 16.0,
+  "clip_norm": 1.0,
+  "lr": 0.001,
+  "work_cap": 280,
+  "eval_examples": 32,
+  "eval_batch": 16,
+  "eval_samples": 4
+}

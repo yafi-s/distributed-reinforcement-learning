@@ -17,7 +17,6 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .model import Policy
 from .records import checksum
 
 
@@ -40,7 +39,7 @@ def _json(path: Path, item: dict) -> None:
     _publish(path, lambda f: f.write(data))
 
 
-def snapshot(stream, model: Policy, optim: torch.optim.Optimizer):
+def snapshot(stream, model: torch.nn.Module, optim: torch.optim.Optimizer):
     """Serialize model and optimizer in stable parameter order, without pickle."""
     arrays = {"m." + k: t.detach().numpy() for k, t in model.state_dict().items()}
     opt = optim.state_dict()
@@ -87,7 +86,7 @@ class Journal:
     def _slot(self, version):
         return self.directory / f"state-{version % 2}.npz"
 
-    def restore(self, model: Policy, optim: torch.optim.Optimizer) -> int:
+    def restore(self, model: torch.nn.Module, optim: torch.optim.Optimizer) -> int:
         if not self.writer:
             raise RuntimeError("Acquire the writer lock first")
         if not self.head.exists():
@@ -129,9 +128,16 @@ class Journal:
         self.ready = True
         return self.version
 
+    def traces(self) -> Iterator[dict]:
+        """Read the committed prefix only, while holding the writer lock."""
+        if not self.writer or not self.ready:
+            raise RuntimeError("Acquire and restore before reading traces")
+        for version in range(1, self.version + 1):
+            yield json.loads(self._trace(version).read_text())
+
     def commit(
         self,
-        model: Policy,
+        model: torch.nn.Module,
         optim: torch.optim.Optimizer,
         trace: dict,
         *,

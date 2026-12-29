@@ -1,0 +1,7 @@
+# Selecting a learning rate for free-form QA
+
+This is a local plan, recorded before the pilot optimizer sweep. The goal is one common rate for all schedulers. An exploratory CPU throughput check used a few batches from the first 16 SQuAD train titles ordered by SHA-256. We also checked the decoder against the reference T5 forward here. Reserve those titles for pilot fitting and the next eight for tuning. Keep both sets out of the main comparison.
+
+Use [three training tapes and three rates](../configs/qa-pilot.json). For each tape, run 64 Preselect updates per rate with identical initialization, questions, action uniforms and planned subsets. Select the rate with the most exact matches summed over the three endpoints, a fixed 256 tuning questions and four unscreened samples each. Break ties in favor of the lower rate. Also count exact matches under greedy decoding and under the frozen policy. Those counts do not select the rate. The pilot tests no other scheduler.
+
+Every update uses a binary reward. The answer must terminate with EOS by action 20, contain no other special or unmapped tokens, and give a nonempty exact match under SQuAD normalization. The policy can sample any of the 32,128 logits. No filtering uses the length or contents of a reference answer. Keep whole prompts of at most 320 input tokens. Exclude cross-partition questions after Unicode normalization, case folding, blank and underscore normalization. Check for article and passage overlap as well. The two evaluation corpora share material with each other.

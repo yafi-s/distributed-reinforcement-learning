@@ -1,0 +1,70 @@
+{
+  "bank": "7d07e186a3ab1aa848bea838b3be393181bc186cbaa2073984f41318825d3f9c",
+  "config": "f9af8260184f8a6ec7f9ad52e57692e202e8b556660a8e38f636e69b641ade54",
+  "constants": {
+    "oracle_constant_hits": 1,
+    "training_mode_hits": 0
+  },
+  "models": {
+    "671-audit-steps": {
+      "model": "87fda9a91a1da50275b85ab191645117974b789add0570ad693d1c64d0c993c3",
+      "sha256": "46a81610ac03f90f9a820bb916f6c9e7cfb36010734c1ee9a2479e0911526b2a",
+      "step": 3
+    },
+    "671-audit-work": {
+      "model": "6e8d798abff7da0c1c8c7dc511206443d0417e54ecedd24ee6723d6f9f18abab",
+      "sha256": "17a95a9d85da49a41d4f2fdc5caede5d5a0eff818ab6bf8528f73cf21027c664",
+      "step": 1
+    },
+    "671-census-steps": {
+      "model": "03660c3fe5b99877bd435f8a39cedd6823df086999236bc1c7a0324907180cf0",
+      "sha256": "6c30d678ace0126166d7d6cc8e197e8637a9e71620b60d3e4d8936f771ef4c45",
+      "step": 3
+    },
+    "671-census-work": {
+      "model": "7fb70ea6471689291bcb7cc7219ca33e5393f569a725184019994d59ec811a2b",
+      "sha256": "3a544d8c0d900d2ce913b721015fb82a235ccf4e32abfae5a6afaa3fdbef6f09",
+      "step": 1
+    },
+    "671-permuted-steps": {
+      "model": "c51f2e7e1f61f8c26fc8eaa698800b2ac23d391e0228526c2ef1678dd16d63b2",
+      "sha256": "d6c9fc389b14fee36bb7737b8c36509ca5e57619c41baeac6e634d338b2f1262",
+      "step": 3
+    },
+    "671-race-steps": {
+      "model": "23da6b09ee590f4bb22331bbbde6b00c72248962d0f21f91620825bcd8b3a136",
+      "sha256": "bcce9bf21427724d6ea00b1ad9a14da579da8cb2e85a37d8a6716fd4efd7d610",
+      "step": 3
+    },
+    "671-race-work": {
+      "model": "ebf716fc51ae0e1721d4aadc97d771820ef92c9a2a167bcefa8af8a9bbaba5ec",
+      "sha256": "ee24256232867cf2c4a17d5194bde0d81477824e09c61fa4ac408dccc2c8b711",
+      "step": 1
+    },
+    "671-uniform-steps": {
+      "model": "6b855f4edd8b90b9bb1a2aa5a65035409abd250a36d2c6878c67cf661c9a6849",
+      "sha256": "c70d864ff5d7fb6c26b41e54f8493397f7db996b5d3f5f61cc2bda59d8019e32",
+      "step": 3
+    },
+    "671-uniform-work": {
+      "model": "747073046ecc1fcfcdec021d193629aa451778e6da87a1bea6ba90306513093f",
+      "sha256": "2934145420219be8c84a252a8441525e14e9d51e106d166837632160ee806030",
+      "step": 1
+    }
+  },
+  "order": [
+    "base",
+    "671-uniform-steps",
+    "671-uniform-work",
+    "671-race-steps",
+    "671-race-work",
+    "671-audit-steps",
+    "671-audit-work",
+    "671-permuted-steps",
+    "671-census-steps",
+    "671-census-work"
+  ],
+  "panel": "a5932a532665c888b2ab348b700669ca9c965fa7f36d6a8bb1a29083bb2503fa",
+  "questions": "93a6e183ac5162f8ec5122fd3dd520fdc3c0108fae6f7743e1f292851da920ac",
+  "shards": 2
+}

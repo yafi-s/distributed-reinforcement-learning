@@ -14,6 +14,16 @@ There’s a second way to handle a slow worker. [Retry the same draw](#what-chan
 
 ![Recorded maze with four early collisions, three later successes, response weights under four rules and charged decode tokens](docs/images/example.png)
 
+### New · Online training on passage questions
+
+We trained **100 FLAN-T5-small adapters** across five sampling rules and 20 paired seeds. At each of 19,200 updates the current model drew answers from its full vocabulary. We compared two ways to choose four answers from each eight-answer group that the Preselect policy generated. Taking the first four to finish reduced the mean wait from 6.26 to 5.02 decoding ticks. It raised logical work from 20.99 to 38.46 tokens per question and reduced the share of groups with mixed rewards from 23.53% to 17.55%. Only a mixed group can give a learning signal here.
+
+The main study generated all eight answers and masked the unused rewards. The numbers above describe selection on fixed training draws. We are still scoring the trained models on 9,889 SQuAD and 391 AdversarialQA questions. The [analysis plan](docs/qa-protocol.md), [training records](evidence/qa/train), [model roster](evidence/qa/eval/index.json) and [scorer](hedge/qa/report.py) are available before that evaluation finishes. See the [experiment log](docs/qa-log.md) for timing and limitations.
+
+* **Try an adapter.** [Ask a question](docs/qa-adapters.md) with one of six included checkpoints or [download all 180 checkpoints](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/qa-adapters-v0.2.0.zip) at two training budgets.
+* **Audit the training.** With [NumPy and SciPy](requirements-verify.txt) run `make qa-case qa-traces` in the repository root. It shows one group, then replays the scheduling decisions without using any validation predictions.
+* **Run an update.** Follow the [CPU instructions](docs/qa-reproduce.md#run-the-model) to train five policies and run the [live cancellation rehearsal](docs/qa-stream.md).
+
 ### Try it with the trained policy
 
 **In your browser** · [Open the explorer](https://hedged-rollouts.yafi-s.chatgpt.site) or save [the standalone HTML](https://raw.githubusercontent.com/yafi-s/distributed-reinforcement-learning/main/docs/index.html) and open it locally. Choose **Edit this maze and run the model**, remove the wall east of the start and compare the new routes. The page runs the actual trained Transformer and [bounds the chance of four failures](docs/editor.md) as it evaluates more paths. All 128 recorded examples are included. The model runs locally. The saved page also works offline.
@@ -144,6 +154,6 @@ Use `make reproduce` for [arithmetic seed 101](evidence/reproduction.json), `mak
 | API and practical checks | [TRL log adapter](docs/trl.md) · [DDP loss](hedge/distributed.py) · [60-model kit](docs/checkpoints.md) · [All 880 scored checkpoints](docs/weights.md) |
 | Full replication and source provenance | [Commands](docs/reproduce.md) · [Manifest](evidence/manifest.json) · [Data licenses](NOTICE.md) |
 
-**AI disclosure.** The software, experiments and report were built using AI (OpenAI Codex). Codex wrote the implementation, ran the experiments and drafted the technical report. It has no external peer review. The measurements cover a single CPU host, synthetic-task training, frozen language-model measurements and a constrained fine-tune of the final Qwen3 normalization layer. Accelerator scaling and the effect on free-form language-model training remain open questions.
+**AI disclosure.** The software, experiments and report were built using AI (OpenAI Codex). Codex wrote the implementation, ran the experiments and drafted the technical report. It has no external peer review. The measurements cover a single CPU host, synthetic-task training, frozen language-model measurements, a constrained fine-tune of the final Qwen3 normalization layer and online FLAN-T5-small training. Accelerator scaling and long reasoning traces remain open questions.
 
 [Report a replication](CONTRIBUTING.md) · [MIT license](LICENSE) · [Citation](CITATION.cff)

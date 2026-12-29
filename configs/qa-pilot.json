@@ -1,0 +1,16 @@
+{
+  "seeds": [601, 602, 603],
+  "batch": 8,
+  "updates": 64,
+  "tickets": 8,
+  "limit": 20,
+  "temperature": 1.0,
+  "layers": 4,
+  "rank": 8,
+  "alpha": 16.0,
+  "clip_norm": 1.0,
+  "lr_grid": [0.0003, 0.001, 0.003],
+  "eval_examples": 256,
+  "eval_batch": 16,
+  "eval_samples": 4
+}

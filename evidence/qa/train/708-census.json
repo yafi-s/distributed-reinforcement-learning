@@ -1,0 +1,22 @@
+{
+  "arm": "census",
+  "bank": "7d07e186a3ab1aa848bea838b3be393181bc186cbaa2073984f41318825d3f9c",
+  "checkpoints": {
+    "steps": {
+      "model": "d2d6aa14bac6fa04c8b4d29d8e0d3e24146a7cf43e1d016bf67ea85219206752",
+      "sha256": "98433ff7458293769064b82835153e98a90755616f903885248b545731e0b8dc",
+      "step": 192
+    },
+    "work": {
+      "model": "f4c7d6f6459f02dcaca407674791218b1d4ee2820036189d045408d6dae3843c",
+      "sha256": "2bead8daf18dce8ffcf359d18f01b6986e910d795db2f9ff86add9e3567031e7",
+      "step": 69
+    }
+  },
+  "config": "bfb2eca5639b285d9c137753e102726c1393bf66f54b87b1c1103f091fcc8750",
+  "parameters": 163840,
+  "questions": "0190e45b8bbae4c223833eafcc37d7fca75e831d36fd0442e1e9f99e5cb7b3c6",
+  "seed": 708,
+  "start": "6c82e5082d82b349fd3adb82e2a93b66e6ee54614ce5cf2872bce5f906318871",
+  "trace": "2cae977a68a2c8c704eb00f938bce54b2b6e74df79218489d7b513f39062f23b"
+}

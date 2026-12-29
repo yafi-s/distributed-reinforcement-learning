@@ -40,7 +40,7 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [tool.setuptools]
-packages = ["hedge"]
+packages = ["hedge", "hedge.qa"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

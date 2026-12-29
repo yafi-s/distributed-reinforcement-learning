@@ -150,6 +150,7 @@ handoff:
 	$(PYTHON) -m hedge.transfer $(REBUILT)/handoff --measure --root $(OUT)
 
 verify:
+	$(PYTHON) -m scripts.qa_kit --records $(EVIDENCE)/qa --examples
 	$(PYTHON) -m hedge.verify $(EVIDENCE)
 	$(PYTHON) -m scripts.weights --check-catalog --evidence $(EVIDENCE)
 
@@ -163,3 +164,122 @@ site:
 site-check:
 	$(PYTHON) -m scripts.site --check
 	node web/check.cjs docs/index.html
+
+# The pinned optional Transformers stack is shared with the Qwen experiments.
+QA_SOURCE ?= $(RUN)/qa-source
+QA_CHECKPOINT_EVERY ?= 16
+QA_OUT ?= $(RUN)/qa
+QA_QUICK ?= $(RUN)/qa-check
+QA_REFIT ?= $(RUN)/qa-refit
+QA_SUBSET = --seeds 701 --arms uniform
+QA_SHARDS = --shards 0 71 142
+export RAYON_NUM_THREADS := 1
+
+.PHONY: qa-fetch qa-pilot qa-quick qa-fit qa-score qa-verify qa-reproduce
+
+qa-fetch:
+	$(PYTHON) -m hedge.qa.data $(QA_SOURCE) --download
+
+qa-pilot:
+	mkdir -p $(QA_OUT)/pilot
+	cp $(QA_SOURCE)/bank/index.json $(QA_OUT)/pilot/index.json
+	$(PYTHON) -m hedge.qa.enrollment $(QA_SOURCE) --write $(QA_OUT)/enrollment.json
+	cmp $(EVIDENCE)/qa/enrollment.json $(QA_OUT)/enrollment.json
+	$(PYTHON) -m hedge.qa.parity $(QA_SOURCE) $(QA_OUT)/pilot/parity.json
+	set -e; for seed in 601 602 603; do $(PYTHON) -m hedge.qa.pilot $(QA_SOURCE) $$seed $(QA_OUT)/pilot/$$seed.json; done
+	$(PYTHON) -m hedge.qa.plan $(QA_OUT)/pilot $(QA_OUT)/protocol.json
+	cmp configs/qa.json $(QA_OUT)/protocol.json
+
+qa-quick:
+	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_QUICK) --config configs/qa-check.json
+	$(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_QUICK) --config configs/qa-check.json
+	$(PYTHON) -m hedge.qa.report $(QA_QUICK) --check-smoke $(QA_SOURCE) --with-weights
+	$(PYTHON) -m hedge.qa.compare $(QA_QUICK) --config configs/qa-check.json --reference $(EVIDENCE)/qa/check
+
+qa-fit:
+	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_OUT) --jobs $(JOBS) --checkpoint-every $(QA_CHECKPOINT_EVERY)
+
+qa-score:
+	$(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_OUT) --jobs $(JOBS)
+
+qa-verify: qa-stream-verify
+	$(PYTHON) -m hedge.qa.report $(EVIDENCE)/qa --training-only
+	$(PYTHON) -m hedge.qa.order $(EVIDENCE)/qa
+	$(PYTHON) -m scripts.qa_kit --records $(EVIDENCE)/qa --examples
+
+qa-reproduce:
+	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_REFIT) $(QA_SUBSET)
+	$(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_REFIT) $(QA_SUBSET) $(QA_SHARDS)
+	$(PYTHON) -m hedge.qa.compare $(QA_REFIT) --reference $(EVIDENCE)/qa $(QA_SUBSET) $(QA_SHARDS)
+
+.PHONY: qa-case qa-traces
+qa-traces:
+	$(PYTHON) -m hedge.qa.report $(EVIDENCE)/qa --training-only
+	$(PYTHON) -m scripts.qa_kit --records $(EVIDENCE)/qa --examples
+
+qa-case:
+	$(PYTHON) -m examples.qa --folder $(EVIDENCE)/qa/check --config configs/qa-check.json --seed 671 --row 1
+
+.PHONY: qa-years
+qa-years:
+	$(PYTHON) -m hedge.qa.years $(QA_SOURCE) $(QA_OUT) --score $(QA_OUT)
+
+QA_TIMINGS ?= $(RUN)/qa-timings
+QA_CORE ?=
+
+.PHONY: qa-timings
+qa-timings:
+	mkdir -p $(QA_TIMINGS)
+	$(PYTHON) -m hedge.qa.benchmark $(QA_SOURCE) $(QA_TIMINGS)/prefix.json $(QA_CORE)
+	$(PYTHON) -m hedge.qa.cancellation $(QA_SOURCE) $(QA_TIMINGS)/cancellation.json.gz $(QA_CORE)
+	$(PYTHON) -m hedge.qa.timings $(QA_TIMINGS) --write
+
+QA_STREAM ?= $(QA_OUT)/stream
+QA_STREAM_QUICK ?= $(RUN)/qa-stream-check
+
+.PHONY: qa-stream-quick qa-stream-fit qa-stream-score qa-stream-verify
+
+qa-stream-quick:
+	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_STREAM_QUICK) --config configs/qa-stream-check.json
+	$(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_STREAM_QUICK) --config configs/qa-stream-check.json
+	$(PYTHON) -m hedge.qa.stream_report $(QA_STREAM_QUICK) --reference $(EVIDENCE)/qa --smoke --with-weights --write
+	$(PYTHON) -m hedge.qa.compare $(QA_STREAM_QUICK) --reference $(EVIDENCE)/qa/stream-check --config configs/qa-stream-check.json
+
+qa-stream-fit:
+	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_STREAM) --config configs/qa-stream.json --jobs $(JOBS) --checkpoint-every $(QA_CHECKPOINT_EVERY)
+
+qa-stream-score:
+	$(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_STREAM) --config configs/qa-stream.json --jobs $(JOBS)
+
+qa-stream-verify:
+	$(PYTHON) -m hedge.qa.stream_report $(EVIDENCE)/qa/stream-check --reference $(EVIDENCE)/qa --smoke
+
+.PHONY: qa-order
+qa-order:
+	$(PYTHON) -m hedge.qa.order $(QA_OUT) --generate $(QA_SOURCE) --write
+
+.PHONY: qa-shift
+qa-shift:
+	$(PYTHON) -m hedge.qa.shift --generate $(QA_SOURCE) --output $(QA_OUT)/shift --jobs $(JOBS) --write
+
+.PHONY: qa-rates qa-rate-fit qa-rate-score
+
+QA_RATES ?= $(QA_OUT)/rates
+
+qa-rates:
+	+$(MAKE) --no-print-directory qa-rate-fit
+	+$(MAKE) --no-print-directory qa-rate-score
+	$(PYTHON) -m hedge.qa.rates $(QA_RATES) --reference $(EVIDENCE)/qa --write --with-weights
+
+qa-rate-fit:
+	set -e; for name in chosen lower; do \
+	    mkdir -p $(QA_RATES)/$$name; \
+	    $(PYTHON) -m hedge.qa.enrollment $(QA_SOURCE) --config configs/qa-rate-$$name.json --write $(QA_RATES)/$$name/enrollment.json; \
+	    cmp $(QA_RATES)/$$name/enrollment.json $(EVIDENCE)/qa/rates/$$name/enrollment.json; \
+	done
+	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_RATES)/chosen --config configs/qa-rate-chosen.json --jobs $(JOBS) --paired-rate $(QA_RATES)/lower configs/qa-rate-lower.json --checkpoint-every $(QA_CHECKPOINT_EVERY)
+
+qa-rate-score:
+	set -e; for name in chosen lower; do \
+	    $(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_RATES)/$$name --config configs/qa-rate-$$name.json --jobs $(JOBS); \
+	done

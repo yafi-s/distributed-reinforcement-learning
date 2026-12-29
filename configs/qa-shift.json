@@ -1,0 +1,7 @@
+{
+  "arms": ["uniform", "race", "audit", "census"],
+  "batches": 64,
+  "policies": ["base", "preselect"],
+  "repeats": 24,
+  "tape": 83923
+}

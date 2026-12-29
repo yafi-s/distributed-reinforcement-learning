@@ -1,0 +1,22 @@
+{
+  "arm": "race",
+  "bank": "7d07e186a3ab1aa848bea838b3be393181bc186cbaa2073984f41318825d3f9c",
+  "checkpoints": {
+    "steps": {
+      "model": "198062d42d38e27b04822e6ec7eb4d62ba0986ca7c1e6c9fcc321bdd49b9628b",
+      "sha256": "9b92e7fa5a50343615d2f1423696b47bc374ae2459852b3e76e2ed9502853a9a",
+      "step": 192
+    },
+    "work": {
+      "model": "03a2c9c336cb1d11c77c0b693da72634ce1f11a7f4c2b1ce5089bf3e0c14c7c0",
+      "sha256": "6fecf60e81283bfe6c9433f6c30d9f70eb1b083feaa80b659fd170611e78de2e",
+      "step": 74
+    }
+  },
+  "config": "bfb2eca5639b285d9c137753e102726c1393bf66f54b87b1c1103f091fcc8750",
+  "parameters": 163840,
+  "questions": "53ee23f153a846bba1a9271951cbf10b1be58d8a65c190a8ce4a1e8f92524848",
+  "seed": 706,
+  "start": "ec660c04d42343c0fa5e3ea8909499040da65b869c134f3c5c0a7e9c297bbd48",
+  "trace": "b9b60dfbf6064be5211ac2e7faf71c0e203905740c157f0028f56b76a6517d1a"
+}

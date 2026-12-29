@@ -1,0 +1,39 @@
+{
+  "batch": 36,
+  "seed_excluded": 701,
+  "arms": ["uniform", "race", "audit"],
+  "domains": [
+    {
+      "kind": "library",
+      "names": ["Willow", "Meadow", "Lakeview"],
+      "counts": ["three", "six", "nine"],
+      "action": "hosted",
+      "objects": "workshops",
+      "when": "in June"
+    },
+    {
+      "kind": "hotel",
+      "names": ["Cobalt", "Coral", "Amber"],
+      "counts": ["four", "seven", "eight"],
+      "action": "received",
+      "objects": "bookings",
+      "when": "on Tuesday"
+    },
+    {
+      "kind": "park",
+      "names": ["East", "South", "West"],
+      "counts": ["two", "five", "six"],
+      "action": "added",
+      "objects": "benches",
+      "when": "in May"
+    },
+    {
+      "kind": "bakery",
+      "names": ["Pearl", "Ruby", "Opal"],
+      "counts": ["three", "five", "eight"],
+      "action": "sold",
+      "objects": "cakes",
+      "when": "on Sunday"
+    }
+  ]
+}

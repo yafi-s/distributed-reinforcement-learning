@@ -30,3 +30,5 @@ paper/*.blg
 /number-cache/
 /word-cache/
 /hedged-rollouts-*.zip
+
+/qa-adapters/

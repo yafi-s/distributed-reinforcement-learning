@@ -1,0 +1,1390 @@
+{
+  "answers": 33408,
+  "per_model": 576,
+  "scores": {
+    "702-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 2.083333333333333,
+        "correct": 35.06944444444444,
+        "first": 32.63888888888889,
+        "target_first": 35.41666666666667,
+        "target_last": 60.416666666666664,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 35.41666666666667,
+        "all_correct": 29.166666666666668,
+        "correct": 71.52777777777779,
+        "first": 44.44444444444444,
+        "target_first": 89.58333333333334,
+        "target_last": 82.29166666666666,
+        "unknown": 0.0
+      }
+    },
+    "702-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 33.33333333333333,
+        "first": 70.83333333333334,
+        "target_first": 70.83333333333334,
+        "target_last": 20.833333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 27.083333333333332,
+        "correct": 66.66666666666666,
+        "first": 62.5,
+        "target_first": 97.91666666666666,
+        "target_last": 57.291666666666664,
+        "unknown": 0.0
+      }
+    },
+    "702-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.72222222222222,
+        "first": 54.166666666666664,
+        "target_first": 57.291666666666664,
+        "target_last": 46.875,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 33.33333333333333,
+        "all_correct": 33.33333333333333,
+        "correct": 73.95833333333334,
+        "first": 54.861111111111114,
+        "target_first": 100.0,
+        "target_last": 77.08333333333334,
+        "unknown": 0.0
+      }
+    },
+    "703-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 34.375,
+        "first": 54.861111111111114,
+        "target_first": 56.25,
+        "target_last": 31.25,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 56.25,
+        "correct": 73.26388888888889,
+        "first": 42.36111111111111,
+        "target_first": 79.16666666666666,
+        "target_last": 70.83333333333334,
+        "unknown": 0.0
+      }
+    },
+    "703-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 32.98611111111111,
+        "first": 88.54166666666666,
+        "target_first": 88.54166666666666,
+        "target_last": 6.25,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 16.666666666666664,
+        "all_correct": 18.75,
+        "correct": 62.5,
+        "first": 69.09722222222221,
+        "target_first": 100.0,
+        "target_last": 33.33333333333333,
+        "unknown": 0.0
+      }
+    },
+    "703-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 14.583333333333334,
+        "correct": 34.72222222222222,
+        "first": 46.875,
+        "target_first": 47.91666666666667,
+        "target_last": 38.54166666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 43.75,
+        "all_correct": 58.333333333333336,
+        "correct": 77.08333333333334,
+        "first": 46.875,
+        "target_first": 91.66666666666666,
+        "target_last": 73.95833333333334,
+        "unknown": 0.0
+      }
+    },
+    "704-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.68055555555556,
+        "first": 88.88888888888889,
+        "target_first": 89.58333333333334,
+        "target_last": 5.208333333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 25.0,
+        "all_correct": 12.5,
+        "correct": 65.27777777777779,
+        "first": 68.05555555555556,
+        "target_first": 100.0,
+        "target_last": 32.29166666666667,
+        "unknown": 0.0
+      }
+    },
+    "704-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 32.98611111111111,
+        "first": 98.95833333333334,
+        "target_first": 97.91666666666666,
+        "target_last": 1.0416666666666665,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 6.25,
+        "all_correct": 4.166666666666666,
+        "correct": 46.52777777777778,
+        "first": 86.80555555555556,
+        "target_first": 100.0,
+        "target_last": 18.75,
+        "unknown": 0.0
+      }
+    },
+    "704-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 4.166666666666666,
+        "correct": 36.11111111111111,
+        "first": 59.375,
+        "target_first": 63.541666666666664,
+        "target_last": 32.29166666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 50.0,
+        "all_correct": 37.5,
+        "correct": 76.38888888888889,
+        "first": 53.47222222222222,
+        "target_first": 97.91666666666666,
+        "target_last": 64.58333333333334,
+        "unknown": 0.0
+      }
+    },
+    "705-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 36.11111111111111,
+        "first": 42.36111111111111,
+        "target_first": 45.83333333333333,
+        "target_last": 47.91666666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 52.083333333333336,
+        "all_correct": 60.416666666666664,
+        "correct": 78.47222222222221,
+        "first": 44.09722222222222,
+        "target_first": 91.66666666666666,
+        "target_last": 75.0,
+        "unknown": 0.0
+      }
+    },
+    "705-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 31.944444444444443,
+        "first": 25.34722222222222,
+        "target_first": 27.083333333333332,
+        "target_last": 68.75,
+        "unknown": 7.638888888888889
+      },
+      "lookup": {
+        "all_assignments": 29.166666666666668,
+        "all_correct": 35.41666666666667,
+        "correct": 71.18055555555556,
+        "first": 39.93055555555556,
+        "target_first": 82.29166666666666,
+        "target_last": 88.54166666666666,
+        "unknown": 4.861111111111112
+      }
+    },
+    "705-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.375,
+        "first": 77.08333333333334,
+        "target_first": 78.125,
+        "target_last": 23.958333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 20.833333333333336,
+        "all_correct": 25.0,
+        "correct": 64.93055555555556,
+        "first": 67.01388888888889,
+        "target_first": 100.0,
+        "target_last": 57.291666666666664,
+        "unknown": 0.0
+      }
+    },
+    "706-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 32.98611111111111,
+        "first": 99.65277777777779,
+        "target_first": 98.95833333333334,
+        "target_last": 0.0,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 16.666666666666664,
+        "all_correct": 10.416666666666668,
+        "correct": 57.638888888888886,
+        "first": 75.34722222222221,
+        "target_first": 100.0,
+        "target_last": 29.166666666666668,
+        "unknown": 0.0
+      }
+    },
+    "706-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 34.375,
+        "first": 57.986111111111114,
+        "target_first": 59.375,
+        "target_last": 31.25,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 43.75,
+        "correct": 75.0,
+        "first": 52.77777777777778,
+        "target_first": 100.0,
+        "target_last": 64.58333333333334,
+        "unknown": 0.0
+      }
+    },
+    "706-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 35.41666666666667,
+        "first": 62.84722222222222,
+        "target_first": 66.66666666666666,
+        "target_last": 25.0,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 33.33333333333333,
+        "all_correct": 39.58333333333333,
+        "correct": 71.18055555555556,
+        "first": 57.986111111111114,
+        "target_first": 100.0,
+        "target_last": 62.5,
+        "unknown": 0.0
+      }
+    },
+    "707-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 16.666666666666664,
+        "correct": 34.02777777777778,
+        "first": 61.458333333333336,
+        "target_first": 62.5,
+        "target_last": 22.916666666666664,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 22.916666666666664,
+        "all_correct": 27.083333333333332,
+        "correct": 59.02777777777778,
+        "first": 57.638888888888886,
+        "target_first": 89.58333333333334,
+        "target_last": 40.625,
+        "unknown": 0.0
+      }
+    },
+    "707-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 35.76388888888889,
+        "first": 83.33333333333334,
+        "target_first": 87.5,
+        "target_last": 8.333333333333332,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 39.58333333333333,
+        "all_correct": 22.916666666666664,
+        "correct": 71.875,
+        "first": 61.111111111111114,
+        "target_first": 100.0,
+        "target_last": 47.91666666666667,
+        "unknown": 0.0
+      }
+    },
+    "707-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 16.666666666666664,
+        "correct": 34.375,
+        "first": 47.91666666666667,
+        "target_first": 50.0,
+        "target_last": 36.45833333333333,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 45.83333333333333,
+        "correct": 72.91666666666666,
+        "first": 49.30555555555556,
+        "target_first": 88.54166666666666,
+        "target_last": 66.66666666666666,
+        "unknown": 0.0
+      }
+    },
+    "708-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 35.41666666666667,
+        "first": 55.55555555555556,
+        "target_first": 59.375,
+        "target_last": 28.125,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 43.75,
+        "all_correct": 33.33333333333333,
+        "correct": 71.18055555555556,
+        "first": 59.375,
+        "target_first": 97.91666666666666,
+        "target_last": 61.458333333333336,
+        "unknown": 0.0
+      }
+    },
+    "708-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 35.06944444444444,
+        "first": 77.77777777777779,
+        "target_first": 81.25,
+        "target_last": 14.583333333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 33.33333333333333,
+        "correct": 72.91666666666666,
+        "first": 59.72222222222222,
+        "target_first": 98.95833333333334,
+        "target_last": 60.416666666666664,
+        "unknown": 0.0
+      }
+    },
+    "708-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.68055555555556,
+        "first": 81.94444444444444,
+        "target_first": 82.29166666666666,
+        "target_last": 13.541666666666666,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 45.83333333333333,
+        "all_correct": 33.33333333333333,
+        "correct": 71.52777777777779,
+        "first": 59.02777777777778,
+        "target_first": 100.0,
+        "target_last": 57.291666666666664,
+        "unknown": 0.0
+      }
+    },
+    "709-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 10.416666666666668,
+        "correct": 35.76388888888889,
+        "first": 59.02777777777778,
+        "target_first": 62.5,
+        "target_last": 25.0,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 43.75,
+        "all_correct": 45.83333333333333,
+        "correct": 75.0,
+        "first": 51.736111111111114,
+        "target_first": 95.83333333333334,
+        "target_last": 63.541666666666664,
+        "unknown": 0.0
+      }
+    },
+    "709-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 34.375,
+        "first": 55.90277777777778,
+        "target_first": 58.333333333333336,
+        "target_last": 20.833333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 18.75,
+        "all_correct": 20.833333333333336,
+        "correct": 58.68055555555556,
+        "first": 66.31944444444444,
+        "target_first": 95.83333333333334,
+        "target_last": 36.45833333333333,
+        "unknown": 0.0
+      }
+    },
+    "709-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 2.083333333333333,
+        "correct": 32.63888888888889,
+        "first": 87.84722222222221,
+        "target_first": 86.45833333333334,
+        "target_last": 6.25,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 6.25,
+        "all_correct": 8.333333333333332,
+        "correct": 55.208333333333336,
+        "first": 77.08333333333334,
+        "target_first": 100.0,
+        "target_last": 13.541666666666666,
+        "unknown": 0.0
+      }
+    },
+    "710-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 34.02777777777778,
+        "first": 84.02777777777779,
+        "target_first": 85.41666666666666,
+        "target_last": 8.333333333333332,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 16.666666666666664,
+        "all_correct": 6.25,
+        "correct": 55.90277777777778,
+        "first": 57.986111111111114,
+        "target_first": 83.33333333333334,
+        "target_last": 30.208333333333332,
+        "unknown": 11.11111111111111
+      }
+    },
+    "710-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 32.98611111111111,
+        "first": 90.27777777777779,
+        "target_first": 89.58333333333334,
+        "target_last": 5.208333333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 10.416666666666668,
+        "all_correct": 8.333333333333332,
+        "correct": 54.166666666666664,
+        "first": 78.125,
+        "target_first": 100.0,
+        "target_last": 20.833333333333336,
+        "unknown": 0.0
+      }
+    },
+    "710-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.33333333333333,
+        "first": 97.22222222222221,
+        "target_first": 97.91666666666666,
+        "target_last": 2.083333333333333,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 12.5,
+        "all_correct": 10.416666666666668,
+        "correct": 55.55555555555556,
+        "first": 77.77777777777779,
+        "target_first": 100.0,
+        "target_last": 23.958333333333336,
+        "unknown": 0.0
+      }
+    },
+    "711-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 36.11111111111111,
+        "first": 40.97222222222222,
+        "target_first": 44.79166666666667,
+        "target_last": 54.166666666666664,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 41.66666666666667,
+        "all_correct": 47.91666666666667,
+        "correct": 75.34722222222221,
+        "first": 42.70833333333333,
+        "target_first": 85.41666666666666,
+        "target_last": 79.16666666666666,
+        "unknown": 0.0
+      }
+    },
+    "711-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 10.416666666666668,
+        "correct": 35.41666666666667,
+        "first": 49.65277777777778,
+        "target_first": 50.0,
+        "target_last": 38.54166666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 39.58333333333333,
+        "correct": 69.79166666666666,
+        "first": 46.875,
+        "target_first": 83.33333333333334,
+        "target_last": 73.95833333333334,
+        "unknown": 0.0
+      }
+    },
+    "711-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 14.23611111111111,
+        "first": 20.48611111111111,
+        "target_first": 23.958333333333336,
+        "target_last": 18.75,
+        "unknown": 62.15277777777778
+      },
+      "lookup": {
+        "all_assignments": 10.416666666666668,
+        "all_correct": 31.25,
+        "correct": 52.083333333333336,
+        "first": 31.59722222222222,
+        "target_first": 59.375,
+        "target_last": 62.5,
+        "unknown": 36.11111111111111
+      }
+    },
+    "712-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 32.29166666666667,
+        "first": 88.19444444444444,
+        "target_first": 86.45833333333334,
+        "target_last": 5.208333333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 10.416666666666668,
+        "all_correct": 8.333333333333332,
+        "correct": 53.47222222222222,
+        "first": 79.51388888888889,
+        "target_first": 100.0,
+        "target_last": 16.666666666666664,
+        "unknown": 0.0
+      }
+    },
+    "712-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.33333333333333,
+        "first": 100.0,
+        "target_first": 100.0,
+        "target_last": 0.0,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 29.166666666666668,
+        "all_correct": 20.833333333333336,
+        "correct": 65.625,
+        "first": 67.70833333333334,
+        "target_first": 100.0,
+        "target_last": 52.083333333333336,
+        "unknown": 0.0
+      }
+    },
+    "712-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.02777777777778,
+        "first": 76.38888888888889,
+        "target_first": 77.08333333333334,
+        "target_last": 22.916666666666664,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 33.33333333333333,
+        "all_correct": 22.916666666666664,
+        "correct": 65.97222222222221,
+        "first": 64.58333333333334,
+        "target_first": 100.0,
+        "target_last": 52.083333333333336,
+        "unknown": 0.0
+      }
+    },
+    "713-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 14.583333333333334,
+        "correct": 34.375,
+        "first": 56.94444444444444,
+        "target_first": 58.333333333333336,
+        "target_last": 19.791666666666664,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 33.33333333333333,
+        "correct": 70.83333333333334,
+        "first": 57.638888888888886,
+        "target_first": 100.0,
+        "target_last": 46.875,
+        "unknown": 0.0
+      }
+    },
+    "713-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 25.0,
+        "first": 65.97222222222221,
+        "target_first": 66.66666666666666,
+        "target_last": 4.166666666666666,
+        "unknown": 26.38888888888889
+      },
+      "lookup": {
+        "all_assignments": 29.166666666666668,
+        "all_correct": 6.25,
+        "correct": 58.333333333333336,
+        "first": 52.77777777777778,
+        "target_first": 83.33333333333334,
+        "target_last": 36.45833333333333,
+        "unknown": 16.666666666666664
+      }
+    },
+    "713-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 32.98611111111111,
+        "first": 93.05555555555556,
+        "target_first": 92.70833333333334,
+        "target_last": 6.25,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 27.083333333333332,
+        "all_correct": 12.5,
+        "correct": 65.27777777777779,
+        "first": 68.05555555555556,
+        "target_first": 100.0,
+        "target_last": 44.79166666666667,
+        "unknown": 0.0
+      }
+    },
+    "714-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.375,
+        "first": 79.16666666666666,
+        "target_first": 81.25,
+        "target_last": 20.833333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 35.41666666666667,
+        "correct": 71.875,
+        "first": 59.72222222222222,
+        "target_first": 100.0,
+        "target_last": 61.458333333333336,
+        "unknown": 0.0
+      }
+    },
+    "714-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 4.166666666666666,
+        "correct": 33.33333333333333,
+        "first": 77.08333333333334,
+        "target_first": 78.125,
+        "target_last": 10.416666666666668,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 31.25,
+        "all_correct": 18.75,
+        "correct": 68.40277777777779,
+        "first": 63.888888888888886,
+        "target_first": 100.0,
+        "target_last": 41.66666666666667,
+        "unknown": 0.0
+      }
+    },
+    "714-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.02777777777778,
+        "first": 50.69444444444444,
+        "target_first": 52.083333333333336,
+        "target_last": 45.83333333333333,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 47.91666666666667,
+        "all_correct": 43.75,
+        "correct": 74.65277777777779,
+        "first": 53.125,
+        "target_first": 94.79166666666666,
+        "target_last": 69.79166666666666,
+        "unknown": 0.0
+      }
+    },
+    "715-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 12.5,
+        "correct": 34.375,
+        "first": 44.09722222222222,
+        "target_first": 45.83333333333333,
+        "target_last": 38.54166666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 45.83333333333333,
+        "all_correct": 54.166666666666664,
+        "correct": 76.73611111111111,
+        "first": 41.66666666666667,
+        "target_first": 82.29166666666666,
+        "target_last": 77.08333333333334,
+        "unknown": 0.0
+      }
+    },
+    "715-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 30.555555555555557,
+        "first": 73.61111111111111,
+        "target_first": 75.0,
+        "target_last": 8.333333333333332,
+        "unknown": 9.722222222222223
+      },
+      "lookup": {
+        "all_assignments": 8.333333333333332,
+        "all_correct": 8.333333333333332,
+        "correct": 49.30555555555556,
+        "first": 72.91666666666666,
+        "target_first": 97.91666666666666,
+        "target_last": 16.666666666666664,
+        "unknown": 5.902777777777778
+      }
+    },
+    "715-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 4.166666666666666,
+        "correct": 35.76388888888889,
+        "first": 60.763888888888886,
+        "target_first": 64.58333333333334,
+        "target_last": 27.083333333333332,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 41.66666666666667,
+        "all_correct": 41.66666666666667,
+        "correct": 73.26388888888889,
+        "first": 48.26388888888889,
+        "target_first": 87.5,
+        "target_last": 70.83333333333334,
+        "unknown": 0.0
+      }
+    },
+    "716-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.68055555555556,
+        "first": 80.90277777777779,
+        "target_first": 82.29166666666666,
+        "target_last": 12.5,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 35.41666666666667,
+        "all_correct": 20.833333333333336,
+        "correct": 72.56944444444444,
+        "first": 60.763888888888886,
+        "target_first": 100.0,
+        "target_last": 60.416666666666664,
+        "unknown": 0.0
+      }
+    },
+    "716-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.68055555555556,
+        "first": 81.94444444444444,
+        "target_first": 83.33333333333334,
+        "target_last": 12.5,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 47.91666666666667,
+        "all_correct": 43.75,
+        "correct": 74.30555555555556,
+        "first": 56.25,
+        "target_first": 100.0,
+        "target_last": 63.541666666666664,
+        "unknown": 0.0
+      }
+    },
+    "716-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 35.06944444444444,
+        "first": 81.25,
+        "target_first": 82.29166666666666,
+        "target_last": 12.5,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 39.58333333333333,
+        "all_correct": 25.0,
+        "correct": 69.44444444444444,
+        "first": 63.888888888888886,
+        "target_first": 100.0,
+        "target_last": 57.291666666666664,
+        "unknown": 0.0
+      }
+    },
+    "717-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 34.02777777777778,
+        "first": 41.31944444444444,
+        "target_first": 42.70833333333333,
+        "target_last": 51.041666666666664,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 50.0,
+        "all_correct": 45.83333333333333,
+        "correct": 72.22222222222221,
+        "first": 34.72222222222222,
+        "target_first": 73.95833333333334,
+        "target_last": 81.25,
+        "unknown": 0.0
+      }
+    },
+    "717-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 4.166666666666666,
+        "correct": 35.06944444444444,
+        "first": 57.638888888888886,
+        "target_first": 58.333333333333336,
+        "target_last": 38.54166666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 43.75,
+        "all_correct": 50.0,
+        "correct": 76.04166666666666,
+        "first": 53.125,
+        "target_first": 98.95833333333334,
+        "target_last": 69.79166666666666,
+        "unknown": 0.0
+      }
+    },
+    "717-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.68055555555556,
+        "first": 80.90277777777779,
+        "target_first": 81.25,
+        "target_last": 11.458333333333332,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 14.583333333333334,
+        "all_correct": 22.916666666666664,
+        "correct": 59.02777777777778,
+        "first": 70.13888888888889,
+        "target_first": 96.875,
+        "target_last": 31.25,
+        "unknown": 0.0
+      }
+    },
+    "718-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 2.083333333333333,
+        "correct": 33.68055555555556,
+        "first": 27.77777777777778,
+        "target_first": 27.083333333333332,
+        "target_last": 64.58333333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 43.75,
+        "all_correct": 52.083333333333336,
+        "correct": 78.125,
+        "first": 30.90277777777778,
+        "target_first": 70.83333333333334,
+        "target_last": 93.75,
+        "unknown": 0.0
+      }
+    },
+    "718-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 33.68055555555556,
+        "first": 54.166666666666664,
+        "target_first": 56.25,
+        "target_last": 44.79166666666667,
+        "unknown": 0.3472222222222222
+      },
+      "lookup": {
+        "all_assignments": 29.166666666666668,
+        "all_correct": 27.083333333333332,
+        "correct": 70.13888888888889,
+        "first": 47.56944444444444,
+        "target_first": 88.54166666666666,
+        "target_last": 76.04166666666666,
+        "unknown": 0.0
+      }
+    },
+    "718-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 35.76388888888889,
+        "first": 71.18055555555556,
+        "target_first": 73.95833333333334,
+        "target_last": 20.833333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 33.33333333333333,
+        "correct": 70.13888888888889,
+        "first": 60.763888888888886,
+        "target_first": 100.0,
+        "target_last": 58.333333333333336,
+        "unknown": 0.0
+      }
+    },
+    "719-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 8.333333333333332,
+        "correct": 35.06944444444444,
+        "first": 21.180555555555554,
+        "target_first": 22.916666666666664,
+        "target_last": 67.70833333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 45.83333333333333,
+        "all_correct": 50.0,
+        "correct": 73.26388888888889,
+        "first": 33.68055555555556,
+        "target_first": 76.04166666666666,
+        "target_last": 86.45833333333334,
+        "unknown": 0.0
+      }
+    },
+    "719-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 10.416666666666668,
+        "correct": 35.41666666666667,
+        "first": 66.31944444444444,
+        "target_first": 69.79166666666666,
+        "target_last": 18.75,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 22.916666666666664,
+        "all_correct": 29.166666666666668,
+        "correct": 61.111111111111114,
+        "first": 60.416666666666664,
+        "target_first": 91.66666666666666,
+        "target_last": 37.5,
+        "unknown": 0.0
+      }
+    },
+    "719-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.02777777777778,
+        "first": 81.59722222222221,
+        "target_first": 82.29166666666666,
+        "target_last": 17.708333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 39.58333333333333,
+        "all_correct": 43.75,
+        "correct": 71.875,
+        "first": 59.375,
+        "target_first": 100.0,
+        "target_last": 62.5,
+        "unknown": 0.0
+      }
+    },
+    "720-audit-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 2.083333333333333,
+        "correct": 32.63888888888889,
+        "first": 74.65277777777779,
+        "target_first": 73.95833333333334,
+        "target_last": 14.583333333333334,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 18.75,
+        "all_correct": 14.583333333333334,
+        "correct": 59.375,
+        "first": 66.31944444444444,
+        "target_first": 91.66666666666666,
+        "target_last": 45.83333333333333,
+        "unknown": 0.0
+      }
+    },
+    "720-race-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 14.583333333333334,
+        "correct": 36.11111111111111,
+        "first": 26.041666666666668,
+        "target_first": 28.125,
+        "target_last": 56.25,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 37.5,
+        "all_correct": 47.91666666666667,
+        "correct": 74.30555555555556,
+        "first": 35.06944444444444,
+        "target_first": 72.91666666666666,
+        "target_last": 87.5,
+        "unknown": 0.0
+      }
+    },
+    "720-uniform-steps": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 0.0,
+        "correct": 34.02777777777778,
+        "first": 93.05555555555556,
+        "target_first": 94.79166666666666,
+        "target_last": 7.291666666666667,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 31.25,
+        "all_correct": 25.0,
+        "correct": 69.44444444444444,
+        "first": 62.5,
+        "target_first": 100.0,
+        "target_last": 64.58333333333334,
+        "unknown": 0.0
+      }
+    },
+    "base": {
+      "comparison": {
+        "all_assignments": 0.0,
+        "all_correct": 20.833333333333336,
+        "correct": 34.72222222222222,
+        "first": 21.52777777777778,
+        "target_first": 22.916666666666664,
+        "target_last": 52.083333333333336,
+        "unknown": 0.0
+      },
+      "lookup": {
+        "all_assignments": 25.0,
+        "all_correct": 50.0,
+        "correct": 57.986111111111114,
+        "first": 36.45833333333333,
+        "target_first": 57.291666666666664,
+        "target_last": 66.66666666666666,
+        "unknown": 0.0
+      }
+    }
+  },
+  "seeds": 19,
+  "settings": 58,
+  "tasks": {
+    "comparison": {
+      "comparisons": {
+        "all_correct": {
+          "audit_base": {
+            "high": -12.374132302321724,
+            "low": -17.66972734680109,
+            "mean": -15.021929824561408,
+            "n": 19,
+            "negative": 19,
+            "positive": 0
+          },
+          "race_base": {
+            "high": -14.422037645144123,
+            "low": -19.130593933803254,
+            "mean": -16.77631578947369,
+            "n": 19,
+            "negative": 19,
+            "positive": 0
+          },
+          "race_uniform": {
+            "high": 5.12324541083468,
+            "low": -2.2723682178522235,
+            "mean": 1.4254385964912282,
+            "n": 19,
+            "negative": 3,
+            "positive": 8
+          },
+          "uniform_base": {
+            "high": -15.745735732363496,
+            "low": -20.657773039566326,
+            "mean": -18.20175438596491,
+            "n": 19,
+            "negative": 19,
+            "positive": 0
+          }
+        },
+        "first": {
+          "audit_base": {
+            "high": 49.167795930877624,
+            "low": 27.11144383520425,
+            "mean": 38.139619883040936,
+            "n": 19,
+            "negative": 1,
+            "positive": 18
+          },
+          "race_base": {
+            "high": 57.13503898874934,
+            "low": 36.797709549262365,
+            "mean": 46.966374269005854,
+            "n": 19,
+            "negative": 0,
+            "positive": 19
+          },
+          "race_uniform": {
+            "high": 13.653665949238436,
+            "low": -16.102496358595154,
+            "mean": -1.2244152046783598,
+            "n": 19,
+            "negative": 10,
+            "positive": 9
+          },
+          "uniform_base": {
+            "high": 57.75183132672099,
+            "low": 38.629747620647436,
+            "mean": 48.19078947368421,
+            "n": 19,
+            "negative": 1,
+            "positive": 18
+          }
+        }
+      },
+      "means": {
+        "audit": {
+          "all_assignments": 0.0,
+          "all_correct": 5.811403508771929,
+          "correct": 34.3201754385965,
+          "first": 59.66739766081872,
+          "target_first": 61.129385964912274,
+          "target_last": 30.427631578947373,
+          "unknown": 0.0
+        },
+        "base": {
+          "all_assignments": 0.0,
+          "all_correct": 20.833333333333336,
+          "correct": 34.72222222222222,
+          "first": 21.52777777777778,
+          "target_first": 22.916666666666664,
+          "target_last": 52.083333333333336,
+          "unknown": 0.0
+        },
+        "race": {
+          "all_assignments": 0.0,
+          "all_correct": 4.057017543859649,
+          "correct": 33.44298245614034,
+          "first": 68.49415204678363,
+          "target_first": 69.79166666666667,
+          "target_last": 21.54605263157895,
+          "unknown": 2.320906432748538
+        },
+        "uniform": {
+          "all_assignments": 0.0,
+          "all_correct": 2.631578947368421,
+          "correct": 33.315058479532176,
+          "first": 69.718567251462,
+          "target_first": 71.32675438596492,
+          "target_last": 21.875,
+          "unknown": 3.271198830409357
+        }
+      }
+    },
+    "lookup": {
+      "comparisons": {
+        "all_correct": {
+          "audit_base": {
+            "high": -7.520555353385227,
+            "low": -24.716286751877938,
+            "mean": -16.118421052631582,
+            "n": 19,
+            "negative": 14,
+            "positive": 4
+          },
+          "race_base": {
+            "high": -16.466554336313088,
+            "low": -30.243971979476377,
+            "mean": -23.355263157894733,
+            "n": 19,
+            "negative": 18,
+            "positive": 0
+          },
+          "race_uniform": {
+            "high": 4.788026048728386,
+            "low": -13.99855236451786,
+            "mean": -4.605263157894737,
+            "n": 19,
+            "negative": 11,
+            "positive": 7
+          },
+          "uniform_base": {
+            "high": -12.470255469618564,
+            "low": -25.029744530381443,
+            "mean": -18.750000000000004,
+            "n": 19,
+            "negative": 18,
+            "positive": 1
+          }
+        },
+        "first": {
+          "audit_base": {
+            "high": 23.36787955553631,
+            "low": 9.892354362592354,
+            "mean": 16.63011695906433,
+            "n": 19,
+            "negative": 3,
+            "positive": 16
+          },
+          "race_base": {
+            "high": 29.325059370722727,
+            "low": 17.019969869043358,
+            "mean": 23.172514619883042,
+            "n": 19,
+            "negative": 1,
+            "positive": 18
+          },
+          "race_uniform": {
+            "high": 8.538517660943434,
+            "low": -7.770973801294314,
+            "mean": 0.38377192982455943,
+            "n": 19,
+            "negative": 8,
+            "positive": 11
+          },
+          "uniform_base": {
+            "high": 28.1290582828522,
+            "low": 17.44842709726477,
+            "mean": 22.788742690058484,
+            "n": 19,
+            "negative": 1,
+            "positive": 18
+          }
+        }
+      },
+      "means": {
+        "audit": {
+          "all_assignments": 34.75877192982457,
+          "all_correct": 33.88157894736842,
+          "correct": 69.00584795321637,
+          "first": 53.08845029239767,
+          "target_first": 89.85745614035088,
+          "target_last": 59.703947368421055,
+          "unknown": 0.5847953216374269
+        },
+        "base": {
+          "all_assignments": 25.0,
+          "all_correct": 50.0,
+          "correct": 57.986111111111114,
+          "first": 36.45833333333333,
+          "target_first": 57.291666666666664,
+          "target_last": 66.66666666666666,
+          "unknown": 0.0
+        },
+        "race": {
+          "all_assignments": 28.947368421052637,
+          "all_correct": 26.644736842105267,
+          "correct": 65.625,
+          "first": 59.630847953216374,
+          "target_first": 94.2982456140351,
+          "target_last": 51.75438596491228,
+          "unknown": 1.4437134502923976
+        },
+        "uniform": {
+          "all_assignments": 31.90789473684211,
+          "all_correct": 31.25,
+          "correct": 67.89108187134502,
+          "first": 59.24707602339182,
+          "target_first": 95.61403508771929,
+          "target_last": 56.35964912280703,
+          "unknown": 1.9005847953216373
+        }
+      }
+    }
+  }
+}

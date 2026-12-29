@@ -1,0 +1,138 @@
+# Reproduce the question answering study
+
+The [plan](qa-protocol.md) explains what the comparisons measure. These commands run from the repository root on Linux. Use separate directories for different rosters or configurations. No credentials, GPU or paid API are required.
+
+**Training snapshot.** The 100 fitted policies, rehearsal, invented examples and enrolled scoring panel are available. Evaluation on the two validation datasets is still running. This snapshot excludes all primary and year-edit prediction files. Commands that compare regenerated validation answers with those files require the completed release. The analysis plan, study settings and scorer are included here so that anyone can check for subsequent changes.
+
+## Audit training without evaluation outcomes
+
+Run `make qa-traces` with the [verification dependencies](../requirements-verify.txt). It replays every training decision, checks the enrolled endpoint and question lists, then takes the eight answers actually sampled during each Preselect update. It averages over every four-answer plan and tie at the Race cutoff on those same draws. The last column counts the seeds where a metric fell. The command also compares six included adapter files to the receipts. It never loads a validation prediction. These within-pool results describe selection at training time. Assessing a trained model requires fresh questions and new draws.
+
+## Inspect the answer that arrived too late
+
+With Python 3.12, NumPy and SciPy only, install the [verification dependencies](../requirements-verify.txt) and run
+
+~~~sh
+make qa-case
+make qa-verify
+python -m examples.qa
+~~~
+
+The first command shows a selected example from a three-update software rehearsal. The [five practice fits](../evidence/qa/check/train) used separate training and tuning articles. They never contribute to a reported effect. The next command audits the training runs, the [live rehearsal](qa-stream.md) and [sentence-order study](qa-order.md). It checks the six included adapters. The third scans the **first** collection in every main seed, before the weights diverge, and chooses a visible example where Preselect had mixed outcomes and Race had constant ones. It prefers four failures, then the lowest seed and row. Supply `--seed 701 --row 0` to choose a different group.
+
+The verifier [independently enumerates](../hedge/qa/validate.py) all 70 four-subsets to check the count-based implementation. For every update it replays the duration permutations, random ties, plans and coins. It checks visible masks, coefficients, losing-prefix charges, barriers, log-probability losses and the last affordable whole update. It verifies digests, question pairing and recorded score identities on both rehearsals.
+
+The lightweight checks start from numeric outcomes. Digests can identify a changed file. They cannot authenticate a model run or rescore an answer whose text is absent. The next sections exercise the model itself.
+
+## Run the model
+
+Install the locked CPU dependencies. The optional `qwen` extra supplies Transformers, fast tokenizers and DuckDB for the two language-model families.
+
+~~~sh
+uv sync --locked --python 3.12 --extra qwen --extra test --extra analysis
+source .venv/bin/activate
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false RAYON_NUM_THREADS=1
+make qa-fetch
+python -m hedge.qa.enrollment runs/qa-source
+make qa-quick
+make qa-stream-quick
+~~~
+
+The first target fetches about 313 MiB of [pinned upstream files](../configs/qa-sources.json) and prepares a local question bank in `runs/qa-source/`. It checks SHA-256 before using any file. Retain the data under its [source terms](../NOTICE.md). After this step all model and data loading uses local files. Use `QA_SOURCE=/path/to/bank-root` to change the location for Make targets.
+
+The quick check trains five policies for three updates each, reloads nine adapters, scores them and the original model on 32 tuning questions, and compares all 1,600 outcomes with the archived run. The live check runs three arms, cancels unfinished tickets and repeats the second evaluation batch. It checks 560 additional answers. To read the source question and actual decoded answers for the opening rehearsal, run
+
+~~~sh
+python -m examples.qa --folder evidence/qa/check --config configs/qa-check.json \
+  --seed 671 --row 1 --source runs/qa-source
+~~~
+
+The command checks the tokens and labels for the entire 64-answer batch. To use a trained endpoint on your own passage, follow [the adapter instructions](qa-adapters.md). No dataset is needed for custom questions.
+
+## Check actual evaluation answers without retraining
+
+The validation batch replay commands below require the forthcoming evaluation files.
+
+After `make qa-fetch`, you can start from raw passages and six small adapters already in the repository. Pick a batch by number, then a row to print. The other rows are still generated and checked. This preserves the model’s original batch shape. Both numbers start at zero.
+
+~~~sh
+python -m examples.qa_replay
+python -m examples.qa_replay --shard 71 --row 12 --budget work
+python -m examples.qa_replay --shard 142 --row 0 --arms base base-t0.25 race
+~~~
+
+The [replay](../examples/qa_replay.py) joins the published question identifiers directly to the pinned Parquet files, tokenizes the original passages and generates the answers again from the same uniforms. It uses the study's unmerged decoder. For each chosen model it must match a digest over **all** actions, including end tokens and padding. It independently grades the text against the raw references and checks every label bit, token count, word F1, first identical ticket and distinct prefix count. It bypasses the prepared question bank and the study scorer. Questions and answers are printed locally. They are absent from the repository.
+
+The printed row gets a second check. A regular Hugging Face T5 forward sees each saved prefix and the original, unpadded question. The replay reports how often its highest-scoring action or inverse-CDF sample disagrees with the recorded action. It stays on the original prefix even after a disagreement. This diagnostic is sensitive to floating-point differences and does not regenerate a new trajectory. It is separate from the required batch digest match.
+
+There are 143 batches, each containing 72 questions except the last, with 56. Inputs are ordered by token count. Each batch can contain both SQuAD and AdversarialQA questions. The default checks the frozen model and Preselect, Race and Audit from the first main seed. For others, pass `--adapters qa-adapters --seed 706` after extracting the [full kit](qa-adapters.md). An individual example cannot estimate the difference between training methods.
+
+## Refit one policy or the full comparison
+
+The automatic comparisons to released validation predictions require the completed release. You can run the full study now by omitting the `hedge.qa.compare` line.
+
+~~~sh
+make qa-reproduce
+~~~
+
+This trains Preselect from seed 701 for 192 updates, saves both checkpoints and recomputes evaluation shards 0, 71 and 142. Input length determines shard membership. The check spans short, medium and long inputs. It compares all training receipts, weight-file digests, action digests and assessment arrays against the release. You can set `QA_SUBSET="--seeds 708 --arms audit"` and a new `QA_REFIT=runs/repeat-708` for a different trial.
+
+The full experiment uses four one-thread processes. Run these targets in order. A single worker is sufficient if memory is tight.
+
+~~~sh
+make qa-pilot
+make qa-fit JOBS=4
+make qa-score JOBS=4
+make qa-years
+make qa-order
+python -m hedge.qa.compare runs/qa
+python -m hedge.qa.report runs/qa --write --with-weights
+python -m hedge.qa.report runs/qa --with-weights
+~~~
+
+The pilot selects a rate and work cap with the [recorded rule](qa-pilot.md). The target checks that they match the study configuration. To use the original selection without retuning, copy `evidence/qa/pilot/` to `runs/qa/pilot/` and `evidence/qa/enrollment.json` to `runs/qa/enrollment.json` instead. The year-edit check uses the [specified local intervention](qa-years.md). It can run as soon as the fits finish. All control and main scores are required for the final analysis. The main study generates more than nine million evaluation answers. Allow many hours on a CPU.
+
+### Optional follow-ups
+
+We wrote separate protocols and runners for [full live fits](qa-stream.md), [two common learning rates](qa-rates.md), [a gradient probe](qa-shift.md), [prefix timing](qa-decoder.md) and [cancellation timing](qa-cancellation.md). These additional runs are outside the release. The plans document how to run them and analyze the resulting measurements. No estimated effect assumes that they were completed.
+
+## Recover an interrupted experiment
+
+The main, live and rate Make targets now commit progress every 16 updates. Rerun the same target in the same output directory after a process interruption. The original main fits used complete-policy restarts. To use those semantics again, set `QA_CHECKPOINT_EVERY=0` from the start. Direct invocations of `hedge.qa.train` enable the journal with `--checkpoint-every 16`. Always use a fresh directory for a new recipe, study or independent repetition.
+
+Each worker owns the policies for one seed. The [recovery adapter](../hedge/qa/recovery.py) reuses the [two-slot journal](../hedge/journal.py) to store only the changing parameters, AdamW state and training records. It binds these to the question sequence, original weights, optimizer configuration, rule, seed and numeric software versions. A checkpoint includes the identity of the last affordable model if a policy has crossed the work cap. Tapes use a seed and update number, so the remaining draws have no dependence on how many other policies still need work. Committing one policy before a crash does not advance its neighbors.
+
+On recovery the reader takes a per-policy writer lock and follows the committed head. It verifies the slot digest and the chain of block records, restores the optimizer, replays the scheduler and checks any saved work endpoint. It ignores a later slot without a committed head. This covers process failure on a local filesystem with POSIX locking and atomic rename. It cannot recover a lost disk or guarantee bitwise results after a change in CPU kernels. Checksums provide no authentication. Retain `recovery/` inside the local training directory if a run may need to resume. The journal is unnecessary for verifying completed fits.
+
+To reproduce an interruption with the actual model, use
+
+~~~sh
+python -m examples.qa_recover
+~~~
+
+The [example](../examples/qa_recover.py) runs a small live rehearsal in a fresh temporary directory. A child process exits after writing the second Race checkpoint but before publishing its head. Preselect has two committed updates. Race and Audit each have one. The parent process resumes them from those positions and compares all three traces and six endpoint files with the uninterrupted reference.
+
+Evaluation writes one numeric file and a final JSON receipt per batch, with all policy identities and the cohort pinned. A rerun verifies committed batches before skipping them. A partial batch is regenerated. The reader rejects incomplete or inconsistent records.
+
+## Data layout and implementation
+
+| Path under `evidence/qa/` | Contents |
+|---|---|
+| `pilot/` | Partition counts and digests, two Transformers parity checks, all nine development fits |
+| `enrollment.json` | Per-seed training question digests, training overlap, validation order and subgroup digests |
+| `check/` | Short end-to-end software rehearsal used in the example |
+| `train/` | One NPZ trace plus a JSON receipt per main fit, including both budget hashes where applicable |
+| `eval/` | Question and article index, outcome arrays and model roster for each shard |
+| `years/` | Pinned calendar edits, numeric predictions and their receipts |
+| `scores.csv`, `cohorts.csv` | Per-policy results on the primary panel and the four secondary subsets |
+| `summary.json` | Paired differences, subgroup means, uncertainty and diagnostics |
+| `stream-check/` | Live rehearsal with censored rewards, paired with its full-pool rehearsal |
+| `rates/` | Question rosters only for a [proposed comparison](qa-rates.md) on 20 new seeds |
+| `order/` | [Sentence permutations](qa-order.md), with decoded names and per-model diagnostics on invented passages |
+
+Training and evaluation both use all decoder logits. The [decoder](../hedge/qa/policy.py) evaluates each distinct live prefix once per question. Branches share cached keys, values and differentiable scores until they diverge. Each ticket retains its own uniform and contribution to the loss. Evaluation column zero is greedy and the other four columns are separate samples. The representative index identifies the first identical **token sequence** on that question. Flags use bit values 1 for strict EM, 2 for text EM, 4 for no EOS, 8 for a special or unmapped ID, 16 for empty normalized text and 32 for a strict match to the first reference.
+
+Both generation and score accumulation use the current float32 model. Sampling uses a float64 cumulative sum of float32 probabilities. The reference check compares the same draws with teacher forcing through Hugging Face T5, one unpadded source at a time. The model runs in evaluation mode with gradients enabled for training. Frozen cross-attention keys and values are shared by the five arms. Adapter tensors and optimizer states are separate.
+
+The reference machine uses single-threaded PyTorch workers on x86-64 Linux, deterministic algorithms and flush-to-zero for subnormal floating-point values. Exact replay is sensitive to kernel choices. A small numerical difference near a categorical boundary can change one token and all later updates. If a different host diverges, record the first mismatching update, CPU and package versions and the measured effect sizes. Avoid silently replacing the reference files.

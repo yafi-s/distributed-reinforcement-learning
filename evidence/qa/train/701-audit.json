@@ -1,0 +1,22 @@
+{
+  "arm": "audit",
+  "bank": "7d07e186a3ab1aa848bea838b3be393181bc186cbaa2073984f41318825d3f9c",
+  "checkpoints": {
+    "steps": {
+      "model": "793dfcf4ce381657c74b6ee80d01ea281a1fd322f8dcdca577313530e7bee28a",
+      "sha256": "cd3e5c7a5c32b7f6b2ba1b802c0e1456c9f191760ebfec6c399f8055779d211e",
+      "step": 192
+    },
+    "work": {
+      "model": "aafa25e59da06c60f586f32e93b70056e0e139871b2f3992f4a805afbed90435",
+      "sha256": "9ffec37e2ccf0a87835ba52dbb6fed2e0d785d5caf543cab0e470905761675a8",
+      "step": 74
+    }
+  },
+  "config": "bfb2eca5639b285d9c137753e102726c1393bf66f54b87b1c1103f091fcc8750",
+  "parameters": 163840,
+  "questions": "54322c83f1a3f94d51bd8e8dc0db65d1603852ed244f1fcc60afa55d36a7c496",
+  "seed": 701,
+  "start": "db1a54ee7f3947ce71ea56296afbf330e4a773283844243b8ad6dae203bb4524",
+  "trace": "ee64d798d4e37b95c5ddc03c2931508f08278045c97cd622f9441ca48bed1bfc"
+}
