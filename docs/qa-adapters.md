@@ -34,7 +34,7 @@ python -m examples.qa_generate --order --budget work
 
 ## Use the optional complete kit
 
-Download the [180-adapter archive](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/qa-adapters-v0.2.0.zip) and extract it. GitHub inserts an outer directory. Move its `qa-adapters/` folder into the repository root. Choose a model by filename, for example `706-census-work.npz`. Filenames encode the seed, rule and budget.
+Download the [180-adapter archive](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/flan-t5-v0.2.0.zip) and extract it. GitHub inserts an outer directory. Move its `qa-adapters/` folder into the repository root. Choose a model by filename, for example `706-census-work.npz`. Filenames encode the seed, rule and budget.
 
 * `steps` follows update 192. In the full-pool study each seed has Preselect (`uniform`), Race, Audit, Permuted and Census.
 * `work` is the last complete update under 23,700 decode tokens. The primary comparison uses modeled costs. There is no cost claim for shuffled durations, so Permuted has no such checkpoint.

@@ -23,13 +23,13 @@ Run commands from the repository root. Start with the cheapest check that answer
 
 ### Download trained policies
 
-The [60-model ZIP](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.0.zip) is a separate GitHub tag. It has its own history so these files stay outside the source tree. It includes all 40 supervised starts, 20 trained endpoints chosen by seed number, the six synthetic splits and the study settings. For a single example use the [grid checkpoint](../examples/grid-101.npz) already in the source tree.
+The [60-model ZIP](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.1.zip) is a separate GitHub tag. It has its own history so these files stay outside the source tree. It includes all 40 supervised starts, 20 trained endpoints chosen by seed number, the six synthetic splits and the study settings. For a single example use the [grid checkpoint](../examples/grid-101.npz) already in the source tree.
 
 GitHub gives its archives an extra top-level directory. To avoid moving or overwriting an existing experiment, extract it under a fresh path and verify the **extracted** files. From the source directory, in the verification environment, run
 
 ~~~sh
 mkdir -p runs/downloaded
-curl -fL https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.0.zip -o runs/downloaded/models.zip
+curl -fL https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.1.zip -o runs/downloaded/models.zip
 unzip -q runs/downloaded/models.zip -d runs/downloaded
 python -m scripts.checkpoints runs/downloaded/*/checkpoints
 ~~~

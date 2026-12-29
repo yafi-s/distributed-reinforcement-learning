@@ -2,7 +2,7 @@
 
 **Hedged Rollouts: When the fastest answers change the gradient** (December 2026)
 
-[**Try the interactive model**](https://hedged-rollouts.yafi-s.chatgpt.site) · [Two-page brief](paper/brief.pdf) · [43-page report](Hedged-Rollouts-Technical-Report.pdf) · [60 models](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.0.zip) · [Replication](docs/reproduce.md) · [CPU checks](https://github.com/yafi-s/distributed-reinforcement-learning/actions/workflows/ci.yml)
+[**Try the interactive model**](https://hedged-rollouts.yafi-s.chatgpt.site) · [Two-page brief](paper/brief.pdf) · [43-page report](Hedged-Rollouts-Technical-Report.pdf) · [60 models](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.1.zip) · [Replication](docs/reproduce.md) · [CPU checks](https://github.com/yafi-s/distributed-reinforcement-learning/actions/workflows/ci.yml)
 
 What happens to reinforcement learning when a scheduler keeps the first four answers to finish?
 
@@ -20,7 +20,7 @@ We trained **100 FLAN-T5-small adapters** across five sampling rules and 20 pair
 
 The main study generated all eight answers and masked the unused rewards. The numbers above describe selection on fixed training draws. We are still scoring the trained models on 9,889 SQuAD and 391 AdversarialQA questions. The [analysis plan](docs/qa-protocol.md), [training records](evidence/qa/train), [model roster](evidence/qa/eval/index.json) and [scorer](hedge/qa/report.py) are available before that evaluation finishes. See the [experiment log](docs/qa-log.md) for timing and limitations.
 
-* **Try an adapter.** [Ask a question](docs/qa-adapters.md) with one of six included checkpoints or [download all 180 checkpoints](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/qa-adapters-v0.2.0.zip) at two training budgets.
+* **Try an adapter.** [Ask a question](docs/qa-adapters.md) with one of six included checkpoints or [download all 180 checkpoints](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/flan-t5-v0.2.0.zip) at two training budgets.
 * **Audit the training.** With [NumPy and SciPy](requirements-verify.txt) run `make qa-case qa-traces` in the repository root. It shows one group, then replays the scheduling decisions without using any validation predictions.
 * **Run an update.** Follow the [CPU instructions](docs/qa-reproduce.md#run-the-model) to train five policies and run the [live cancellation rehearsal](docs/qa-stream.md).
 
@@ -154,6 +154,6 @@ Use `make reproduce` for [arithmetic seed 101](evidence/reproduction.json), `mak
 | API and practical checks | [TRL log adapter](docs/trl.md) · [DDP loss](hedge/distributed.py) · [60-model kit](docs/checkpoints.md) · [All 880 scored checkpoints](docs/weights.md) |
 | Full replication and source provenance | [Commands](docs/reproduce.md) · [Manifest](evidence/manifest.json) · [Data licenses](NOTICE.md) |
 
-**AI disclosure.** The software, experiments and report were built using AI (OpenAI Codex). Codex wrote the implementation, ran the experiments and drafted the technical report. It has no external peer review. The measurements cover a single CPU host, synthetic-task training, frozen language-model measurements, a constrained fine-tune of the final Qwen3 normalization layer and online FLAN-T5-small training. Accelerator scaling and long reasoning traces remain open questions.
+Built with the assistance of AI. The work has no external peer review. The measurements cover a single CPU host, synthetic-task training, frozen language-model measurements, a constrained fine-tune of the final Qwen3 normalization layer and online FLAN-T5-small training. Accelerator scaling and long reasoning traces remain open questions.
 
 [Report a replication](CONTRIBUTING.md) · [MIT license](LICENSE) · [Citation](CITATION.cff)
