@@ -1,8 +1,10 @@
 # Every scored policy in the training matrix
 
-The [60-model kit](checkpoints.md) supports quick experiments, replaying the live system and restarting from all 40 supervised policies. This optional release expands it to **every scored endpoint** of the primary and supplemental synthetic training matrix. It allows checking the results without repeating supervised or reinforcement learning. All training logs, per-seed results and weight hashes stay in the source repository. The large weight files are separate release assets.
+The [60-model kit](checkpoints.md) supports quick experiments, replaying the live system and restarting from all 40 supervised policies. This optional release expands it to **every scored endpoint** of the primary and supplemental synthetic training matrix. It allows checking the results without repeating supervised or reinforcement learning. All training logs, per-seed results and weight hashes stay in the source repository. The full weight export stays outside the source repository.
 
-## What to download
+The [public 60-model download](reproduce.md#download-trained-policies) covers all restarts and the main worker experiments. The full 880-model collection exceeds 3 GiB. The source release publishes the catalog, per-model checksums and scripts to [build all parts](#build-from-a-completed-study) locally.
+
+## Contents of a complete export
 
 Use `inputs.zip` plus the parts you need. Within a task and seed a shard holds the supervised model, all seven 400-update policies and both budget snapshots for six of the seven policies. The permuted control has no cost comparison. Its simulated costs are artificial. Each of seeds 111–120 also has the four additional 400-update policies. The two tasks use shapes and steps from [the main configuration](../configs/main.json).
 

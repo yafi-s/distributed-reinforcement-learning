@@ -2,6 +2,8 @@
 
 **Hedged Rollouts: When the fastest answers change the gradient** (December 2026)
 
+[**Try the interactive model**](https://hedged-rollouts.yafi-s.chatgpt.site) · [Two-page brief](paper/brief.pdf) · [43-page report](Hedged-Rollouts-Technical-Report.pdf) · [60 models](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.0.zip) · [Replication](docs/reproduce.md) · [CPU checks](https://github.com/yafi-s/distributed-reinforcement-learning/actions/workflows/ci.yml)
+
 What happens to reinforcement learning when a scheduler keeps the first four answers to finish?
 
 On this maze, a trained Transformer finds the goal in three of eight attempts. The first four answers all run into the same wall. Standardize those four rewards and the gradient vanishes. Keep the four samples planned before launch and the same model has something to learn.
@@ -10,13 +12,11 @@ On this maze, a trained Transformer finds the goal in three of eight attempts. T
 
 There’s a second way to handle a slow worker. [Retry the same draw](#what-changes-on-actual-workers) with its original random stream. On four CPU workers this cut p95 collection time by 61–70% when the retry could escape the delay. The speedup disappeared when both attempts shared it.
 
-[Two-page brief](paper/brief.pdf) · [43-page technical report](Hedged-Rollouts-Technical-Report.pdf) · [Explore the data offline](docs/index.html) · [Reproduce the study](docs/reproduce.md) · [Tour the code](docs/architecture.md) · [Check your own rollout logs](docs/trl.md)
-
 ![Recorded maze with four early collisions, three later successes, response weights under four rules and charged decode tokens](docs/images/example.png)
 
 ### Try it with the trained policy
 
-**In your browser** · [Download the explorer](https://raw.githubusercontent.com/yafi-s/distributed-reinforcement-learning/main/docs/index.html) and open it locally. Choose **Edit this maze and run the model**, remove the wall east of the start and compare the new routes. The page runs the actual trained Transformer and [bounds the chance of four failures](docs/editor.md) as it evaluates more paths. All 128 recorded examples are included. No installation or network connection is needed.
+**In your browser** · [Open the explorer](https://hedged-rollouts.yafi-s.chatgpt.site) or save [the standalone HTML](https://raw.githubusercontent.com/yafi-s/distributed-reinforcement-learning/main/docs/index.html) and open it locally. Choose **Edit this maze and run the model**, remove the wall east of the start and compare the new routes. The page runs the actual trained Transformer and [bounds the chance of four failures](docs/editor.md) as it evaluates more paths. All 128 recorded examples are included. The model runs locally. The saved page also works offline.
 
 **In Python** · On x86-64 Linux with [uv](https://docs.astral.sh/uv/) and a C++20 compiler, run this command from the repository root.
 

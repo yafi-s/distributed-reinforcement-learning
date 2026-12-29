@@ -21,6 +21,23 @@ Run commands from the repository root. Start with the cheapest check that answer
 | Run the CPU systems experiments | [Worker protocol](live.md), [DDP](distributed.md), [timing](latency.md) | Actual cancellation, retry, recovery, training, replay and physical measurements |
 | Reproduce the plots and site | `make paper site` | Regenerate from the shipped numerical evidence |
 
+### Download trained policies
+
+The [60-model ZIP](https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.0.zip) is a separate GitHub tag. It has its own history so these files stay outside the source tree. It includes all 40 supervised starts, 20 trained endpoints chosen by seed number, the six synthetic splits and the study settings. For a single example use the [grid checkpoint](../examples/grid-101.npz) already in the source tree.
+
+GitHub gives its archives an extra top-level directory. To avoid moving or overwriting an existing experiment, extract it under a fresh path and verify the **extracted** files. From the source directory, in the verification environment, run
+
+~~~sh
+mkdir -p runs/downloaded
+curl -fL https://github.com/yafi-s/distributed-reinforcement-learning/archive/refs/tags/checkpoints-v0.1.0.zip -o runs/downloaded/models.zip
+unzip -q runs/downloaded/models.zip -d runs/downloaded
+python -m scripts.checkpoints runs/downloaded/*/checkpoints
+~~~
+
+Use the resulting folder wherever the [checkpoint guide](checkpoints.md) specifies `checkpoints/`. Its original ZIP command expects the archive made by `scripts.checkpoints --pack`. Use the directory form above for GitHub archives.
+
+For all 880 scored policy identities, see [the complete catalog](weights.md). The additional 880-model archive and two Qwen feature archives are optional local exports. Use the instructions below to regenerate them from the training runs and pinned inputs. No external weight kit is needed for `make verify`.
+
 ### Plan a run
 
 Here is what the training jobs produced on the original four-CPU quota. Times are **elapsed time on a shared host**, rounded to the minute. Several jobs shared the CPUs with the free-form Qwen collection. These timings help plan a reproduction. The isolated [latency](latency.md) and [deadline](wall.md) experiments address speed comparisons.
