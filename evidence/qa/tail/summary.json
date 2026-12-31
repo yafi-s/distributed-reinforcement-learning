@@ -1,0 +1,187 @@
+{
+  "continuation": {
+    "answers": 121000,
+    "gaps": {
+      "steps": {
+        "em20": -2.423076923076927,
+        "em40": -2.410256410256409
+      },
+      "work": {
+        "em20": -0.7307692307692335,
+        "em40": -0.5448717948717956
+      }
+    },
+    "main": 195,
+    "main_counts": [
+      68,
+      72,
+      55
+    ],
+    "questions": 200,
+    "sampled": {
+      "audit-steps": {
+        "capped20": 257,
+        "capped40": 73,
+        "em20": 57.256410256410255,
+        "em40": 57.506410256410255,
+        "hits20": 8932,
+        "hits40": 8971,
+        "recovered": 39,
+        "samples": 15600
+      },
+      "audit-work": {
+        "capped20": 169,
+        "capped40": 15,
+        "em20": 58.23076923076923,
+        "em40": 58.44230769230769,
+        "hits20": 9084,
+        "hits40": 9117,
+        "recovered": 33,
+        "samples": 15600
+      },
+      "base": {
+        "capped20": 5,
+        "capped40": 0,
+        "em20": 49.743589743589745,
+        "em40": 49.87179487179487,
+        "hits20": 388,
+        "hits40": 389,
+        "recovered": 1,
+        "samples": 780
+      },
+      "race-steps": {
+        "capped20": 901,
+        "capped40": 411,
+        "em20": 55.41025641025641,
+        "em40": 55.69871794871795,
+        "hits20": 8644,
+        "hits40": 8689,
+        "recovered": 45,
+        "samples": 15600
+      },
+      "race-work": {
+        "capped20": 621,
+        "capped40": 140,
+        "em20": 56.455128205128204,
+        "em40": 56.756410256410255,
+        "hits20": 8807,
+        "hits40": 8854,
+        "recovered": 47,
+        "samples": 15600
+      },
+      "uniform-steps": {
+        "capped20": 239,
+        "capped40": 46,
+        "em20": 57.833333333333336,
+        "em40": 58.10897435897436,
+        "hits20": 9022,
+        "hits40": 9065,
+        "recovered": 43,
+        "samples": 15600
+      },
+      "uniform-work": {
+        "capped20": 226,
+        "capped40": 34,
+        "em20": 57.18589743589744,
+        "em40": 57.30128205128205,
+        "hits20": 8921,
+        "hits40": 8939,
+        "recovered": 18,
+        "samples": 15600
+      }
+    },
+    "settings": 121
+  },
+  "disagreements": [
+    {
+      "arm": "race",
+      "budget": "steps",
+      "capped": -1.859262817271716,
+      "capped_losses": 17819,
+      "capped_wins": 3110,
+      "leave_one_max": -2.4075128665023855,
+      "leave_one_min": -4.074702886247875,
+      "mean": -3.587572049752248,
+      "median": -1.8239963595914621,
+      "other": -1.728309232480534,
+      "other_net": -13673,
+      "pairs": 791120,
+      "reference": "uniform"
+    },
+    {
+      "arm": "audit",
+      "budget": "steps",
+      "capped": 1.8813833552431996,
+      "capped_losses": 3035,
+      "capped_wins": 17919,
+      "leave_one_max": 3.4108871633021263,
+      "leave_one_min": 1.689144237882601,
+      "mean": 2.991581555263423,
+      "median": 0.738193952876931,
+      "other": 1.1101982000202244,
+      "other_net": 8783,
+      "pairs": 791120,
+      "reference": "race"
+    },
+    {
+      "arm": "audit",
+      "budget": "steps",
+      "capped": 0.00897461826271615,
+      "capped_losses": 3817,
+      "capped_wins": 3888,
+      "leave_one_max": -0.3919825856480611,
+      "leave_one_min": -0.931524128351011,
+      "mean": -0.595990494488825,
+      "median": -0.9315906562847587,
+      "other": -0.6049651127515421,
+      "other_net": -4786,
+      "pairs": 791120,
+      "reference": "uniform"
+    },
+    {
+      "arm": "race",
+      "budget": "work",
+      "capped": -1.1514056021842451,
+      "capped_losses": 11888,
+      "capped_wins": 2779,
+      "leave_one_max": -0.6756576951530415,
+      "leave_one_min": -2.1698750871515937,
+      "mean": -1.4268379006977454,
+      "median": -1.338608554960058,
+      "other": -0.2754322985134999,
+      "other_net": -2179,
+      "pairs": 791120,
+      "reference": "uniform"
+    },
+    {
+      "arm": "audit",
+      "budget": "work",
+      "capped": 1.253160076853069,
+      "capped_losses": 1611,
+      "capped_wins": 11525,
+      "leave_one_max": 3.1516943334167142,
+      "leave_one_min": 2.23214523314049,
+      "mean": 2.7746738800687623,
+      "median": 2.5217413287491164,
+      "other": 1.5215138032156943,
+      "other_net": 12037,
+      "pairs": 791120,
+      "reference": "race"
+    },
+    {
+      "arm": "audit",
+      "budget": "work",
+      "capped": 0.16230154717362727,
+      "capped_losses": 2423,
+      "capped_wins": 3707,
+      "leave_one_max": 1.6478969189583317,
+      "leave_one_min": 0.9747672852877458,
+      "mean": 1.3478359793710175,
+      "median": 0.6320153706138143,
+      "other": 1.185534432197391,
+      "other_net": 9379,
+      "pairs": 791120,
+      "reference": "uniform"
+    }
+  ]
+}
