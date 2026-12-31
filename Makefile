@@ -150,11 +150,17 @@ handoff:
 	$(PYTHON) -m hedge.transfer $(REBUILT)/handoff --measure --root $(OUT)
 
 verify:
-	$(PYTHON) -m scripts.qa_kit --records $(EVIDENCE)/qa --examples
 	$(PYTHON) -m hedge.verify $(EVIDENCE)
 	$(PYTHON) -m scripts.weights --check-catalog --evidence $(EVIDENCE)
+	$(PYTHON) -m scripts.qa_kit --records $(EVIDENCE)/qa --examples
+	$(PYTHON) -m scripts.qa_tail --records $(EVIDENCE)/qa
 
-paper:
+.PHONY: qa-paper
+qa-paper:
+	$(PYTHON) -m scripts.qa_graphics
+	$(PYTHON) -m scripts.qa_paper
+
+paper: qa-paper
 	$(PYTHON) -m scripts.figures
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode main.tex brief.tex
 
@@ -203,9 +209,10 @@ qa-score:
 	$(PYTHON) -m hedge.qa.evaluate $(QA_SOURCE) $(QA_OUT) --jobs $(JOBS)
 
 qa-verify: qa-stream-verify
-	$(PYTHON) -m hedge.qa.report $(EVIDENCE)/qa --training-only
+	$(PYTHON) -m hedge.qa.report $(EVIDENCE)/qa
 	$(PYTHON) -m hedge.qa.order $(EVIDENCE)/qa
 	$(PYTHON) -m scripts.qa_kit --records $(EVIDENCE)/qa --examples
+	$(PYTHON) -m scripts.qa_tail --records $(EVIDENCE)/qa
 
 qa-reproduce:
 	$(PYTHON) -m hedge.qa.train $(QA_SOURCE) $(QA_REFIT) $(QA_SUBSET)

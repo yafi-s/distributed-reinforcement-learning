@@ -1,10 +1,35 @@
 /* Optional local integration test. Requires Node, Playwright and Chromium.
-   Usage: node web/check.cjs [path-to-index] [screenshot-directory] */
+   Usage: node web/check.cjs [path-to-index] [screenshot-directory]
+   Use --counts-only in place of the directory to run without Playwright. */
 "use strict";
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const {mkdirSync,readFileSync} = require("node:fs");
-const {chromium} = require("playwright");
+
+
+function checkPairs(source) {
+  const r = require("./metrics.js");
+  const marker = '<script type="application/json" id="data">';
+  const data = JSON.parse(source.split(marker)[1].split("</script>")[0]);
+  const rows = data.qaCounts;
+  assert.equal(rows.length,120);
+  assert.equal(data.qa.primary.length,6);
+  for(const x of data.qa.primary) {
+    const q = r.qaPairs([...rows].reverse(),x.budget,x.arm,x.reference);
+    for(const key of ["mean","low","high"]) assert.ok(Math.abs(q[key]-x.paired[key]) < 1e-9);
+    assert.equal(q.pairs.length,20);
+    q.pairs.forEach((pair,i) => {
+      assert.equal(pair.seed,i+701);
+      assert.ok(Math.abs(pair.delta-x.differences[i]) < 1e-9);
+    });
+  }
+  const row = rows.find(x=>x.budget==="steps" && x.arm==="race");
+  const calculate = collection => r.qaPairs(collection,"steps","race","uniform");
+  assert.throws(()=>calculate(rows.filter(x=>x!==row)),/Expected/);
+  assert.throws(()=>calculate(rows.concat(row)),/Invalid/);
+  assert.throws(()=>calculate(rows.map(x=>x===row?{...x,samples:x.samples+1}:x)),/Invalid/);
+  console.log("Recomputed all 6 QA intervals and 120 paired differences in JavaScript.");
+}
 
 async function inspect(browser, source, width, capture) {
   const page = await browser.newPage({viewport:{width,height:940}, deviceScaleFactor:1});
@@ -14,6 +39,12 @@ async function inspect(browser, source, width, capture) {
   page.on("pageerror", e => errors.push(e.message));
   page.on("request", r => requests.push(r.url()));
   await page.setContent(source);
+  const repo = "https://github.com/yafi-s/distributed-reinforcement-learning";
+  assert.equal(await page.locator("header .resources a").getAttribute("href"), repo);
+  assert.deepEqual(
+    await page.locator(".qaLinks a").evaluateAll(links => links.map(a => a.href)),
+    ["paper/qa.pdf","evidence/qa/scores.csv","docs/qa-adapters.md"].map(p=>repo+"/blob/main/"+p)
+  );
   const text = id => page.locator("#"+id).innerText();
   const select = (id,value) => page.selectOption("#"+id,{value});
   const press = (id,name) => page.locator("#"+id+' [data-value="'+name+'"]').click();
@@ -25,7 +56,7 @@ async function inspect(browser, source, width, capture) {
   };
   async function layout() {
     const issue = await page.evaluate(() => {
-      const overflow = Array.from(document.querySelectorAll('nav,section,main,body,.wrap,footer,.ticket,.lane,.inline,.seg,.meter,.lead,.quick'));
+      const overflow = Array.from(document.querySelectorAll('nav,section,main,body,.wrap,footer,.resources,.qaLinks,.ticket,.lane,.inline,.seg,.meter,.lead,.quick,.qaRow,.qaScale,#qaPanel,.qaLane,.qaScrub,.qaPairGrid,#qaSeedButtons,#qaSeedButtons button,#qaSeedTable,.priceGrid,.priceRow,#qaPriceTable,.orderDemo,#orderAnswers,#orderAnswers > div'));
       const bad = overflow.filter(el => el.scrollWidth > el.clientWidth + 2).map(el => el.id || el.className);
       const ticks = Array.from(document.querySelectorAll(".lane:last-child .tick span"));
       const right = ticks.map(t => t.getBoundingClientRect()).filter(rect => rect.width);
@@ -172,6 +203,194 @@ async function inspect(browser, source, width, capture) {
     assert.equal(await text("pOut"),"50%");
     await layout();
   }
+  // Exercise the whole QA cross product and compare the DOM against the embedded records.
+  const qa = await page.locator("#data").evaluate(e => JSON.parse(e.textContent).qa);
+  assert.equal(qa.primary.length, 6);
+  await page.locator("#qaSeedPanel summary").click();
+  assert.equal(await page.locator("#qaSeedButtons button").count(),20);
+  const rows = await page.locator("#data").evaluate(e => JSON.parse(e.textContent).qaCounts);
+  for (const x of qa.primary) {
+    await select("qaBudget",x.budget);
+    await select("qaPair",x.arm+"-"+x.reference);
+    const expected = value => (Math.abs(value) < 0.0005 ? "0.000" :
+      (value < 0 ? "−" : "+")+Math.abs(value).toFixed(3));
+    const {mean,low,high} = x.paired;
+    assert.equal(await text("qaPairEstimate"),expected(mean)+" ["+expected(low)+", "+expected(high)+"] pp");
+    for (const seed of [701,720]) {
+      await page.locator('[data-qa-seed="'+seed+'"]').click();
+      assert.equal(await page.locator("#qaSeedLabel").textContent(),"Training seed "+seed);
+      const cells = [x.arm,x.reference].flatMap(arm => {
+        const r = rows.find(r=>r.seed===seed && r.arm===arm && r.budget===x.budget);
+        return [r.hits,r.steps,r.charge].map(a=>a.toLocaleString("en-US"));
+      });
+      assert.deepEqual(await page.locator("#qaSeedTable td").allTextContents(),cells);
+      assert.ok((await text("qaArithmetic")).includes(expected(x.differences[seed-701])));
+    }
+    await layout();
+  }
+  await select("qaPair","race-uniform");
+  await shot("qa-pair","qaSeedPanel");
+  await select("qaBudget","steps");
+  await page.locator("#qaSeedPanel summary").click();
+
+  await shot("qa","qaPanel");
+  await page.locator("#qaExample summary").click();
+  assert.equal(await page.locator("#qaPlan option").count(),70);
+  assert.equal(await page.locator("#qaLanes .qaLane").count(),8);
+  assert.match(await text("qaCost"), /35 tokens, 20 on discarded draws.+All score weights vanish/);
+  await shot("qa-example","qaExample");
+  await select("qaRule","uniform");
+  assert.match(await text("qaCost"), /20 tokens, 0 on discarded draws.+Nonzero score weights/);
+  await page.locator("#qaTick").fill("5");
+  assert.match(await text("qaCost"), /15 tokens.+Still collecting/);
+  await select("qaRule","audit");
+  assert.match(await text("qaCost"), /40 tokens.+1 of 5 visible answers correct/);
+  await layout();
+  await select("qaRule","uniform");
+  const groups = await page.locator("#qaPlan").evaluate(select => {
+    const saved = select.value;
+    const totals = {active:0, tokens:0};
+    for (const item of select.options) {
+      select.value = item.value;
+      select.dispatchEvent(new Event("change"));
+      const row = document.getElementById("qaCost").textContent;
+      totals.active += row.includes("Nonzero score weights") ? 1 : 0;
+      totals.tokens += Number.parseInt(row,10);
+    }
+    select.value = saved;
+    return totals;
+  });
+  assert.deepEqual(groups,{active:65,tokens:1785});
+  await select("qaRule","race");
+  await page.locator("#qaExample summary").click();
+  await page.locator("#qaPricing summary").click();
+  assert.match(await text("qaPriceIntro"), /30,720.+2,150,400.+12\.94%/);
+  assert.equal(await text("qaRaceBill"),"38.46");
+  assert.equal(await text("qaPlanBill"),"20.99");
+  assert.match(await text("qaPriceEffect"), /83\.23% more.+90\.48%/);
+  const counts = () => page.locator("#qaPriceTable td").allTextContents();
+  assert.deepEqual(await counts(), ["49,412","10,570","569,976","629,958","0","0","1,520,442","1,520,442"]);
+  await shot("qa-price","qaPricing");
+  await layout();
+  await page.locator("#qaPrice").focus();
+  await page.keyboard.press("Home");
+  assert.equal(await text("qaRaceBill"),"18.39");
+  assert.match(await text("qaPriceEffect"), /12\.37% less.+0\.00%/);
+  assert.deepEqual(await counts(), ["629,958","0","0","629,958","243,448","1,276,994","0","1,520,442"]);
+  await page.locator("#qaPrice").fill("12");
+  assert.match(await text("qaPriceEffect"), /0\.89% less/);
+  await page.keyboard.press("ArrowRight");
+  assert.match(await text("qaPriceEffect"), /0\.06% more/);
+  await page.locator("#qaPrice").fill("50");
+  assert.equal(await text("qaRaceBill"),"28.42");
+  assert.deepEqual(await counts(), ["147,352","30,988","451,618","629,958","418","158","1,519,866","1,520,442"]);
+  await page.keyboard.press("End");
+  assert.equal(await text("qaRate"),"100%");
+  await layout();
+  await page.locator("#qaPricing summary").click();
+  await page.locator("#qaOrder summary").click();
+  assert.equal(await page.locator("#orderSeed option").count(),19);
+  assert.equal(await page.locator("#orderDomain option").count(),4);
+  assert.equal(await page.locator("#orderAnswers > div").count(),4);
+  const reply = i => page.locator("#orderAnswers > div").nth(i).locator("span").first().innerText();
+  assert.equal(await text("orderTarget"),"Correct name · Lakeview");
+  assert.equal(await reply(0),"Lakeview Library");
+  assert.equal(await reply(2),"Willow Library");
+  await shot("qa-order","qaOrder");
+  await press("orderMove","5");
+  assert.equal(await reply(2),"Lakeview Library");
+  assert.equal(await text("orderTarget"),"Correct name · Lakeview");
+  await press("orderSwap","5");
+  assert.equal(await text("orderTarget"),"Correct name · Willow");
+  await select("orderSeed","720");
+  await select("orderDomain","3");
+  await select("orderKind","2");
+  assert.match(await text("orderQuestion"),/Which bakery sold the most cakes/);
+  assert.match(await text("orderResult"),/one-in-three/);
+  await layout();
+  // Reach all prompts from the controls. Compare the displayed replies
+  // and all six correctness marks with the corresponding evidence entries.
+  if (width === 1360) {
+    const count = await page.evaluate(() => {
+      const data = JSON.parse(document.getElementById("data").textContent).qaOrder;
+      const choose = (id,n) => {document.getElementById(id).value=String(n);};
+      const press = (id,n) => document.getElementById(id).children[n].click();
+      let seen=0;
+      for (let i=0; i<data.prompts.length;i++) {
+        const seed = data.seeds[i%data.seeds.length];
+        choose("orderSeed",seed);
+        choose("orderDomain",Math.floor(i/144));
+        choose("orderKind", Math.floor(i/6)%4);
+        press("orderSwap",Math.floor(i/24)%6);
+        press("orderMove",i%6);
+        const target = data.prompts[i];
+        if (document.getElementById("orderQuestion").textContent!==target.question) throw Error("Changed question");
+        const shown = Array.from(document.querySelectorAll("#orderPassage li"),li=>li.textContent).join(" ");
+        if (shown!==target.text) throw Error("Changed order");
+        ["base","uniform","race","audit"].forEach((name,k) => {
+          const codes = data.answers[k === 0 ? name : seed+"-"+name+"-steps"];
+          const code = codes[i], t=i-i%6;
+          const fields = document.getElementById("orderAnswers").children[k].children;
+          if (fields[1].textContent!==(data.words[Math.abs(code)-1] || "(empty)")) throw Error("Wrong answer");
+          if (fields[2].textContent!==(code>0?"Correct":"Miss")) throw Error("Wrong grade");
+          if (fields[3].textContent!==codes.slice(t,t+6).filter(x=>x>0).length+" / 6") throw Error("Wrong block");
+          seen++;
+        });
+      }
+      return seen;
+    });
+    assert.equal(count,2304);
+  }
+  await page.locator("#qaOrder summary").click();
+  await page.locator("#qaLive summary").click();
+  assert.equal(await page.locator("#qaLiveGrid tbody tr").count(),3);
+  assert.match(await page.locator("#qaLiveDetails").textContent(), /311 observed grades/);
+  assert.match(await page.locator("#qaLiveGrid").textContent(), /820/);
+  await shot("qa-stops","qaLive");
+  await layout();
+  await page.locator("#qaLive summary").click();
+  await page.locator("#qaExtras summary").click();
+  const follow = await page.locator("#data").evaluate(e => JSON.parse(e.textContent).qaTail);
+  assert.equal(follow.answers,121000);
+  assert.equal(await page.locator("#qaTailTable tbody tr").count(),4);
+  assert.ok((await text("qaTailScope")).includes(follow.main+" SQuAD"));
+  await page.locator("#qaChange summary").click();
+  assert.equal(await page.locator("#qaYears tbody tr").count(),4);
+  await shot("qa-expanded","qaPanel");
+  const decimal = x => x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).replace("-","−");
+  for (const budget of ["steps","work"]) {
+    await select("qaBudget",budget);
+    const race = follow.sampled["race-"+budget];
+    assert.equal(await page.locator("#qaTailTable tbody tr").nth(2).locator("td").nth(2).textContent(),
+      race.recovered.toLocaleString("en-US"));
+    assert.equal(await page.locator("#qaControls tbody tr").count(),budget === "steps" ? 9 : 8);
+    for (const cohort of ["main","short","long","regular","adversarial"]) {
+      await select("qaSet",cohort);
+      assert.ok((await text("qaNote")).includes(qa.size.cohorts[cohort].questions.toLocaleString("en-US")+" questions"));
+      for (const metric of ["em","greedy","first","text_em","f1"]) {
+        await select("qaMetric",metric);
+        assert.match(await text("qaNote"),cohort === "main" && metric === "em" ? /six planned/ : /pointwise/);
+        const visible = await page.locator("#qaScores strong").allInnerTexts();
+        assert.deepEqual(visible, ["uniform","race","audit","census"].map(arm =>
+          decimal(qa.results[arm+"-"+budget][cohort][metric]) + (metric === "f1" ? "" : "%")));
+        const lows = qa.primary.filter(r => r.budget === budget).map(r =>
+          cohort === "main" && metric === "em" ? r.paired.low :
+            qa.pointwise[budget+"/"+r.arm+"-"+r.reference][cohort][metric].low);
+        const ranges = await page.locator(".qaRow span:last-child").allInnerTexts();
+        assert.equal(ranges.length,3);
+        for (const [i,low] of lows.entries()) {
+          assert.ok(ranges[i].includes(decimal(Math.abs(low) < 0.005 ? 0 : low)+","));
+        }
+        await layout();
+      }
+    }
+  }
+  await shot("qa-matched","qaPanel");
+  await select("qaBudget","steps");
+  await select("qaSet","main");
+  await select("qaMetric","em");
+  await page.locator("#qaExtras summary").click();
+  await page.locator("#qaChange summary").click();
   await shot("language","language");
   await page.locator("#numberContrasts summary").click();
   await page.locator("#answerChecks summary").click();
@@ -295,10 +514,14 @@ async function inspect(browser, source, width, capture) {
 (async () => {
   const file = process.argv[2] || "docs/index.html";
   const folder = process.argv[3];
+  const source = readFileSync(file,"utf8");
+  checkPairs(source);
+  if (folder === "--counts-only") return;
+  const {chromium} = require("playwright");
   if (folder) mkdirSync(folder,{recursive:true});
   const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM || undefined});
   try {
-    for (const width of [1360,390,768,320]) await inspect(browser,readFileSync(file,"utf8"),width,folder);
+    for (const width of [1360,390,768,320]) await inspect(browser,source,width,folder);
   } finally {
     await browser.close();
   }

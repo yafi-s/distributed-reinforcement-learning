@@ -12,6 +12,9 @@ Run commands from the repository root. Start with the cheapest check that answer
 | Replicate the [downhill direction](reversals.md) | `make direction` | All 6,553 routes in double precision and eight signed displacements of the original policy |
 | Estimate the shift from 32 fresh groups at one prompt | `python -m examples.shift` | [Replays 256 saved answers](distortion.md) using the bundled policy |
 | Recalculate the numbers | `make verify` | Local evidence, including scored actions, gradient moments, training logs and event traces |
+| Replay a missed QA answer | `make qa-case` | Eight answers, revealed score weights and canceled prefixes, with no downloads |
+| Try a trained QA policy | [FLAN-T5 adapters](qa-adapters.md) | Native Transformers generation over a new passage |
+| Refit FLAN-T5 with online rewards | [Question answering](qa-reproduce.md) | Full-pool selection, actual cancellation, paired training, evaluation and CPU checks |
 | Repeat the restricted Qwen3 training | [Numerical kit](number-kit.md) | 240 online fits, all trained parameter changes and test probabilities |
 | Run a small online experiment | `make quick` | A new supervised grid model and three short RL runs |
 | Check a reported training cell | `make reproduce` | Seed 101 arithmetic, including warm-up, all Audit updates, checkpoint bytes and held-out scores |
@@ -243,6 +246,6 @@ make paper site
 python -m scripts.site --check
 ~~~
 
-These commands target the published `evidence/` tree. The technical report is [paper/main.pdf](../paper/main.pdf) and the two-page research brief is [paper/brief.pdf](../paper/brief.pdf). The single file `docs/index.html` works without a server. It embeds the grid policy in its original float32 precision, about 5.4 MB as Base64. Its [editable grid](editor.md) reuses the original random streams. Run `python -m pytest tests/test_explorer.py` with Node 18 or later for cross-language inference checks. Optional browser integration tests use Playwright for Node and Chromium. With `playwright` available on Node's module path, set `CHROMIUM` to a system executable or use the Playwright-installed build, then run `make site-check`. The test renders the HTML in memory and verifies that it makes no external requests.
+These commands target the published `evidence/` tree. The original technical report is [paper/main.pdf](../paper/main.pdf) and the two-page research brief is [paper/brief.pdf](../paper/brief.pdf). The passage QA companion is [paper/qa.pdf](../paper/qa.pdf). Use `make qa-paper` to rebuild only the companion and its figures with the analysis extra and Poppler. The single file `docs/index.html` works without a server. It embeds the grid policy in its original float32 precision, about 5.4 MB as Base64. Its [editable grid](editor.md) reuses the original random streams. Run `python -m pytest tests/test_explorer.py` with Node 18 or later for cross-language inference checks. Optional browser integration tests use Playwright for Node and Chromium. With `playwright` available on Node's module path, set `CHROMIUM` to a system executable or use the Playwright-installed build, then run `make site-check`. The test renders the HTML in memory and verifies that it makes no external requests.
 
 Tables and figures read the original numeric files through [one loader](../scripts/results.py). The surrounding report text interprets the particular archived experiment. Replacing the data requires reviewing that prose as well.

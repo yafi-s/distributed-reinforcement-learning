@@ -6,7 +6,7 @@ Lengths and rewards have a [blind spot](field.md). Suppose we can also evaluate 
 
 For each fresh complete pool $b$ let $C_b$ be the ordinary four-subset census and $V_b$ the gradient from the four fastest answers. Write $D_b=V_b-C_b$. These are raw ascent directions with fixed within-pool weights. The expectation of $C_b$ equals that of Preselect. Our target is $\|\delta\|^2$ for $\delta=\mathbb E D_b$.
 
-Using $B\ge2$ independent pools, the obvious plug-in estimate is $\|\bar D\|^2$. Its mean is $\|\delta\|^2+\mathrm{tr}(\mathrm{Cov}(D_b))/B$. Removing the self-products gives an order-two [U-statistic](https://doi.org/10.1214/aoms/1177730497)
+Using $B\ge2$ independent pools, the obvious plug-in estimate is $\|\bar D\|^2$. Its mean is $\|\delta\|^2+\mathrm{tr}(\mathrm{Cov}(D_b))/B$. Removing the self-products gives an order-two [U-statistic](https://doi.org/10.1214/aoms/1177730196)
 
 $$
 \widehat T_B=\frac{\left\|\sum_b D_b\right\|^2-\sum_b\|D_b\|^2}{B(B-1)}.

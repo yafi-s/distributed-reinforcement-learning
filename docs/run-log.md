@@ -2,6 +2,8 @@
 
 Times below are UTC dates inside the CPU environment. The commit IDs below refer to the local experiment history. The public repository preserves the report's original history and adds the source as a snapshot. The local IDs do not resolve as GitHub commits. This is an internal record and has no external registration or trusted timestamp.
 
+For the subsequent FLAN-T5 study, see [the passage QA experiment log](qa-log.md).
+
 ## December 26, 2026
 
 * At 12:55, the confirmatory training matrix started from commit `35fda2fa40b8d321be3f07b61bbfbef18ad3802e` in a detached worktree. Its [protocol](protocol.md) was committed before launch. Other implementation work continued on the main branch.

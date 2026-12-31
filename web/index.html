@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="description" content="Run a small Transformer, choose which samples count, and explore 100 online FLAN-T5 experiments and C++ worker traces.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'">
 <title>Hedged Rollouts · Explore the experiments</title>
 <style>/* STYLE */</style>
@@ -19,9 +20,12 @@
       </svg>Hedged Rollouts
     </a>
     <nav aria-label="Experiments">
-      <a href="#one" aria-label="One group"><span>One group</span><span class="compact">Group</span></a><a href="#training" aria-label="Training"><span>Training</span><span class="compact">Scores</span></a><a href="#risk" aria-label="Correction"><span>Correction</span><span class="compact">Audit</span></a><a href="#language" aria-label="GSM8K"><span>GSM8K</span><span class="compact">GSM8K</span></a><a href="#recovery" aria-label="Recovery"><span>Recovery</span><span class="compact">Faults</span></a><a href="#timing" aria-label="Timing"><span>Timing</span><span class="compact">Time</span></a>
+      <a href="#one" aria-label="One group"><span>One group</span><span class="compact">Group</span></a><a href="#training" aria-label="Training"><span>Training</span><span class="compact">Scores</span></a><a href="#risk" aria-label="Correction"><span>Correction</span><span class="compact">Audit</span></a><a href="#language" aria-label="Language"><span>Language</span><span class="compact">QA</span></a><a href="#recovery" aria-label="Recovery"><span>Recovery</span><span class="compact">Faults</span></a><a href="#timing" aria-label="Timing"><span>Timing</span><span class="compact">Time</span></a>
     </nav>
-    <button type="button" class="link" id="download" title="Save the numerical data behind this page">Data ↓</button>
+    <div class="resources">
+      <a class="link" href="https://github.com/yafi-s/distributed-reinforcement-learning" aria-label="Source and reproduction instructions on GitHub">GitHub</a>
+      <button type="button" class="link" id="download" title="Save the numerical data behind this page" aria-label="Save numerical data"><span>Save </span>data</button>
+    </div>
   </div>
 </header>
 <noscript>This local report needs JavaScript for the interactive examples. The PDF and the CSV of training outcomes in the project can also be read offline.</noscript>
@@ -200,7 +204,154 @@
 
 <section id="language" class="deep">
   <div class="wrap">
-    <div class="eyebrow">04 / Qwen3 · training and replay</div>
+    <div id="qaPanel">
+      <div class="eyebrow">04a / FLAN-T5 · passage questions</div>
+      <h2>What changes when the model writes its own answer?</h2>
+      <p class="intro">A model reads a passage and generates up to 20 tokens. It can use the full vocabulary. We trained it five ways with 20 paired seeds, then scored fresh answers with no speed filter. Switch the budget to see how paying for unfinished answers changes the comparison.</p>
+      <div class="controlbar">
+        <label>Budget <select id="qaBudget"><option value="steps">192 updates</option><option value="work">23,700 tokens</option></select></label>
+        <label>Questions <select id="qaSet"><option value="main">All eligible SQuAD</option><option value="short">Short reference</option><option value="long">Long reference</option><option value="regular">Matched SQuAD</option><option value="adversarial">Matched adversarial</option></select></label>
+        <label>Score <select id="qaMetric"><option value="em">Sampled exact match</option><option value="greedy">Greedy exact match</option><option value="f1">Sampled word F1</option><option value="first">First reference only</option><option value="text_em">Text match at cutoff</option></select></label>
+      </div>
+      <div id="qaResults" aria-live="polite">
+        <div class="language-grid" id="qaScores"></div>
+        <div class="smallcap">Paired differences in percentage points</div>
+        <div id="qaIntervals"></div>
+        <p class="footnote" id="qaNote"></p>
+      </div>
+      <p class="qaLinks"><a href="https://github.com/yafi-s/distributed-reinforcement-learning/blob/main/paper/qa.pdf">Read the QA paper</a>
+        <a href="https://github.com/yafi-s/distributed-reinforcement-learning/blob/main/evidence/qa/scores.csv">Scores by seed</a>
+        <a href="https://github.com/yafi-s/distributed-reinforcement-learning/blob/main/docs/qa-adapters.md">Run the trained adapters</a></p>
+      <details id="qaSeedPanel">
+        <summary>How do 20 pairs of models produce one interval?</summary>
+        <p class="prose">Select a training seed to compare its two checkpoints. Each score counts exact matches in 39,556 samples, four per SQuAD question. This view always uses the full primary panel and the budget selected above.</p>
+        <div class="controlbar">
+          <label>Difference <select id="qaPair">
+            <option value="race-uniform">Race − Preselect</option>
+            <option value="audit-race">Audit − Race</option>
+            <option value="audit-uniform">Audit − Preselect</option>
+          </select></label>
+          <span class="smallcap" id="qaPairBudget"></span>
+        </div>
+        <div class="qaPairGrid">
+          <div>
+            <div class="smallcap">Seed and difference in points</div>
+            <div id="qaSeedButtons" role="group" aria-label="Inspect a pair of training runs"></div>
+          </div>
+          <div>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="smallcap" id="qaSeedLabel"></div>
+              <div id="qaSeedTable"></div>
+              <p id="qaArithmetic"></p>
+            </div>
+            <div class="smallcap">All 20 pairs</div>
+            <p id="qaSigns"></p>
+            <p id="qaPairEstimate"></p>
+            <p class="footnote" id="qaPairMath"></p>
+          </div>
+        </div>
+        <p class="footnote">The browser recomputes the interval from the integer counts in the scores file. Training seeds are the independent units. The multiplier uses 19 degrees of freedom and adjusts for six comparisons. The evaluation questions and sample tapes stay fixed.</p>
+      </details>
+
+      <details id="qaExample">
+        <summary>Why can five ticks cost more than ten?</summary>
+        <p class="prose">A passage attributes biodiversity to climate and area. The three complete matches took ten tokens each. The four fastest answers gave climate alone. Replay the same eight samples under different rules, then drag the clock to see the cost of the unfinished answers.</p>
+        <div class="controlbar">
+          <label>Rule <select id="qaRule"><option value="race">Race</option><option value="uniform">Preselect</option><option value="audit">Audit · continue</option></select></label>
+          <label>Plan <select id="qaPlan"></select></label>
+        </div>
+        <div id="qaPlayback">
+          <div class="qaScrub">
+            <label for="qaTick">Tick <output for="qaTick" id="qaTime"></output></label>
+            <input id="qaTick" type="range" min="0" max="5" value="5" step="1">
+          </div>
+          <div id="qaLanes"></div>
+          <p id="qaCost" aria-live="polite"></p>
+        </div>
+        <p class="footnote">Filled blocks count tokens spent. Outlines show unused positions. The last column gives score weights at the final tick. A dash means the learner never saw that reward. In this rehearsal, 65 of 70 plans mix hits and misses. Race ignores the plan. Audit here shows a positive continuation coin.</p>
+      </details>
+      <details id="qaPricing">
+        <summary>How cheap would discarded tokens have to be?</summary>
+        <p class="prose" id="qaPriceIntro"></p>
+        <div class="priceGrid">
+          <div>
+            <label for="qaPrice">Price of discarded work <output id="qaRate" for="qaPrice"></output></label>
+            <input id="qaPrice" type="range" min="0" max="100" value="100" step="1" aria-describedby="qaPriceInfo">
+            <div class="priceEnds" aria-hidden="true"><span>Free</span><span>Full cost</span></div>
+            <p class="footnote" id="qaPriceInfo">The study charges 100% for every token. Lower the price for discarded tokens and keep each answer and finishing time fixed.</p>
+          </div>
+          <div>
+            <div class="smallcap">Mean charge per question</div>
+            <div class="priceRow"><span>Preselect</span><span class="priceTrack" aria-hidden="true"><i id="qaPlanBar"></i></span><b id="qaPlanBill"></b></div>
+            <div class="priceRow"><span>Race</span><span class="priceTrack" aria-hidden="true"><i id="qaWinBar"></i><i id="qaLoseBar"></i></span><b id="qaRaceBill"></b></div>
+            <p class="footnote" id="qaPriceKey"></p>
+          </div>
+        </div>
+        <p class="callout" id="qaPriceEffect" aria-live="polite" aria-atomic="true"></p>
+        <div class="scroll" id="qaPriceTable"></div>
+        <p class="footnote">Each row counts comparisons at the selected price. One tick generates one token on each active ticket. The counts share training draws. This exploratory replay measures the cost of those draws only. It leaves out shared computation, batching and queues.</p>
+      </details>
+
+      <details id="qaLive">
+        <summary>What did the decoder actually cancel in the rehearsal?</summary>
+        <p class="prose" id="qaLiveNote"></p>
+        <div class="scroll" id="qaLiveGrid"></div>
+        <p class="footnote" id="qaLiveDetails"></p>
+      </details>
+      <details id="qaExtras">
+        <summary>Can changing the decoder help without more training?</summary>
+        <p class="prose" id="qaComparison"></p>
+        <div class="scroll" id="qaControls"></div>
+        <p class="footnote">This table always uses sampled exact match and the current question set. Repeat is the probability that two samples have identical tokens, averaged over all six pairs. The trained arms decode at temperature one. Higher repetition alone need not mean better answers.</p>
+        <h3 class="qaFollow">What if unfinished answers get another 20 tokens?</h3>
+        <p class="prose" id="qaTailScope"></p>
+        <div class="scroll" id="qaTailTable"></div>
+        <p class="footnote" id="qaTailSummary"></p>
+      </details>
+      <details id="qaChange">
+        <summary>Will the answer follow a changed year?</summary>
+        <p class="prose">On 410 questions we replaced the year in the passage, preserving input and target token counts. Read each row from left to right. How often does the policy give the original answer, follow the edit, or repeat the old date? “Both” requires both correct answers on the same random tape.</p>
+        <div class="scroll" id="qaYears"></div>
+        <p class="footnote">This exploratory check always uses the initial policy and 192-update endpoints, with sampled exact match at temperature one. The replacement is a reading target and may contradict history. Prior exposure to similar questions is possible.</p>
+      </details>
+      <details id="qaOrder">
+        <summary>What if we reverse the sentences?</summary>
+        <p class="prose">We gave the same three facts in six orders, then reassigned the counts to the names. Try a direct lookup. In this selected example, press 6 to reverse the sentences. Compare what each model says.</p>
+        <div class="controlbar">
+          <label>Setting <select id="orderDomain"></select></label>
+          <label>Question <select id="orderKind">
+            <option value="1">Look up lowest</option>
+            <option value="3" selected>Look up highest</option>
+            <option value="0">Compare · fewest</option>
+            <option value="2">Compare · most</option>
+          </select></label>
+          <label>Seed <select id="orderSeed"></select></label>
+        </div>
+        <div class="orderControls">
+          <div>
+            <div class="smallcap">Sentence order</div>
+            <div id="orderMove" class="seg" role="group" aria-label="Change sentence order"></div>
+          </div>
+          <div>
+            <div class="smallcap">Assign counts</div>
+            <div id="orderSwap" class="seg" role="group" aria-label="Change which name has each count"></div>
+          </div>
+        </div>
+        <div class="orderDemo" aria-live="polite" aria-atomic="true">
+          <div>
+            <h3 id="orderQuestion"></h3>
+            <ol id="orderPassage"></ol>
+            <div id="orderTarget"></div>
+          </div>
+          <div id="orderAnswers"></div>
+        </div>
+        <p class="callout" id="orderResult"></p>
+        <p class="footnote">These are the model’s saved greedy answers. The count beside each answer is the number correct out of all six sentence orders for these facts. A name alone or with its type counts. Each policy used the same greedy decoder and scoring rule.</p>
+        <p class="footnote">This exploratory check uses four invented settings and the final adapters from 19 seeds. The first seed motivated this test and was excluded. The frozen model is shared. Differences from it do not isolate the effect of racing.</p>
+      </details>
+      <p class="footnote">The cost comparison uses modeled decode tokens. Each main fit generated all eight candidates and used only the scores visible to the rule. A shorter retained set need not mean less total work. All runs use a CPU-only cloud workspace.</p>
+    </div>
+    <div class="eyebrow">04b / Qwen3 · training and replay</div>
     <h2>One extra digit of work.</h2>
     <p class="intro">Train the 1,024 final normalization scales of Qwen3-0.6B on 2,048 GSM8K questions. Each trial takes 400 updates. Answers must be integers from 0 to 99. A second digit costs one additional decoding step.</p>
     <div class="controlbar">
@@ -312,7 +463,12 @@
 <footer class="wrap">
   <div class="brand">Hedged Rollouts</div>
   <p>Offline companion to <em>When the fastest answers change the gradient</em>. All calculations run in this file. The repository contains the protocols, source code, unrounded evidence and a verifier. Built with the assistance of AI.</p>
-  <div class="inline"><code>make verify</code><button class="link" type="button" id="download2">Save numerical data ↓</button><a href="#one">Back to top ↑</a></div>
+  <div class="inline">
+    <a href="https://github.com/yafi-s/distributed-reinforcement-learning">Source and replication</a>
+    <a href="https://github.com/yafi-s/distributed-reinforcement-learning/blob/main/Hedged-Rollouts-Technical-Report.pdf">Technical report</a>
+    <a href="https://github.com/yafi-s/distributed-reinforcement-learning/blob/main/paper/qa.pdf">Passage QA paper</a>
+    <button class="link" type="button" id="download2">Save numerical data</button><a href="#one">Back to top</a>
+  </div>
 </footer>
 <script type="application/json" id="data">@@EVIDENCE@@</script>
 <script type="application/json" id="gridModel">@@MODEL@@</script>

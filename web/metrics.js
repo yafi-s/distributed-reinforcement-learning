@@ -132,7 +132,31 @@ const Rollouts = (() => {
     });
   }
 
-  return { estimate, identity, plans, group, paired, risk, mean, slots, sum, population };
+  // Rebuild the simultaneous interval in the viewer from the CSV's integer
+  // counts. Only this six-comparison family uses this fixed t critical value.
+  function qaPairs(rows, budget, a, b) {
+    const byKey = new Map();
+    for (const r of rows) {
+      if (r.budget !== budget || (r.arm !== a && r.arm !== b)) continue;
+      const key = r.seed + "-" + r.arm;
+      if (byKey.has(key) || !Number.isInteger(r.hits) || r.samples !== 39556 ||
+          r.hits < 0 || r.hits > r.samples) throw Error("Invalid QA counts for " + key);
+      byKey.set(key,r);
+    }
+    if (byKey.size !== 40) throw Error("Expected 20 paired QA trials");
+    const pairs = Array.from({length:20}, (_,i) => {
+      const seed = 701+i;
+      const left = byKey.get(seed+"-"+a), right = byKey.get(seed+"-"+b);
+      if (!left || !right) throw Error("Missing QA pair for " + seed);
+      return {seed, left, right, delta: 100 * (left.hits - right.hits) / left.samples};
+    });
+    const center = mean(pairs.map(r => r.delta));
+    const se = Math.sqrt(sum(pairs.map(r => (r.delta-center)**2)) / (20*19));
+    const half = 2.9438951534415985 * se; // 1 − 0.05/12, 19 degrees of freedom
+    return {pairs, mean:center, se, low:center-half, high:center+half};
+  }
+
+  return { estimate, identity, plans, group, paired, qaPairs, risk, mean, slots, sum, population };
 })();
 
 if (typeof module !== "undefined") module.exports = Rollouts;

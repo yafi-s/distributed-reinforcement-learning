@@ -12,7 +12,9 @@ Independent replications are useful even when they match. Start with one claim y
 | One learned policy can be recreated from scratch | `make reproduce RUN=runs/independent` | 1,800 supervised steps, 400 Audit steps and a receipt in `runs/independent/reproduction.json` |
 | Published numerical records support the tables | `make verify` | File digests followed by independent reductions and consistency checks |
 
-The first and third checks require only NumPy. The verifier also uses SciPy. The second and fourth use the full learner. Use a fresh run directory for a new experiment. A cached run can be a useful integrity check but is easy to mistake for retraining.
+For the [QA extension](docs/qa-reproduce.md), `make qa-case` replays a group using numeric evidence. `make qa-quick` and `make qa-stream-quick` retrain the short software checks after the pinned downloads. To repeat the full Preselect fit for one seed use `make qa-reproduce QA_REFIT=runs/my-refit` with a new folder. Report any first mismatch in training actions, coefficients or model digests, even if the final scores agree.
+
+In the table above, the first and third checks require only NumPy. The verifier also uses SciPy. The second and fourth use the full learner. Use a fresh run directory for a new experiment. A cached run can be a useful integrity check but is easy to mistake for retraining.
 
 ## Reporting a mismatch
 

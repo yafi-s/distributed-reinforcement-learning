@@ -1,14 +1,16 @@
 cff-version: 1.2.0
-message: "Please cite the exact revision of this software and its accompanying technical report."
+message: "Please cite the exact revision of this software and the accompanying technical report or the passage QA companion as appropriate."
 type: software
 title: "Hedged Rollouts"
 authors:
   - name: "Hedged Rollouts contributors"
 repository-code: "https://github.com/yafi-s/distributed-reinforcement-learning"
-version: 0.1.1
+version: 0.2.0
 license: MIT
 keywords:
   - reinforcement learning
+  - rollout scheduling
+  - question answering
   - tail latency
   - control variates
   - reproducibility

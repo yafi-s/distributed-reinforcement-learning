@@ -589,6 +589,304 @@
   on("depth", lengthControl);
   lengthControl();
 
+  // Each interval compares the same two policies on paired seed and question tapes.
+  // Replay a recorded group. Masks, charges and coefficients come from the
+  // Python estimator. The viewer only advances the clock through those tickets.
+  const example = E.qaCase;
+  for (const [i, plan] of example.plans.entries()) {
+    const text = (plan.original ? "Recorded · " : "") + plan.slots.join(", ");
+    $("qaPlan").add(new Option(text, String(i), plan.original, plan.original));
+  }
+  function replayQuestion(reset) {
+    const arm = $("qaRule").value;
+    $("qaPlan").disabled = arm === "race";
+    const result = example.plans[Number($("qaPlan").value)][arm];
+    const last = result.barrier;
+    const slider = $("qaTick");
+    slider.max = last;
+    if (reset) slider.value = last;
+    const tick = Number(slider.value);
+    set("qaTime", tick + " / " + last);
+    const complete = tick === last;
+    const ids = example.lengths.map((_,i) => i).sort((a,b) => example.lengths[a]-example.lengths[b]);
+    let paid = 0, correct = 0, observed = 0, wasted = 0;
+    put("qaLanes",ids.map(i => {
+      const length = example.lengths[i];
+      const weight = result.weights[i];
+      const shown = weight !== null;
+      const hit = example.hits[i];
+      const used = Math.min(tick,result.spent[i]);
+      paid += used;
+      if (shown && used === length) { observed++; correct += hit; }
+      if (!shown) wasted += used;
+      const squares = Array.from({length},(_,step) => {
+        const cls = step >= used ? "future" : !shown ? "discard" : hit ? "match" : "miss";
+        return '<i class="'+cls+'"></i>';
+      }).join("");
+      const meaning = hit ? "Both factors" : i === 6 ? "Partial" : "Climate";
+      const value = !shown || !complete ? "—" : signed(weight,3);
+      return '<div class="qaLane"><span>'+(i+1)+' · '+meaning+'</span>'+
+        '<span class="qaTape" role="img" aria-label="'+used+' of '+length+' tokens charged">'+squares+
+        '</span><span class="qaCoeff">'+value+'</span></div>';
+    }).join(""));
+    const status = !observed ? "No graded answers yet." : correct+" of "+observed+
+      (observed === 1 ? " visible answer correct." : " visible answers correct.");
+    set("qaCost", paid+" tokens, "+wasted+" on discarded draws. "+status+" "+
+      (!complete ? "Still collecting." :
+      result.weights.some(x => x !== null && x !== 0) ? "Nonzero score weights." : "All score weights vanish."));
+  }
+  for (const id of ["qaRule","qaPlan"]) on(id, () => replayQuestion(true));
+  on("qaTick", () => replayQuestion(false), "input");
+  replayQuestion(true);
+
+  // Price held-fixed training draws. The exact count at a given price comes
+  // from the integer histogram in scripts/qa_cost.py, including equality.
+  const bill = E.qaPricing;
+  const num = x => fmt(x,0);
+  const total = row => row.reduce((sum,x) => sum+x,0);
+  const barScale = Math.max(bill.preselect,bill.retained + bill.discarded);
+  const barWidth = (id,value) => { $(id).style.width = (100*value/barScale)+"%"; };
+  const breakEven = 100 * (bill.preselect - bill.retained) / bill.discarded;
+  set("qaPriceIntro","Compare Race with all 70 plans on "+
+    num(bill.pools)+" recorded groups from Preselect training. Across all "+num(bill.comparisons)+
+    " comparisons, the average costs match when a discarded token costs "+
+    fmt(breakEven)+"% as much as a retained one.");
+  barWidth("qaPlanBar",bill.preselect);
+  barWidth("qaWinBar",bill.retained);
+  set("qaPlanBill",fmt(bill.preselect/bill.comparisons));
+  function reprice() {
+    const price = Number($("qaPrice").value);
+    const discarded = bill.discarded * price / 100;
+    const race = bill.retained + discarded;
+    const [early,tied] = bill.cells[price];
+    set("qaRate",price+"%");
+    $("qaPrice").setAttribute("aria-valuetext",price+" percent of the retained token price");
+    set("qaRaceBill",fmt(race/bill.comparisons));
+    barWidth("qaLoseBar",discarded);
+    set("qaPriceKey","Solid bars show retained tokens. The striped portion adds "+
+      fmt(discarded/bill.comparisons)+" units for discarded tokens. One retained token costs one unit.");
+    const gap = race / bill.preselect - 1;
+    set("qaPriceEffect","Race costs "+fmt(100*Math.abs(gap))+"% "+(gap>0 ? "more" : "less")+
+      " on average. When it finishes earlier, it costs more in "+
+      fmt(100*early[2]/total(early))+"% of comparisons.");
+    const row = (label,cells) => [label,...cells.map(num),num(total(cells))];
+    put("qaPriceTable", table("Race cost compared with preselection at "+price+"% price for discarded tokens",
+      ["Race finishes","Costs less","Same cost","Costs more","Total"],
+      [row("Earlier",early), row("Same tick",tied)]));
+  }
+  on("qaPrice",reprice,"input");
+  reprice();
+
+  let qaSeed = 701;
+  function showQAPairs() {
+    const budget = $("qaBudget").value;
+    const [a,b] = $("qaPair").value.split("-");
+    const q = R.qaPairs(E.qaCounts,budget,a,b);
+    const reported = E.qa.primary.find(r => r.budget === budget && r.arm === a && r.reference === b);
+    if (["mean","low","high"].some(k => Math.abs(q[k]-reported.paired[k]) > 1e-9))
+      throw Error("QA counts disagree with the reported interval");
+    set("qaPairBudget",budget === "work" ? "23,700 tokens" : "192 updates");
+    const biggest = Math.max(0.001,...q.pairs.map(r => Math.abs(r.delta)));
+    put("qaSeedButtons",q.pairs.map(r => {
+      const negative = r.delta < 0;
+      const width = Math.abs(r.delta)*50/biggest;
+      const bar = '<i class="'+(negative?"down":"")+'" style="width:'+width+
+        '%;left:'+(negative?50-width:50)+'%"></i>';
+      return '<button type="button" data-qa-seed="'+r.seed+'" aria-label="Seed '+r.seed+
+        ', '+signed(r.delta,3)+' percentage points">'+r.seed+
+        '<span aria-hidden="true" class="seedTrack">'+bar+'</span><span>'+signed(r.delta,2)+'</span></button>';
+    }).join(""));
+    const buttons = Array.from($("qaSeedButtons").querySelectorAll("button"));
+    function select(seed) {
+      qaSeed = seed;
+      const {left,right,delta} = q.pairs.find(r => r.seed === seed);
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.qaSeed) === seed)));
+      set("qaSeedLabel","Training seed "+seed);
+      put("qaSeedTable",table("Exact matches and training cost on seed "+seed,
+        ["Rule","Hits","Updates","Tokens"],
+        [left,right].map(r => [label(r.arm),num(r.hits),num(r.steps),num(r.charge)])));
+      set("qaArithmetic","("+num(left.hits)+" − "+num(right.hits)+") ÷ "+num(left.samples)+
+        " × 100 = "+signed(delta,3)+" percentage points.");
+    }
+    buttons.forEach(b => b.addEventListener("click",() => select(Number(b.dataset.qaSeed))));
+    select(qaSeed);
+    const wins = q.pairs.filter(r => r.delta>0).length;
+    const losses = q.pairs.filter(r => r.delta<0).length;
+    set("qaSigns",wins+" favor "+label(a)+", "+losses+" favor "+label(b)+
+      " and "+(20-wins-losses)+" are tied.");
+    set("qaPairEstimate",signed(q.mean,3)+" ["+signed(q.low,3)+", "+signed(q.high,3)+"] pp");
+    set("qaPairMath","Mean ± 2.944 × the paired standard error ("+fmt(q.se,4)+
+      " points). The bars share a zero at their midpoint. Positive values favor "+label(a)+".");
+  }
+  on("qaBudget",showQAPairs);
+  on("qaPair",showQAPairs);
+  showQAPairs();
+
+  // Reorder invented facts. Every displayed reply is an unmodified native
+  // greedy decode. Use textContent throughout to keep model output inert.
+  const experiment = E.qaOrder;
+  for (const [i, kind] of experiment.domains.entries()) {
+    $("orderDomain").add(new Option(kind[0].toUpperCase()+kind.slice(1),String(i)));
+  }
+  for (const seed of experiment.seeds) $("orderSeed").add(new Option(String(seed)));
+  const permutation = {orderMove:0, orderSwap:0};
+  for (const id of Object.keys(permutation)) {
+    for (let i = 0; i < 6; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.value = String(i);
+      b.textContent = String(i+1);
+      b.setAttribute("aria-label", (id === "orderMove" ? "Sentence order " : "Count assignment ") + (i+1));
+      b.addEventListener("click", () => { permutation[id] = i; showOrder(); });
+      $(id).appendChild(b);
+    }
+  }
+  function showOrder() {
+    const domain = Number($("orderDomain").value);
+    const question = Number($("orderKind").value);
+    const seed = $("orderSeed").value;
+    const {orderMove, orderSwap} = permutation;
+    for (const id of Object.keys(permutation)) {
+      for (const b of $(id).children) b.setAttribute("aria-pressed", Number(b.dataset.value) === permutation[id]);
+    }
+    const start = ((6*domain + orderSwap)*4 + question)*6;
+    const index = start + orderMove;
+    const prompt = experiment.prompts[index];
+    set("orderQuestion",prompt.question);
+    set("orderTarget","Correct name · " + prompt.target);
+    $("orderPassage").replaceChildren(...prompt.text.split(/(?<=\.) /).map(text => {
+      const sentence = document.createElement("li");
+      sentence.textContent = text;
+      return sentence;
+    }));
+    const replies = $("orderAnswers");
+    replies.replaceChildren();
+    for (const rule of ["base","uniform","race","audit"]) {
+      const key = rule === "base" ? rule : seed+"-"+rule+"-steps";
+      const group = experiment.answers[key].slice(start, start+6);
+      const answer = group[orderMove];
+      const hits = group.filter(x => x > 0).length;
+      const line = document.createElement("div");
+      const policy = document.createElement("b");
+      policy.textContent = rule === "base" ? "Frozen" : label(rule);
+      const response = document.createElement("span");
+      response.textContent = experiment.words[Math.abs(answer)-1] || "(empty)";
+      const grade = document.createElement("span");
+      grade.className = answer > 0 ? "positive" : "negative";
+      grade.textContent = answer > 0 ? "Correct" : "Miss";
+      const attempts = document.createElement("span");
+      attempts.textContent = hits+" / 6";
+      attempts.setAttribute("aria-label",hits+" of 6 orders correct");
+      line.append(policy,response,grade,attempts);
+      replies.appendChild(line);
+    }
+    const lookup = question%2;
+    const m = experiment.tasks[lookup ? "lookup" : "comparison"].means;
+    const p = x => fmt(x,2)+"%";
+    set("orderResult", lookup ?
+      "Across all lookups, Preselect raised average accuracy from "+p(m.base.correct)+" to "+p(m.uniform.correct)+
+      ". The fraction correct in all six orders fell from "+p(m.base.all_correct)+" to "+p(m.uniform.all_correct)+"." :
+      "On the comparison questions, the frozen model chose the first name "+p(m.base.first)+" of the time. "+
+      "Preselect chose it "+p(m.uniform.first)+" of the time and Race "+p(m.race.first)+
+      ". All three scored near the one-in-three accuracy of a fixed guess.");
+  }
+  for (const id of ["orderKind","orderDomain","orderSeed"]) on(id,showOrder);
+  showOrder();
+
+  function actualStops() {
+    const run = E.qaLive, totals = run.training;
+    const arms = ["uniform","race","audit"];
+    set("qaLiveNote","This separate software check used 24 training questions, one seed and three updates per rule. "+
+      "It ran each rule with real stops. The main study finished all eight answers before hiding some of the rewards.");
+    const rows = arms.map(name => {
+      const t = totals[name];
+      return [label(name),fmt(t.unlaunched,0),fmt(t.canceled,0),fmt(t.completed,0),
+        fmt(t.visible,0),fmt(t.tokens,0),fmt(t.masked_charge,0)];
+    });
+    put("qaLiveGrid",table("Live rehearsal on 24 questions per scheduler",
+      ["Rule","Never started","Canceled","Finished","Graded","Live tokens","Modeled tokens"],rows));
+    const matched = arms.reduce((acc,arm) => acc + totals[arm].matched_labels,0);
+    set("qaLiveDetails","All "+matched+" observed grades matched across the two implementations. "+
+      "Some tickets tied at the cutoff and finished without being graded. "+
+      "Audit used "+(totals.audit.tokens-totals.audit.masked_charge)+" extra tokens. "+
+      "Changing the batch shape can change floating-point results. This small check cannot establish equal performance after training.");
+  }
+  actualStops();
+
+  function reading() {
+    const qa = E.qa, budget = $("qaBudget").value, subset = $("qaSet").value;
+    const field = $("qaMetric").value, primary = field === "em" && subset === "main";
+    const score = arm => qa.results[arm + "-" + budget][subset];
+    const pct = x => fmt(x) + "%";
+    const display = x => field === "f1" ? fmt(x) : pct(x);
+    const steps = arm => budget === "steps" ? "192 updates" :
+      fmt(qa.training.work[arm].mean_steps,1) + " updates on average";
+    const arms = ["uniform","race","audit","census"];
+    put("qaScores", arms.map(a => '<div><span>'+label(a)+'</span><strong>'+
+        display(score(a)[field])+'</strong><small>'+steps(a)+'</small></div>').join(""));
+    const rows = qa.primary.filter(x => x.budget === budget).map(x => {
+      const pair = x.arm + "-" + x.reference;
+      const ci = primary ? x.paired : qa.pointwise[budget+"/"+pair][subset][field];
+      return {name: label(x.arm)+" minus "+label(x.reference), ...ci};
+    });
+    const max = Math.max(.1, ...rows.flatMap(r => [Math.abs(r.low), Math.abs(r.high)]));
+    const pos = x => 50 + x * 48 / max;
+    put("qaIntervals", rows.map(r => {
+      const bar = '<div class="qaScale" aria-hidden="true"><i style="left:'+pos(r.low)+
+        '%;width:'+(pos(r.high)-pos(r.low))+'%"></i><b style="left:'+pos(r.mean)+'%"></b></div>';
+      return '<div class="qaRow"><span>'+r.name+'</span>'+bar+
+        '<span>'+signed(r.mean)+' ['+signed(r.low)+', '+signed(r.high)+']</span></div>';
+    }).join(""));
+    const cohort = qa.size.cohorts[subset];
+    const scope = subset === "short" ? "At least one normalized reference has at most two words. " :
+      subset === "long" ? "Every normalized reference has at least three words. " :
+      ["regular","adversarial"].includes(subset) ?
+        "The two matched panels use identical passages. Their annotation counts differ. " : "";
+    const metric = field === "text_em" ? "Ignore special tokens and accept the decoded text even without a stop. " :
+      field === "f1" ? "F1 measures word overlap on a scale of 0 to 100. " :
+      field === "first" ? "Use just the first reference to score each sample. " :
+      "Exact match requires a complete, nonempty normalized answer. ";
+    set("qaNote", fmt(cohort.questions,0)+" questions from "+cohort.articles+" articles. "+scope+
+      metric+"The center tick marks zero. "+(primary ?
+      "Intervals adjust for all six planned comparisons at 95% family coverage. Each includes zero. The differences remain uncertain." :
+      "These secondary 95% intervals are pointwise.")+" The questions remain fixed.");
+    set("qaComparison", "On these questions, the frozen policy's greedy exact match is "+
+      pct(qa.controls.base[subset].greedy)+". Without training, sampling at temperature 0.25 reaches "+
+      pct(qa.controls["base-t0.25"][subset].em)+". Preselect reaches "+pct(score("uniform").greedy)+
+      " with greedy decoding at the selected budget.");
+    const render = (name,d) => [name,pct(d.em),pct(d.repeat),pct(d.agree_greedy),fmt(d.length)];
+    const lookup = [["Frozen at 1","base"],["Frozen at 0.8","base-t0.8"],
+      ["Frozen at 0.5","base-t0.5"],["Frozen at 0.25","base-t0.25"]];
+    const controls = lookup.map(([name,key]) => render(name,qa.controls[key][subset]));
+    const fitted = budget === "steps" ? [...arms,"permuted"] : arms;
+    put("qaControls", table("Sampling and greedy agreement at fixed temperatures",
+      ["Policy","Exact","Repeat","Same as greedy","Tokens"],[...controls,...fitted.map(a => render(label(a),score(a)))]));
+    const follow = E.qaTail;
+    set("qaTailScope","In a separate follow-up we checked the same first 20 tokens in every draw, then "+
+      "continued unfinished answers up to 40 tokens. This table always covers the "+follow.main+
+      " SQuAD questions in three selected batches, using sampled exact match at temperature one "+
+      "and the training budget above.");
+    put("qaTailTable", table("Extending the same QA draws to forty tokens",
+      ["Policy","Draws","Unfinished at 20","New hits","Unfinished at 40","EM at 20","EM at 40"],
+      ["base","uniform","race","audit"].map(a => {
+        const r = follow.sampled[a === "base" ? a : a+"-"+budget];
+        return [a === "base" ? "Frozen" : label(a),num(r.samples),num(r.capped20),num(r.recovered),
+          num(r.capped40),pct(r.em20),pct(r.em40)];
+      })));
+    const gap = follow.gaps[budget];
+    set("qaTailSummary","New hits count answers that became correct after the extension. The Race minus "+
+      "Preselect gap moved from "+signed(gap.em20,3)+" to "+signed(gap.em40,3)+
+      " points. We tried this after seeing the main scores. The batches were chosen for reproduction "+
+      "and span short, medium and long inputs. Results apply to these questions only.");
+    const dated = qa.years.sampled.rates;
+    put("qaYears", table("Matched year replacements at 192 updates",
+      ["Policy","Original","Updated","Kept old","Both","Old, no text"],
+      ["base","uniform","race","audit"].map(a => [a==="base"?"Frozen":label(a),
+        ...["original","updated","stale","paired","unprompted"].map(k => pct(dated[a][k]))])));
+  }
+  for (const id of ["qaSet","qaBudget","qaMetric"]) on(id,reading);
+  reading();
+
   function tuning() {
     const data = E.scales[$("instruction").value], rate = $("rate").value, metric = $("digits").value;
     const rows = data.means.filter(x => x.rate === rate);

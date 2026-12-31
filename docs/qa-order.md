@@ -64,3 +64,5 @@ The planned Race minus Preselect contrasts are less precise. The [intervals](../
 | Fewest or most | −1.22 [−16.10, +13.65] | +1.43 [−2.27, +5.12] |
 
 ¹ **Post hoc check.** After seeing the all-orders result we asked what a fixed-name preference could explain. Keep the question and sentence order fixed and assign the three counts to the names in all six ways. Each name is correct twice. **All assignments** requires a correct answer in all six cases. A fixed-name rule cannot pass. On lookup this fraction rose for every adapted arm on average. On comparison none of the 58 models and settings passed even one such block. Which test looks stronger depends on whether we change just the order or change the facts. This is a small English template probe. It cannot establish the prevalence of a shortcut in natural passages or identify what caused it.
+
+Try the recorded answers yourself in the [offline explorer](index.html#language). Open **What if we reverse the sentences?** Pick a seed, change the sentence order and then change which entity has which count. A result that varies between these controls is repeatable from the saved text without the original model.

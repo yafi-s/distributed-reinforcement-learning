@@ -1,6 +1,6 @@
 # Reading the implementation
 
-Start with one of two execution paths. The first controls which samples the learner can see. The second runs physical workers and can stop generation in flight. Both produce a vector of coefficients for the same policy loss.
+The synthetic tasks have two execution paths. The first controls which samples the learner can see. The second runs physical workers and can stop generation in flight. Both produce a vector of coefficients for the same policy loss.
 
 | Question | Entry point | Independent check |
 |---|---|---|
@@ -8,6 +8,10 @@ Start with one of two execution paths. The first controls which samples the lear
 | What changes after training? | [Study runner](../hedge/study.py), [online update](../hedge/train.py) | [Archive reader](../hedge/report.py), [action verifier](../hedge/families.py) |
 | Can I safely reissue a request? | [C++ scheduler](../native/group.hpp), [process pool](../hedge/runtime.py) | [Event checker](../hedge/trace.py), [model replay](../hedge/retrace.py) |
 | Which gradients can a scheduler change? | [Coefficient kernel](../hedge/estimator.py), [prefix tree](../hedge/tree.py) | [Scalar subset sums](../tests/test_estimator.py), [independent path enumeration](../examples/reversal.py) |
+| How does passage QA use unconstrained sampling? | [CPU decoder](../hedge/qa/policy.py), [LoRA learner](../hedge/qa/learn.py) | [Teacher-forcing reference](../hedge/qa/parity.py), [finite replay](../hedge/qa/validate.py) |
+| How do you check a strict match? | [EOS and answer rules](../hedge/qa/score.py), [replay from raw text](../examples/qa_replay.py) | [Paired count reconstruction](../examples/qa_pairs.py), [longer continuations](qa-tail.md) |
+| How do you detect gradient changes after clipping? | [Repeated collections and dot products](../hedge/qa/shift.py) | [Direct vector comparisons](../tests/test_qa_shift.py) |
+| Can the T5 rollout stop early? | [Streaming generation](../hedge/qa/stream.py), [live fit](qa-stream.md) | [Masked gradient oracle](../hedge/qa/cancellation.py), [paired outcomes](../hedge/qa/stream_report.py) |
 | How do you train Qwen3 on a CPU? | [Prefix cache](../hedge/number_cache.py), [scale trainer](../hedge/number_train.py) | [Full-model checks](../tests/test_numbers.py), [test analysis](../hedge/numbers.py) |
 | When does finishing earlier save tokens? | [Exact replay of all 70 plans](#when-does-finishing-earlier-save-tokens) | [Training logs](../evidence/qa/train), [work charges](qa-protocol.md#treatment-assignment) |
 | How can I measure this on my model? | [Numeric rollout logs](trl.md), [score products](distortion.md) | [All ordered pools](field.md), [all paths on small models](population.md) |
@@ -140,6 +144,8 @@ $
 This sensitivity calculation holds the winners and finishing times fixed. It does not assume that an implementation can achieve this discount. The [accounting model](qa-protocol.md#treatment-assignment) excludes the encoder, shared computation, queues and batching. The full-pool learner generated all eight answers and then masked rewards. Use the [worker experiments](latency.md) for measured wall time.
 
 ### Reproduce every cell
+
+Run `python -m scripts.qa_cost` for the table and break-even price. The [implementation](../scripts/qa_cost.py) counts plans by finish time, cutoff and excess of the preselected charge over the four winners’ cost. It uses integer arithmetic to count ties at each price from 0% to 100%. A [separate test](../tests/test_qa_cost.py) steps through every ticket, including ties at the cutoff. To vary the price yourself, open **Language** in the [interactive report](https://hedged-rollouts.yafi-s.chatgpt.site/#language) and expand **How cheap would discarded tokens have to be?**
 
 This example uses only NumPy, the standard library and the length arrays. It runs offline without a model. Run `python -m doctest docs/architecture.md` from the repository root in the [test environment](qa-reproduce.md#run-the-model) to execute it alongside the other examples.
 

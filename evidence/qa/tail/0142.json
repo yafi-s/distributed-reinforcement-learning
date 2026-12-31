@@ -1,0 +1,12 @@
+{
+  "limit": 40,
+  "original": {
+    "count": 56,
+    "design": "6ccd776069a71594a031509107ffd242f5e56b22057b274d4e7f2981a0f32344",
+    "number": 142,
+    "sha256": "6aab3047217a25132693203052e5d85891806678d2c1ff1e8294c2703c9a7711"
+  },
+  "seed": 92801,
+  "settings": "9b824260fdac1d74bb21ec7c664448ed7f27499652b8dd99ef64813bdf9803df",
+  "sha256": "3da39d1cbeffca070c8e267d254cc7eab0640dd7f65d66634a5e04641d91d1f3"
+}

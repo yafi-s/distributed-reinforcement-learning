@@ -42,7 +42,7 @@ scoring under another also changes the estimand.
 
 The training results condition on two task generators, fixed evaluation rows and a
 single recipe. Short horizons, sparse rewards and small models constrain transfer.
-We tune only the last scale of a pretrained language model under a restrictive
-answer grammar. Free-form language generation is evaluated at frozen weights. The fault tests concern one host
-and deliberately chosen delays. None of these observations establishes improved
-frontier-model training efficiency.
+This report tunes only the last scale of Qwen3 under a restrictive grammar.
+The companion study in \code{paper/qa.pdf} trains FLAN-T5 adapters with full-vocabulary
+generation. The fault tests concern one host and deliberately chosen delays.
+The results leave frontier-model training efficiency open.

@@ -438,7 +438,7 @@ def verify(root, config):
     _anchors(root, config, study)
     print("Warm model and data digests agree across experiments", flush=True)
     qa = root / "qa"
-    qa_report.audit_training(qa, config)
+    qa_report.verify(qa, config)
     stream_report.verify(qa / "stream-check", qa, config, smoke=True)
     qa_order.verify(qa, config)
 

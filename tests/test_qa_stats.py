@@ -133,3 +133,65 @@ def test_standard_library_count_reader_checks_all_six_intervals():
     important["samples"] = str(9889 * 5)
     with pytest.raises(ValueError, match="invalid"):
         read_counts(rows)
+
+
+def test_published_integer_counts_reconstruct_each_paired_difference_and_interval():
+    import csv
+    import json
+    from pathlib import Path
+
+    from examples.qa_pairs import SAMPLES, SEEDS, estimates, read_counts
+
+    root = Path("evidence/qa")
+    with (root / "scores.csv").open(newline="") as f:
+        counts = read_counts(csv.DictReader(f))
+    primary = json.loads((root / "summary.json").read_text())["primary"]
+    for (budget, arm, ref, mean, low, high), entry in zip(estimates(counts), primary, strict=True):
+        assert (budget, arm, ref) == (entry["budget"], entry["arm"], entry["reference"])
+        paired = entry["paired"]
+        expected = [
+            100 * (counts[budget, arm, s] - counts[budget, ref, s]) / SAMPLES for s in SEEDS
+        ]
+        assert entry["differences"] == pytest.approx(expected, abs=1e-10)
+        assert (mean, low, high) == pytest.approx(
+            (paired["mean"], paired["low"], paired["high"]), abs=1e-10
+        )
+
+
+def test_published_counts_match_sampled_flags_on_the_enrolled_panel():
+    """Check the numerator, denominator and greedy control without the study reader."""
+    import csv
+    import json
+    from pathlib import Path
+
+    root = Path("evidence/qa")
+    evaluation = root / "eval"
+    index = json.loads((evaluation / "index.json").read_text())
+    with np.load(evaluation / "panel.npz", allow_pickle=False) as panel:
+        # Independently identify the SQuAD panel by excluding adversarial items.
+        eligible = np.ones(10_280, dtype=bool)
+        eligible[panel["adversarial"]] = False
+        assert eligible.sum() == 9_889
+        np.testing.assert_array_equal(np.flatnonzero(eligible), np.sort(panel["main"]))
+    totals = np.zeros((184, 5), dtype=np.int64)
+    for number in range(143):
+        with np.load(evaluation / f"{number:04d}.npz", allow_pickle=False) as data:
+            flags = data["flags"]
+        ids = eligible[number * 72 : (number + 1) * 72]
+        assert flags.shape == (184, len(ids), 5)
+        # The low bit records strict exact match. Column zero is greedy.
+        totals += (flags[:, ids] & 1).sum(axis=1, dtype=np.int64)
+    by_name = dict(zip(index["order"], totals, strict=True))
+    with (root / "scores.csv").open(newline="") as f:
+        for row in csv.DictReader(f):
+            if row["arm"] == "base":
+                t = float(row["temperature"])
+                name = "base" if t == 1 else f"base-t{t}"
+            else:
+                name = "-".join(row[k] for k in ("seed", "arm", "endpoint"))
+            greedy, *samples = by_name.pop(name)
+            assert int(row["hits"]) == sum(samples)
+            assert int(row["samples"]) == 4 * 9_889
+            assert float(row["em"]) == pytest.approx(100 * sum(samples) / (4 * 9_889), abs=1e-8)
+            assert float(row["greedy"]) == pytest.approx(100 * greedy / 9_889, abs=1e-8)
+    assert not by_name

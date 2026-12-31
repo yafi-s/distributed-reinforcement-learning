@@ -11,6 +11,19 @@ from hedge.wire import check, read, sha
 
 from .results import DATA, ROOT
 
+# The first two kits predate the language extension to NOTICE.md. Preserve
+# exact verification for those archives without allowing arbitrary text.
+ORIGINAL_EXPORTS = {
+    False: (
+        "694a700284d1c81812366427962cfd4f48a5cc9ec4ba8765fc7b983abf82c601",
+        "ff3e2de8a32a44dcaf41d8355dc695b83fa2425eb5687b036eadee00ca28b03a",
+    ),
+    True: (
+        "d10cffc5c1dc4625c208169bdbe4629ff58b29e75c5486604f781e30b32fa4bf",
+        "7af87755db5a69c563a4aed979bcf0840b94874db7d1b56bc6b3485e2fafb973",
+    ),
+}
+
 
 def prefix(words):
     return "word-cache/" if words else "number-cache/"
@@ -33,6 +46,10 @@ def members(evidence, *, words=False):
 def verify(path, evidence=DATA, *, words=False):
     digests, docs = members(evidence, words=words)
     files = {**digests, **{k: sha(p) for k, p in docs.items()}}
+    original, guide = ORIGINAL_EXPORTS[words]
+    if sha(path) == original:
+        files["README.md"] = guide
+        files["NOTICE.md"] = "3c37ab6120612f1ed8ded6ea9534cdc534b09f1db246131d345dc4c26ccbb020"
     with ZipFile(path) as archive:
         check(
             sorted(archive.namelist()) == sorted(prefix(words) + k for k in files),

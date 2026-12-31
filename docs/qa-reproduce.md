@@ -2,11 +2,23 @@
 
 The [plan](qa-protocol.md) explains what the comparisons measure. These commands run from the repository root on Linux. Use separate directories for different rosters or configurations. No credentials, GPU or paid API are required.
 
-**Training snapshot.** The 100 fitted policies, rehearsal, invented examples and enrolled scoring panel are available. Evaluation on the two validation datasets is still running. This snapshot excludes all primary and year-edit prediction files. Commands that compare regenerated validation answers with those files require the completed release. The analysis plan, study settings and scorer are included here so that anyone can check for subsequent changes.
+## Check the six estimates with two small files
+
+With only Python’s standard library, download [qa_pairs.py](../examples/qa_pairs.py) and [scores.csv](../evidence/qa/scores.csv) into the same folder. Run `python qa_pairs.py scores.csv`. In the repository use `python examples/qa_pairs.py`. The calculation uses 39,556 unscreened sample outcomes per endpoint, written as integer hits and attempts. It subtracts the two counts **within each training seed** before computing the mean and standard error over 20 differences. It uses the t critical value fixed by the [six-comparison plan](qa-protocol.md#inference). An interval crossing zero does not demonstrate equality.
+
+This checks the arithmetic from the CSV. The verifier below also reconstructs each count from the individual numeric outcomes. A [separate test](../tests/test_qa_stats.py) excludes the adversarial questions by ID, reads the exact-match bit on all 143 batches and checks each of the 184 CSV rows. It counts the greedy ticket separately. Actual text generation needs the model and original passages.
+
+### Check the same calculation in the browser
+
+Open the [explorer](https://hedged-rollouts.yafi-s.chatgpt.site/#language) or its [offline copy](index.html#language). Under **Language**, expand **How do 20 pairs of models produce one interval?** Choose a contrast and a seed. The browser reads integer matches and trial costs embedded from the CSV. It subtracts within seed and recomputes the standard error and the simultaneous interval in [JavaScript](../web/metrics.js). Changing the budget changes the two checkpoints. The seed panel always uses sampled strict exact match on all 9,889 eligible SQuAD questions.
+
+With Node.js installed, run `node web/check.cjs docs/index.html --counts-only`. That checks all 120 seed differences and all six means and bounds against the Python analysis, including a check that reversing input order preserves the pairing. This check needs no browser or JavaScript packages.
 
 ## Audit training without evaluation outcomes
 
 Run `make qa-traces` with the [verification dependencies](../requirements-verify.txt). It replays every training decision, checks the enrolled endpoint and question lists, then takes the eight answers actually sampled during each Preselect update. It averages over every four-answer plan and tie at the Race cutoff on those same draws. The last column counts the seeds where a metric fell. The command also compares six included adapter files to the receipts. It never loads a validation prediction. These within-pool results describe selection at training time. Assessing a trained model requires fresh questions and new draws.
+
+For the time and work comparison, `python -m scripts.qa_cost` needs only NumPy. It counts [all 2,150,400 plans](architecture.md#when-does-finishing-earlier-save-tokens) on the 30,720 Preselect groups and prints the relative price of discarded work at which mean charges match.
 
 ## Inspect the answer that arrived too late
 
@@ -18,9 +30,9 @@ make qa-verify
 python -m examples.qa
 ~~~
 
-The first command shows a selected example from a three-update software rehearsal. The [five practice fits](../evidence/qa/check/train) used separate training and tuning articles. They never contribute to a reported effect. The next command audits the training runs, the [live rehearsal](qa-stream.md) and [sentence-order study](qa-order.md). It checks the six included adapters. The third scans the **first** collection in every main seed, before the weights diverge, and chooses a visible example where Preselect had mixed outcomes and Race had constant ones. It prefers four failures, then the lowest seed and row. Supply `--seed 701 --row 0` to choose a different group.
+The first command shows a selected example from a three-update software rehearsal. The [five practice fits](../evidence/qa/check/train) used separate training and tuning articles. They never contribute to a reported effect. The next command recomputes the main QA analysis, the [live rehearsal](qa-stream.md) and [sentence-order study](qa-order.md). It checks the six included adapters. The third scans the **first** collection in every main seed, before the weights diverge, and chooses a visible example where Preselect had mixed outcomes and Race had constant ones. It prefers four failures, then the lowest seed and row. Supply `--seed 701 --row 0` to choose a different group.
 
-The verifier [independently enumerates](../hedge/qa/validate.py) all 70 four-subsets to check the count-based implementation. For every update it replays the duration permutations, random ties, plans and coins. It checks visible masks, coefficients, losing-prefix charges, barriers, log-probability losses and the last affordable whole update. It verifies digests, question pairing and recorded score identities on both rehearsals.
+The verifier [independently enumerates](../hedge/qa/validate.py) all 70 four-subsets to check the count-based implementation. For every update it replays the duration permutations, random ties, plans and coins. It checks visible masks, coefficients, losing-prefix charges, barriers, log-probability losses and the last affordable whole update. It verifies digests, question pairing and recorded score identities before rebuilding the CSV, paired intervals and article bootstrap.
 
 The lightweight checks start from numeric outcomes. Digests can identify a changed file. They cannot authenticate a model run or rescore an answer whose text is absent. The next sections exercise the model itself.
 
@@ -54,7 +66,7 @@ The command checks the tokens and labels for the entire 64-answer batch. To use 
 
 To test the released weights on the original questions, use the [model environment](#run-the-model) through `make qa-fetch` and the enrollment check. The short training rehearsals are optional. Download the [180-adapter kit](qa-adapters.md#use-the-optional-complete-kit) and place the inner `qa-adapters/` directory in the repository root.
 
-Start in a fresh directory under `runs/`. Copy the training traces, pilot decisions, cohort and model identities, and year-edit assignments. The following setup copies **no evaluation predictions**. This lets a second machine start from the public files alone. The commands describe a fresh evaluation. We have not run the entire sequence from the downloadable kit.
+Start in a fresh directory under `runs/`. Copy the training traces, pilot decisions, cohort and model identities, and year-edit assignments. The following setup copies **no evaluation predictions**. This lets a second machine start from the public files alone. We tested this setup in a fresh checkout with the downloaded archive, a separate environment and the independently prepared bank in the same workspace. We repeated **batch zero** from the kit. The full run used the original fitted files. The two sets of 180 adapters have identical digests.
 
 ~~~sh
 (
@@ -75,6 +87,7 @@ After the training audit succeeds, score a single batch as an initial check. Thi
 
 ~~~sh
 python -m hedge.qa.evaluate runs/qa-source runs/qa-rescore --shards 0
+python -m hedge.qa.compare runs/qa-rescore --shards 0
 make qa-score QA_OUT=runs/qa-rescore JOBS=4
 make qa-years QA_OUT=runs/qa-rescore
 make qa-order QA_OUT=runs/qa-rescore
@@ -83,11 +96,11 @@ python -m hedge.qa.report runs/qa-rescore --with-weights
 python -IS examples/qa_pairs.py runs/qa-rescore/scores.csv
 ~~~
 
+The first two commands check 66,240 new answers, 72 questions × 184 settings × five responses, against [the first batch](../evidence/qa/eval/0000.json). The numerical archive and receipt matched byte for byte here. The first batch contains short prompts. For long prompts substitute `142` in both commands. The full run can take many CPU hours.
+
 If scoring stops, keep the output directory and restart at `make qa-score`. Each completed batch binds the question panel, ordered model list and numerical data to its receipt. Keep one writer per directory. A truncated run cannot produce the planned six comparisons. The [year edits](qa-years.md) enter the summary. The [order study](qa-order.md) writes a separate report. This reproduces evaluation conditional on the supplied weights. To test the training process too, use the refit procedure below.
 
 ## Check actual evaluation answers without retraining
-
-The validation batch replay commands below require the forthcoming evaluation files.
 
 After `make qa-fetch`, you can start from raw passages and six small adapters already in the repository. Pick a batch by number, then a row to print. The other rows are still generated and checked. This preserves the model’s original batch shape. Both numbers start at zero.
 
@@ -101,17 +114,25 @@ The [replay](../examples/qa_replay.py) joins the published question identifiers 
 
 The printed row gets a second check. A regular Hugging Face T5 forward sees each saved prefix and the original, unpadded question. The replay reports how often its highest-scoring action or inverse-CDF sample disagrees with the recorded action. It stays on the original prefix even after a disagreement. This diagnostic is sensitive to floating-point differences and does not regenerate a new trajectory. It is separate from the required batch digest match.
 
+We ran the three commands above against the release records. They reproduced and independently graded 3,720 answers, including greedy outputs. On the three selected rows, a standard T5 forward agreed with all 487 next actions checked at saved prefixes. Those action checks apply only to the printed rows.
+
 There are 143 batches, each containing 72 questions except the last, with 56. Inputs are ordered by token count. Each batch can contain both SQuAD and AdversarialQA questions. The default checks the frozen model and Preselect, Race and Audit from the first main seed. For others, pass `--adapters qa-adapters --seed 706` after extracting the [full kit](qa-adapters.md). An individual example cannot estimate the difference between training methods.
 
 ## Refit one policy or the full comparison
-
-The automatic comparisons to released validation predictions require the completed release. You can run the full study now by omitting the `hedge.qa.compare` line.
 
 ~~~sh
 make qa-reproduce
 ~~~
 
 This trains Preselect from seed 701 for 192 updates, saves both checkpoints and recomputes evaluation shards 0, 71 and 142. Input length determines shard membership. The check spans short, medium and long inputs. It compares all training receipts, weight-file digests, action digests and assessment arrays against the release. You can set `QA_SUBSET="--seeds 708 --arms audit"` and a new `QA_REFIT=runs/repeat-708` for a different trial.
+
+We repeated this fit in a fresh checkout of the [public training snapshot](https://github.com/yafi-s/distributed-reinforcement-learning/tree/2ea8d6d523bbe5a7accdd34e49a9c2593705f232) with a new locked environment and the separately prepared question bank. All 192 updates, both adapter digests and 6,000 answers across the three batches matched. Those answers cover six settings, the two checkpoints and the original model under four temperatures. This same-workspace check does not establish reproducibility on different hardware.
+
+After seeing the [largest paired losses](qa-tail.md), we also repeated Race on seeds 701 and 713 in the clean checkout. Both traces, four adapter files and 8,000 answers matched. That is a focused reproducibility check on the same machine. The 8,000 include the same 4,000 frozen controls checked in the earlier refit. To repeat the check, run
+
+~~~sh
+make qa-reproduce QA_SUBSET="--seeds 701 713 --arms race" QA_REFIT=runs/race-repeat
+~~~
 
 The full experiment uses four one-thread processes. Run these targets in order. A single worker is sufficient if memory is tight.
 
@@ -127,6 +148,8 @@ python -m hedge.qa.report runs/qa --with-weights
 ~~~
 
 The pilot selects a rate and work cap with the [recorded rule](qa-pilot.md). The target checks that they match the study configuration. To use the original selection without retuning, copy `evidence/qa/pilot/` to `runs/qa/pilot/` and `evidence/qa/enrollment.json` to `runs/qa/enrollment.json` instead. The year-edit check uses the [specified local intervention](qa-years.md). It can run as soon as the fits finish. All control and main scores are required for the final analysis. The main study generates more than nine million evaluation answers. Allow many hours on a CPU.
+
+The [length-limit follow-up](qa-tail.md) explains how to continue a fixed set of sampled answers using either the main run or the public adapter kit. It is exploratory. The original scoring run stops at 20 tokens.
 
 ### Optional follow-ups
 

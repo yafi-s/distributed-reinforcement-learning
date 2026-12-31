@@ -37,6 +37,9 @@ code {font: .87rem var(--mono); background: var(--wash); padding: .3rem .55rem}
 header {position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--faint)}
 .head, .switchline, .under {display: flex; align-items: center; justify-content: space-between; gap: 15px}
 .head {height: 72px}
+.resources {display: flex; gap: 18px; align-items: center; white-space: nowrap}
+.resources #download::first-letter {text-transform: uppercase}
+.qaLinks {display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 22px; font-size: .93rem; color: var(--mint)}
 .brand {display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 760; letter-spacing: -.04em; font-size: 1.27rem}
 nav {display: flex; gap: clamp(.6rem, 2.1vw, 2.25rem); min-width: 0}
 nav a {color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 550; padding: 1.5rem 0 1.35rem; border-bottom: 3px solid transparent}
@@ -217,6 +220,8 @@ footer p {color: var(--muted); margin: 12px 0 20px; max-width: 760px}
   .example {grid-template-columns: 2.2fr 1.1fr}
   .sidenote {padding: 18px}
   .head {height: 65px}
+  .resources {gap: 12px}
+  #download span {display: none}
   nav {gap: 15px}
   nav a {font-size: .83rem}
   .risk {gap: 26px}
@@ -242,6 +247,9 @@ footer p {color: var(--muted); margin: 12px 0 20px; max-width: 760px}
 }
 @media (max-width:580px) {
   .wrap {width: calc(100% - 34px)}
+  .head .brand {font-size: 1.05rem; gap: 6px}
+  .head .brand svg {width: 29px}
+  .resources .link {font-size: .8rem; padding-block: 5px}
   nav {justify-content: space-between; gap: 0}
   nav a {font-size: clamp(.68rem,3vw,.84rem); padding-block: 8px}
   nav a span:first-child {display: none}
@@ -408,4 +416,141 @@ footer p {color: var(--muted); margin: 12px 0 20px; max-width: 760px}
   #puzzlePanel:has(#tiles:not([hidden])) {grid-template-columns: 1fr; padding-block: 9px}
   #puzzlePanel:has(#tiles:not([hidden])) #route {display:flex; align-items: center; justify-content:center; flex-wrap:wrap; gap: 3px 12px; text-align:center}
   #puzzlePanel:has(#tiles:not([hidden])) #route small {margin: 0}
+}
+
+#qaPanel {border-bottom: 1px solid #5a7684; margin: 0 0 56px; padding-bottom: 36px}
+#qaIntervals {margin: 12px 0 16px}
+.qaRow {display:grid; grid-template-columns: 188px 1fr 228px; gap: 20px; align-items: center;
+  font-size: .96rem; min-height: 42px}
+.qaRow span:last-child {text-align: right; font:.94rem var(--mono)}
+.qaScale {height: 26px; position:relative}
+.qaScale::before {content:"";position:absolute;top:12px;width:100%;height:1px;background:#557184}
+.qaScale::after {content:"";position:absolute;left:50%;height:100%;width:1px;background:#b7cad2}
+.qaScale i {position:absolute;height:4px;min-width:1px;top:11px;background:#65e1c8}
+.qaScale b {position:absolute;height:12px;width:12px;top:7px;transform:translateX(-50%);background:#fff;border:2px solid #008674;border-radius:50%;z-index:1}
+#qaExtras {margin-top:24px}
+.qaFollow {margin:26px 0 10px; font-size:1.05rem}
+@media (max-width:850px) {
+  .qaRow {grid-template-columns: 1fr auto; gap: 4px 12px; font-size:.9rem; padding:8px 0}
+  .qaScale {grid-row:2; grid-column:1/-1}
+  .qaRow span:last-child {font-size:.85rem}
+}
+@media (max-width:490px) {
+  .qaRow {grid-template-columns: 1fr;gap:3px}
+  .qaScale {grid-row:3}
+  .qaRow span:last-child {text-align:left; color:var(--mint)}
+}
+@media print {
+  .qaRow span:last-child {color:var(--ink)}
+  .qaScale i {background:var(--green)}
+}
+
+.qaPairGrid {display:grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap:20px 4%; margin-top:20px}
+#qaSeedButtons {display:grid; grid-template-rows:repeat(10, minmax(34px,auto)); grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px 12px; margin-top:10px}
+#qaSeedButtons button {display:grid; grid-template-columns:auto 1fr 54px; align-items:center; gap:6px; padding:4px 7px; font: .86rem var(--mono); text-align:right; border:1px solid transparent; border-radius:4px}
+#qaSeedButtons button:hover {background:#244a60}
+#qaSeedButtons button[aria-pressed=true] {background:#284d62; border-color:#65e1c8}
+#qaSeedButtons button:focus-visible {outline-color:#fff}
+.seedTrack {position:relative; height:15px}
+.seedTrack::before {content:""; position:absolute; left:50%; top:0; height:100%; border-left:1px solid #a9c0cc}
+.seedTrack i {position:absolute; top:3px; height:9px; background:#65e1c8}
+.seedTrack i.down {background:#ffae8e}
+#qaSeedTable table {white-space:normal; margin-top:10px; line-height:1.4}
+#qaSeedTable td,#qaSeedTable th {padding:8px 3px; font-size:clamp(.77rem,1.25vw,.92rem)}
+#qaArithmetic {font-size:.95rem; margin:14px 0 28px}
+#qaPairEstimate {font:600 1.07rem var(--mono); margin:10px 0}
+#qaSigns {margin-top:8px}
+@media (max-width: 850px) {
+  .qaPairGrid {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 490px) {
+  #qaSeedButtons {column-gap:5px}
+  #qaSeedButtons button {grid-template-columns:auto 1fr 45px; font-size:.75rem; gap:4px; padding:4px 2px}
+  #qaSeedTable td,#qaSeedTable th {font-size:.77rem; padding:9px 1px}
+  #qaPairEstimate {font-size:1rem}
+}
+@media print {
+  .seedTrack i,#qaSeedButtons button {print-color-adjust:exact}
+  #qaSeedButtons button[aria-pressed=true] {color:#fff}
+}
+
+.priceGrid {display:grid; grid-template-columns: .85fr 1fr; gap:12px 6%; margin-top:24px}
+.priceGrid label,.priceEnds {display:flex; justify-content:space-between; align-items:center; gap:4px}
+.priceGrid output {font:600 1.04rem var(--mono); color:#65e1c8}
+.priceGrid input {accent-color:#65e1c8}
+.priceEnds {font-size:.78rem; color:#cadae2}
+.priceRow {display:grid; grid-template-columns: 75px minmax(0,1fr) 58px; align-items:center; gap:10px; font-size:.92rem; margin:10px 0}
+.priceRow b {font:600 .96rem var(--mono); text-align:right}
+.priceTrack {display:flex; background:#315264; height:15px}
+.priceTrack i {background:#65e1c8}
+#qaWinBar {background:#ffae8e}
+#qaLoseBar {background:repeating-linear-gradient(125deg,#ffae8e 0 3px,transparent 3px 6px)}
+#qaPriceEffect {border-color:#65e1c8; margin:18px 0}
+@media (max-width: 680px) {
+  .priceGrid {grid-template-columns:minmax(0,1fr); gap:18px}
+  .priceRow {grid-template-columns:68px minmax(0,1fr) 50px; font-size:.85rem}
+}
+@media screen and (max-width: 550px) {
+  /* Display each finish condition as a column so every count fits at 320px. */
+  #qaPriceTable table {display:grid; grid-template-columns:1.15fr 1fr 1fr; border-top:1px solid #5a7684}
+  #qaPriceTable thead,#qaPriceTable tbody {display:contents}
+  #qaPriceTable tr {display:grid; grid-template-rows:repeat(5,2.2rem)}
+  #qaPriceTable th,#qaPriceTable td {font-size:.79rem; display:flex; align-items:center; justify-content:flex-end; padding:0 2px; border-top:none; white-space:nowrap}
+  #qaPriceTable thead th {justify-content:flex-start}
+}
+@media print {
+  .priceGrid output,.priceEnds {color:var(--ink)}
+  .priceTrack,.priceTrack i {print-color-adjust:exact}
+}
+
+#qaPlayback {max-width:760px; padding:10px 0 0; font-variant-numeric:tabular-nums}
+#qaPlayback label {white-space:nowrap}
+#qaPlayback input {min-width:0; width:100%; accent-color:#65e1c8; cursor:pointer}
+.qaScrub,.qaLane {display:grid; gap:16px; align-items:center; padding:7px 0}
+.qaScrub {grid-template-columns:130px minmax(0,1fr); margin-bottom:10px}
+.qaLane {grid-template-columns:130px minmax(0,1fr) 68px; font-size:.92rem; border-top:1px solid #385969}
+.qaTape {display:grid; grid-template-columns:repeat(10,1fr); gap:4px}
+.qaTape i {height:16px; background:#9bb5c2}
+.qaTape i.future {background:none; border:1px solid #698492}
+.qaTape i.match {background:#65e1c8}
+.qaTape i.miss {background:#ffae8e}
+.qaCoeff {font: .9rem ui-monospace,monospace; text-align:right}
+#qaCost {font-weight:600; margin:.8em 0}
+#qaPlan:disabled {opacity:.82}
+@media(max-width:550px) {
+  .qaScrub {grid-template-columns:98px minmax(0,1fr)}
+  .qaLane {grid-template-columns:97px minmax(0,1fr) 51px; gap:7px; font-size:.79rem}
+  .qaCoeff {font-size:.78rem}
+  .qaTape {gap:2px}
+  .qaTape i {height:12px}
+}
+@media print {
+  .qaTape i {print-color-adjust:exact}
+}
+
+/* Reorder a passage without changing the question. */
+#qaOrder .controlbar {margin-bottom: 18px}
+.orderControls {display: flex; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 22px}
+.orderControls .smallcap {margin: 0 0 8px}
+.orderControls .seg button {min-width: 42px; padding: 7px}
+.orderDemo {display: grid; grid-template-columns: 4fr 5fr; gap: 6%; align-items: start}
+#orderQuestion {font: 600 1.22rem/1.35 var(--serif); margin: 0 0 12px}
+#orderPassage {color: var(--mint); padding-left: 1.5em; font-size: .97rem}
+#orderPassage li {margin: 0 0 5px}
+#orderTarget {font-size: .91rem; font-weight: 600}
+#orderAnswers > div {display: grid; grid-template-columns: 82px minmax(0,1fr) 66px 50px; gap: 10px; align-items: baseline; font-size: .94rem; border-top: 1px solid #5a7684; padding: 12px 0}
+#orderAnswers span {overflow-wrap: anywhere}
+#orderAnswers span:last-child {text-align: right; font: .9rem var(--mono)}
+#orderResult {border-color: #65e1c8}
+@media (max-width: 920px) {
+  .orderDemo {grid-template-columns: 1fr; gap: 18px}
+}
+@media (max-width: 540px) {
+  .orderControls > div {width: 100%}
+  .orderControls .seg button {padding: 6px; min-width: 0}
+  #orderAnswers > div {grid-template-columns: 1fr 64px 48px; gap: 4px 8px}
+  #orderAnswers span:first-of-type {grid-area: 2 / 1 / 3 / -1}
+}
+@media print {
+  #orderPassage {color: var(--ink)}
 }
